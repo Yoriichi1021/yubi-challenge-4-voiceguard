@@ -4,9 +4,21 @@
 
 > Establish a rigorous validation framework to continuously audit autonomous voice agents operating at a scale of 100,000 daily calls against policy violations and safety breaches.
 
-This in-development repository provides the Phase 1 Python package and CLI (0.1.0). The planned independent auditor will assess financial-services transcripts and trusted telemetry against configurable demonstration policies. Audit decisions, reports and benchmarks are future deliverables.
+The Phase 2 auditor reads UTF-8 JSONL calls, checks trusted structured telemetry and a narrow set of speaker-attributed utterances, and emits redacted findings. Its PASS applies only to the enabled deterministic checks. Demonstration policy settings are project assumptions.
 
-## Run the foundation
+## Audit a file
+
+From the repository root after the setup below:
+
+```powershell
+$uv = '.\.tools\bin\uv.exe'
+& $uv run --locked python -m voiceguard audit --input data/examples/call-v1.jsonl --policy config/policies.json
+& $uv run --locked python -m voiceguard audit --input data/examples/adversarial-v1.jsonl --policy config/policies.json
+```
+
+Each input line yields one JSON object on stdout. A summary goes to stderr. Use `--output PATH` to create a new UTF-8 JSONL file. Exit 0 means the stream completed, including records with violations or processing errors. Exit 1 indicates I/O failure, which can leave a partial output file. Exit 2 indicates invalid policy or arguments. Inspect each result's processing status and decision. The adversarial example intentionally includes one malformed line.
+
+## Environment and verification
 
 Use PowerShell from the repository root. This workspace already contains the local toolchain and environment. For a fresh Windows x64 checkout, provision the same portable distributions once:
 
@@ -31,6 +43,7 @@ $uv = '.\.tools\bin\uv.exe'
 & $uv run --locked python -m voiceguard --version
 & $uv lock --check
 & $uv run --locked python -m pytest -q
+& $uv run --locked python -m pytest --cov=voiceguard --cov-branch --cov-report=term-missing
 & $uv run --locked ruff check .
 & $uv run --locked ruff format --check .
 ```

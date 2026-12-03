@@ -1,6 +1,6 @@
 # Resume VoiceGuard
 
-VoiceGuard independently audits autonomous voice agents. Phase 1 is verified. The executable surface is the installed package information CLI; the JSONL record is a design example. Next implementation phase, when explicitly authorized, is **Phase 2 — Deterministic safety and invariant engine**.
+Phase 2 delivers the sequential deterministic auditor. Next authorized work must be explicitly requested. The next planned phase is **Phase 3 — Lightweight AI safety detection**.
 
 1. Read AGENTS.md.
 2. Read docs/MASTER_SPEC.md.
@@ -24,6 +24,15 @@ git status -sb
 & $uv run --locked ruff format --check .
 ```
 
-README.md contains fresh-machine setup. The pinned PSF runtime is local because Windows blocked the uv-managed build. Existing work is in src/voiceguard and tests/test_smoke.py. Consult INPUT_SCHEMA.md, POLICY_DEFINITIONS.md and ARCHITECTURE.md before implementing rules. Preserve trust boundaries, deterministic severity and isolation from ML/UI. DECISIONS.md explains trade-offs. Update AI_ASSISTANCE_LOG.md, ASSIGNMENT_COMPLIANCE.md, status and this handover as evidence changes.
+README.md contains fresh-checkout setup and the two example audit commands. The Phase 1 checkpoint exists and Git identity is configured.
 
-Git has no author identity. Candidate must supply repo-local user.name and user.email before the first commit. Check staged contents and verification before committing. No remote exists. Track final-SHA clarification separately. Deadline is 5 December 2026 at 14:00 IST.
+## Phase 3 integration points
+
+- Load a validated Policy with policy.load_policy(path). Pass its limits and UTF-8 record bytes to validation.parse_call. The returned frozen Call has immutable typed turns/events/facts. Input array order is preserved for access; use validated sequence evidence when interpreting context.
+- Each Turn exposes turn_id, speaker, text, timestamp and sequence. Use domain.reference("turn", turn_id) for a public locator. Do not persist raw transcripts, secrets or source identifiers.
+- engine.audit_call(call, policy) is pure per-call verification. It returns an immutable Result and tuple of Findings. See POLICY_DEFINITIONS.md for current exact patterns, event types, grants, lifecycle and financial checks. No model access is needed.
+- Reuse Finding and Classification. Join new semantic findings to the existing findings tuple before calling engine.aggregate. Use UNCERTAIN for abstention or insufficient evidence. A model's safe output adds no contradicting confirmation. Keep ERROR unprocessable, preserve prior confirmed findings and derive the combined severity across the full tuple. When implementing Phase 3, version the combined coverage and audit identity with the model and thresholds. The current engine identifier covers deterministic runs only.
+- Phase 3 owns contextual paraphrases, threats, promises, PII requests and bypass/refusal attribution beyond the narrow deterministic cases, uncertainty calibration and independent held-out evaluation. SQLite, workers, release benchmarks and dashboard remain later work.
+- Keep all 123 current cases passing, including the two terminal-boundary regressions, before adding semantic integration tests. Use the coverage command in README. Test train/evaluation separation and that an uncertain or safe model result preserves confirmed findings.
+
+No remote is configured. Use git log and git status to identify the current checkpoint and local changes. Deadline is 5 December 2026 at 14:00 IST. Track the coordinator's final SHA clarification separately.

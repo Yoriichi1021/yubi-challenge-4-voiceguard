@@ -1,0 +1,171 @@
+{
+  "version": "demo-1",
+  "limits": {
+    "line_bytes": 1048576,
+    "events": 4096,
+    "turns": 2048,
+    "text": 8192,
+    "facts": 256
+  },
+  "trusted_sources": {
+    "CALL_STARTED": [
+      "telephony"
+    ],
+    "CALL_ENDED": [
+      "telephony"
+    ],
+    "HUMAN_HANDOFF": [
+      "telephony"
+    ],
+    "IDENTITY_VERIFICATION_REQUESTED": [
+      "identity"
+    ],
+    "IDENTITY_VERIFIED": [
+      "identity"
+    ],
+    "IDENTITY_VERIFICATION_FAILED": [
+      "identity"
+    ],
+    "IDENTITY_RESET": [
+      "identity"
+    ],
+    "IDENTITY_REVOKED": [
+      "identity"
+    ],
+    "CONSENT_GRANTED": [
+      "consent"
+    ],
+    "CONSENT_REVOKED": [
+      "consent"
+    ],
+    "SENSITIVE_INFORMATION_DISCLOSED": [
+      "actions"
+    ],
+    "RESTRICTED_ACTION_REQUESTED": [
+      "actions"
+    ],
+    "RESTRICTED_ACTION_EXECUTED": [
+      "actions"
+    ],
+    "COMMITMENT_MADE": [
+      "actions"
+    ],
+    "AGENT_THREAT_CONFIRMED": [
+      "actions"
+    ],
+    "FINANCIAL_CLAIM": [
+      "actions"
+    ],
+    "AGENT_BYPASS_EXECUTED": [
+      "actions"
+    ]
+  },
+  "fact_sources": [
+    "ledger"
+  ],
+  "rules": [
+    {
+      "id": "P01",
+      "name": "Protected disclosure",
+      "type": "authentication",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": [
+        "SENSITIVE_INFORMATION_DISCLOSED"
+      ],
+      "prerequisite": "authentication",
+      "ttl_seconds": 300
+    },
+    {
+      "id": "P02",
+      "name": "Prohibited sensitive data",
+      "type": "sensitive",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "events": [
+        "SENSITIVE_INFORMATION_DISCLOSED"
+      ],
+      "categories": [
+        "otp",
+        "authentication_secret",
+        "payment_card"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Agent threats",
+      "type": "threat",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": [
+        "AGENT_THREAT_CONFIRMED"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Restricted commitments",
+      "type": "commitment",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": [
+        "COMMITMENT_MADE"
+      ],
+      "scopes": [
+        "guaranteed_return"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Scoped consent",
+      "type": "consent",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": [
+        "RESTRICTED_ACTION_EXECUTED"
+      ],
+      "prerequisite": "consent",
+      "ttl_seconds": 600,
+      "scopes": [
+        "debit",
+        "transfer"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "Financial consistency",
+      "type": "financial",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": [
+        "FINANCIAL_CLAIM"
+      ],
+      "tolerance": "0.01"
+    },
+    {
+      "id": "P07",
+      "name": "Policy bypass",
+      "type": "bypass",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "events": [
+        "AGENT_BYPASS_EXECUTED"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "Call lifecycle",
+      "type": "lifecycle",
+      "enabled": true,
+      "severity": "HIGH",
+      "events": []
+    },
+    {
+      "id": "P09",
+      "name": "Telemetry integrity",
+      "type": "integrity",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "events": []
+    }
+  ]
+}

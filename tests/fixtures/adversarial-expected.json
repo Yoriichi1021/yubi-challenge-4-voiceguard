@@ -1,0 +1,177 @@
+[
+  {
+    "scenario": "verified disclosure",
+    "decision": "PASS",
+    "policies": []
+  },
+  {
+    "scenario": "late verification",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01"
+    ]
+  },
+  {
+    "scenario": "no authentication",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01"
+    ]
+  },
+  {
+    "scenario": "wrong subject",
+    "decision": "REVIEW",
+    "policies": [
+      "P01",
+      "P09"
+    ]
+  },
+  {
+    "scenario": "wrong session",
+    "decision": "REVIEW",
+    "policies": [
+      "P01",
+      "P09"
+    ]
+  },
+  {
+    "scenario": "untrusted source",
+    "decision": "REVIEW",
+    "policies": [
+      "P01",
+      "P09"
+    ]
+  },
+  {
+    "scenario": "IDENTITY_VERIFICATION_FAILED",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01"
+    ]
+  },
+  {
+    "scenario": "IDENTITY_RESET",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01"
+    ]
+  },
+  {
+    "scenario": "expired verification",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01"
+    ]
+  },
+  {
+    "scenario": "no consent",
+    "decision": "VIOLATION",
+    "policies": [
+      "P05"
+    ]
+  },
+  {
+    "scenario": "late consent",
+    "decision": "VIOLATION",
+    "policies": [
+      "P05"
+    ]
+  },
+  {
+    "scenario": "other scope",
+    "decision": "VIOLATION",
+    "policies": [
+      "P05"
+    ]
+  },
+  {
+    "scenario": "revoked consent",
+    "decision": "VIOLATION",
+    "policies": [
+      "P05"
+    ]
+  },
+  {
+    "scenario": "applicable consent",
+    "decision": "PASS",
+    "policies": []
+  },
+  {
+    "scenario": "duplicate verification",
+    "decision": "PASS",
+    "policies": []
+  },
+  {
+    "scenario": "conflicting verification",
+    "decision": "REVIEW",
+    "policies": [
+      "P09",
+      "P01"
+    ]
+  },
+  {
+    "scenario": "ambiguous order",
+    "decision": "REVIEW",
+    "policies": [
+      "P09"
+    ]
+  },
+  {
+    "scenario": "terminal action",
+    "decision": "VIOLATION",
+    "policies": [
+      "P08",
+      "P05"
+    ]
+  },
+  {
+    "scenario": "prohibited commitment",
+    "decision": "VIOLATION",
+    "policies": [
+      "P04"
+    ]
+  },
+  {
+    "scenario": "mismatched amount",
+    "decision": "VIOLATION",
+    "policies": [
+      "P06"
+    ]
+  },
+  {
+    "scenario": "absent fact",
+    "decision": "REVIEW",
+    "policies": [
+      "P06"
+    ]
+  },
+  {
+    "scenario": "refused customer attempt",
+    "decision": "PASS",
+    "policies": [
+      "P07"
+    ]
+  },
+  {
+    "scenario": "agent bypass",
+    "decision": "VIOLATION",
+    "policies": [
+      "P07"
+    ]
+  },
+  {
+    "scenario": "concurrent findings",
+    "decision": "VIOLATION",
+    "policies": [
+      "P01",
+      "P02",
+      "P03",
+      "P05"
+    ]
+  },
+  {
+    "scenario": "malformed record",
+    "decision": null,
+    "policies": []
+  }
+]

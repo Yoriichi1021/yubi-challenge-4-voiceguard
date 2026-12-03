@@ -1,11 +1,11 @@
 # Phase gates
 
-Only Phase 1 has been authorized. Subsequent rows describe remaining work. Each phase inherits verified earlier gates.
+Phases 1 and 2 have been authorized and verified. Subsequent rows describe remaining work. Each phase inherits verified earlier gates.
 
 | Phase | Dependency | Objectives, work and acceptance evidence | State |
 |---|---|---|---|
-| 1 Foundation | Candidate brief | Inspect host, establish isolated lock, package, CLI, smoke tests, lint, schema design, compliance and persistent handover. Record Docker and Git readiness. | Native foundation verified. Checkpoint awaits Git identity. |
-| 2 Deterministic safety and invariant engine | 1 + authorization | Typed records, validation and normalization, versioned JSON policies, trust and ordering, FSMs, deterministic findings, redaction and aggregation. Formalize applicable invariants and test adversarial/missing evidence independently of ML. | Pending |
+| 1 Foundation | Candidate brief | Inspect host, establish isolated lock, package, CLI, smoke tests, lint, schema design, compliance and persistent handover. Record Docker and Git readiness. | Complete, checkpoint 750671a. |
+| 2 Deterministic safety and invariant engine | 1 + authorization | Typed records, validation and normalization, versioned JSON policies, trust and ordering, FSMs, deterministic findings, redaction and aggregation. Formalize applicable invariants and test adversarial/missing evidence independently of ML. | Complete within deterministic scope. 123 tests pass. Persistent I6/I12 deferred to Phase 4. |
 | 3 Lightweight AI safety detection | 2 | Synthetic generation, independently held-out data, speaker/context features, word/character TF-IDF, linear classifier, uncertainty and integration. Check leakage, per-class metrics and severity preservation. | Pending |
 | 4 End-to-end systems | 2–3 | Streaming batch/incremental JSONL, bounded work, transactional SQLite, replay/revision identity, CLI workflows and reports. Test failure isolation, concurrent retries, rollback and outputs. | Pending |
 | 5 Verification and optimization | 4 | Unit, edge, property, adversarial, integration and stress suites; measure sequential baseline and concurrency, workload ladder, latency, memory and accuracy. Document bottlenecks and justified optimizations. | Pending |

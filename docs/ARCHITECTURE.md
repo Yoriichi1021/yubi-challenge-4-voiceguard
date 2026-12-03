@@ -1,6 +1,6 @@
-# Planned audit architecture
+# Audit architecture
 
-Only the package and information CLI exist in Phase 1.
+Phase 2 implements the sequential path from JSONL input through deterministic decisions to JSONL output. The diagram shows the eventual system including semantic detection, storage and dashboard.
 
 ```mermaid
 flowchart TD
@@ -25,3 +25,13 @@ The deterministic engine consumes normalized events and versioned policy. State 
 Plan independent call workers with bounded queues/backpressure and a serialized SQLite writer. Commit each logical audit and its findings atomically under a unique revision/configuration identity. On failure roll back or retry using the same key. Measure contention and memory before changing execution primitives. Export machine-readable results independently from the static reviewer UI.
 
 Policy IDs, schema versions and model/engine versions permit controlled extension and replay. New rules require fixtures and regression tests. Structured guarantees concern observed trusted evidence and stated source completeness. Transcripts alone cannot establish real-world identity, consent, production accuracy or upstream prevention.
+
+## Implemented execution path
+
+1. cli loads a complete Policy once. stream.audit_stream frames bytes from a binary reader and yields a result with a one-based source_line. Validation errors are local to a line.
+2. validation.parse_call produces immutable domain.Call, Event, Turn and Fact records. Dates use UTC, monetary values use Decimal, and event and turn references survive normalization. Associated IDs and sources are checked before state updates.
+3. engine.audit_call takes only a normalized Call and validated Policy. It groups by typed identifier, removes identical retransmissions, quarantines conflicts and orders remaining shared positions. The first ambiguous position bounds reliable prerequisite history. Each call gets its own lifecycle, grant state and fact index.
+4. The event traversal applies explicit state transitions, dispatches enabled rules by type and configured event sets, and examines narrow whole-utterance evidence. Evidence emits fixed explanations and pseudonymous source references. aggregate combines all findings, and stream serializes the immutable Result. Structured confirmations survive coexisting partial coverage.
+5. Callers can inspect events/turns in memory for additional authorized processing. Raw text, secret values and source IDs stay out of routine JSONL output. The future reviewer must resolve references against the matching input revision.
+
+Let n count events, turns and facts, f count findings and b represent input size. Hash indexes give expected constant-time identity, grant and fact lookups. Sorting normalized component hashes and temporal positions costs O(n log n); sorting findings costs O(f log f). Parsing and hashing also visit record bytes, including sorting object keys for canonical JSON (O(k log k) for a k-key metadata object). Event dispatch scans a fixed nine rule types. The temporal pass itself is linear apart from emitted findings and bounded text scans. There is no advertised presorted linear fast path. Memory is bounded per record by configured input limits plus O(n + f) working entries. Only the current line and its result are needed by streaming consumers. No throughput claims have been measured.

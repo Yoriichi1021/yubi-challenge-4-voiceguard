@@ -1,8 +1,33 @@
-# Phase 1 status · 3 December 2026
+# Phase 2 verified · 3 December 2026
 
-Foundation verified. Phase 2 requires separate authorization. No previous commit exists. Local checkpoint creation is blocked by missing Git identity. Repository root is C:\Users\Asish\Desktop\Yubi_Challenge. Initial inventory contained only .git, with no project venv, source files or assignment PDF.
+The deterministic auditor is implemented and tested. Phase 3 requires separate authorization. Repository root is C:\Users\Asish\Desktop\Yubi_Challenge. The existing Phase 1 commit is 750671a28c3d65fd47c3c0e38dced4f026a15023. Git identity is configured; no remotes were present. Retrieve the Phase 2 checkpoint with `git log -1 --format=%H --grep="implement deterministic safety"`.
 
-## Host and tools
+## Environment
+
+Windows 11 x64 on Intel Core i7-1360P with 16 logical processors and about 16 GB RAM (Phase 1 inventory). Phase 2 rechecked project-local uv 0.13.12, project CPython 3.11.9, global Python 3.14.7, Docker daemon 29.10.1 and Compose v5.8.1. The five original tests passed before edits. Existing .venv, .tools, pyproject.toml and uv.lock were reused. No installation, global configuration or dependency changes.
+
+## Verification evidence
+
+Commands below use `$uv = '.\.tools\bin\uv.exe'` in PowerShell.
+
+| Verification | Result |
+|---|---|
+| & $uv lock --check | Passed, 19 packages |
+| & $uv run --locked python --version | Python 3.11.9 |
+| & $uv run --locked python -m voiceguard --help / --version | Audit subcommand listed; package 0.1.0 |
+| & $uv run --locked python -m pytest -q | 123 passed, 0 failed, including all five baseline cases |
+| & $uv run --locked python -m pytest --cov=voiceguard --cov-branch --cov-report=term-missing | 123 passed. Combined statement/branch coverage 93%; engine and validation 98%, policy/domain/stream 100%. CLI subprocesses are exercised without subprocess coverage collection; exceptional nesting and some rule/lifecycle branches remain uncovered. |
+| & $uv run --locked ruff check . and & $uv run --locked ruff format --check . | Both passed |
+| audit --input data/examples/call-v1.jsonl --policy config/policies.json | 1 deterministic PASS |
+| audit --input data/examples/adversarial-v1.jsonl --policy config/policies.json | 25 lines: 4 PASS, 6 REVIEW, 14 VIOLATION, 1 ERROR. Tests compare each line to independently authored expectations. |
+
+The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases, two subprocess integration tests and five original smoke tests. Five Hypothesis properties exercise prefix authorization, permutation/replay, unrelated consent, severity and malformed-line isolation. See the [AI audit](AI_ASSISTANCE_LOG.md) for two verified lifecycle regressions. These functional measurements establish neither classification accuracy nor throughput.
+
+## Remaining
+
+No Phase 2 implementation blocker. Planned work includes Phase 3 semantic detection and held-out evaluation, Phase 4 persistent idempotency and concurrency, workload measurements, dashboard, Docker release validation and coordinator handoff. Final SHA representation in the tracked report still needs coordinator clarification.
+
+## Historical Phase 1 inspection
 
 | Item | Observation |
 |---|---|
@@ -12,23 +37,6 @@ Foundation verified. Phase 2 requires separate authorization. No previous commit
 | Tool setup | WinGet 1.29.380 present. uv initially absent from PATH. Retrieved portable uv 0.13.12 from the Astral release and checked WinGet's SHA-256. Local executable .tools/bin/uv.exe. |
 | Project Python | PSF Python NuGet 3.11.9 x64 extracted into .tools/cpython. Authenticode reported Valid for the PSF python.exe. .venv/Scripts/python.exe is the active locked project interpreter. |
 | Installation side effects | uv installed a user-managed 3.11.18 runtime under the user's uv Python directory with --no-bin. Windows blocked its DLL and it is unused. uv populated its user cache. The working runtime, tools and venv are project-local. No global package installs, PATH changes, security changes, admin operations or restarts. |
-| Git | 2.55.0.windows.3; existing master branch, no commits or remotes. Configured user.name and user.email absent. git var could not resolve author or committer. No checkpoint SHA available. |
 | Docker | Client and responding daemon 29.10.1, desktop-linux context, Docker Compose v5.8.1. Container build and sample execution pending Phase 7. |
 
-## Implemented and verified
-
-Package voiceguard 0.1.0 provides module CLI help/version. Smoke tests cover import/installed metadata, default help, explicit help/version and unknown-option error from a different working directory. A synthetic JSONL example illustrates the initial contract. Architecture, policies, invariants, handover and requirements are design records. Dependency pins are scikit-learn 1.9.1, pytest 9.2.0, pytest-cov 7.1.0, Hypothesis 6.170.27 and Ruff 0.17.6; build backend uv_build 0.13.12. uv.lock records the complete resolved graph including NumPy 2.4.6 and SciPy 1.17.1.
-
-Verified in PowerShell without activating .venv, using the local uv executable:
-
-| Command | Actual outcome |
-|---|---|
-| uv --version; uv run --locked python --version | 0.13.12; Python 3.11.9 |
-| uv lock --check; uv sync --locked | Both succeeded. 19 resolved packages including VoiceGuard. |
-| uv run --locked python -c with package imports | Imported voiceguard, sklearn, scipy, numpy, pytest, pytest_cov, hypothesis and ruff. TF-IDF and logistic regression classes imported. |
-| uv run --locked python -m voiceguard --help / --version | Help described Phase 1; version returned voiceguard 0.1.0; both exited 0. |
-| uv run --locked python -m pytest -q | 5 passed, 0 failed. Unknown option exited 2 as expected. |
-| uv run --locked ruff check . / ruff format --check . | Lint and format checks succeeded. |
-| git status -sb; git check-ignore | Initial branch has no commit. Local tools and venv ignored. |
-
-Remaining: candidate's repo-local Git identity for checkpoint, later-phase implementation and measured evidence, coordinator clarification on the SHA in the tracked report. See IMPLEMENTATION_PLAN.md for gates. No benchmarks, production policies, audit results or GitHub publication.
+The initial workspace contained only .git. The candidate subsequently configured Git identity and created the foundation checkpoint before Phase 2.

@@ -9,3 +9,14 @@ On 3 December 2026 Codex inspected the project and host, verified installation d
 A separate environment issue arose when the initially selected uv-managed CPython 3.11.18 failed startup with 0xc0e90002. The Code Integrity log identified python311.dll as failing signing requirements. The PSF-signed NuGet 3.11.9 runtime worked with the same policy.
 
 Maintain this log with tool/model provenance, diagnosis, correction and regression evidence whenever a genuine issue arises. Carry verified examples into the final report.
+
+## Phase 2 · deterministic engine
+
+OpenAI Codex extended the existing project using the candidate-reported model above. It implemented the typed contract, parser, policy loader, call FSM, evidence/aggregation, streaming CLI, synthetic regression fixtures, property tests and handover. The engine requires no AI service during execution.
+
+Two independently checked failure cases changed the implementation:
+
+1. A trusted CALL_ENDED with no preceding start was followed by a restricted action. The first implementation produced VIOLATION. Diagnosis: recording a lifecycle diagnostic still set the call to ended with reliable history. A malformed closure now invalidates prerequisite-history certainty and cannot establish a verified terminal boundary. The regression expects REVIEW with no confirmed misconduct.
+2. A valid end was followed by an untrusted record and then a trusted restricted action. The first fix still produced REVIEW instead of VIOLATION. A general trust flag also controlled post-terminal confirmation. The engine now retains the verified end event independently. A later attributable action at or after that boundary produces P08 even while processing is PARTIAL.
+
+Both dedicated regressions passed together and in the full suite. See test_end_without_start_cannot_confirm_terminal_misconduct and test_quality_after_verified_end_does_not_erase_terminal_boundary in tests/test_engine.py.
