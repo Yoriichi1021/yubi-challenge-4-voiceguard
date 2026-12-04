@@ -1,5 +1,13 @@
 # Design decisions
 
+## Phase 7 release boundary
+
+The first Linux image built successfully, but a fresh liblinear fit changed the parameter fingerprint. The largest absolute coefficient and intercept differences from Windows were 3.22e-13 and 4.24e-12. All three vocabulary and IDF arrays, training hash and bands matched. Ship only the original selected gzip JSON in `data/release`. Bootstrap validates the frozen IDs, stages and verifies the deployment, and publishes the directory in one rename. Keep new fits and evaluations in `output/experiment`. Test bootstrap twice, mismatched evidence, preserved deployment, and actual released inference on Linux and Windows.
+
+The Phase 6 rich-ledger fixture opened the working directory's selected model. Two dashboard assertions failed in a model-free export. Share the existing temporary semantic fit across tests and point the hybrid fixture at its files. Preserve the production pipeline and every ledger assertion. Move fresh experiment reports from tracked Phase 3 evidence to ignored output. Compare the selected detector's parameter and settings IDs with the original evidence during sample reconciliation. Reuse the Phase 5 seed, pipeline and independent per-line reconciliation for the small evaluator run.
+
+## Reviewer architecture
+
 Phase 6 implements separate read-only projections in `reviewer.py` and a localhost-only HTTP server in `dashboard.py` serving static HTML/CSS/JS (`src/voiceguard/web/`) without external frameworks or runtime dependencies. The existing export reconstructs complete findings for every attempt, which is appropriate for JSONL export but unnecessarily expensive for a table page. The dashboard uses the same read-only storage opener (`readonly=True`), keyset `(run_id, source_line)` pagination (page size 25), and offset-paged findings, plus explicit `EvidenceError` / UTF-8 / type validation so corrupt stored records or evidence artifacts fail cleanly with HTTP 503. No ledger migration is needed.
 
 | Decision | Rationale and boundary | State |

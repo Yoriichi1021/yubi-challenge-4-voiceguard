@@ -1,0 +1,8 @@
+services:
+  sample:
+    build: .
+    network_mode: none
+    volumes:
+      - samples:/app/output/samples
+volumes:
+  samples:

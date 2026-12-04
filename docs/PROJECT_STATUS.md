@@ -1,3 +1,9 @@
+# Phase 7 verification · 4 December 2026
+
+On clean recovery branch `299ccd5`, the unchanged 179 tests passed at 92% combined coverage. Four tests used the rich hybrid ledger. Without a deployed model, the overview and HTTP tests failed (4 logical calls instead of 5). All eight dashboard tests now use their original assertions. The four hybrid fixtures load a genuine temporary fit.
+
+The Linux training-based prototype correctly failed frozen parameter verification. The released bootstrap checks the original selected artifact, while experiment reports and refits go to ignored output. The independent 181-test suites passed on clean Windows and Linux, and the populated Windows suite reached 94% combined coverage. The clean Docker build and 100-call reconciled sample finished in 126.201 s with network acquisition. Phase 3–6 evidence, policy, lock, protected backend and local deployment/ledgers were preserved. [Release evidence](../results/phase7/verification.json) · [Phase 8 handoff](HANDOVER.md)
+
 # Phase 6 verification · 4 December 2026
 
 Resumed on branch `phase6-dashboard-recovery` from Codex's interrupted checkpoint `8c83819` (base Phase 5 verified commit `aaa5feb`). Completed Phase 6 recovery, hardening, automated tests, browser/HTTP verification, and documentation.
@@ -50,9 +56,9 @@ Commands below use `$uv = '.\.tools\bin\uv.exe'` in PowerShell.
 
 The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases, two subprocess integration tests and five original smoke tests. Five Hypothesis properties exercise prefix authorization, permutation/replay, unrelated consent, severity and malformed-line isolation. See the [AI audit](AI_ASSISTANCE_LOG.md) for two verified lifecycle regressions. These functional measurements establish neither classification accuracy nor throughput.
 
-## Remaining
+## Submission handoff
 
-Phase 5 and Phase 6 subsequently delivered the full workload measurements and localhost reviewer dashboard. Docker release validation, timed sample command, final submission polishing and coordinator handoff remain pending Phase 7–8. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
+Phase 7 completed the Docker release, timed sample and near-final report. Candidate metadata, repository access, coordinator SHA clarification and the final freeze remain Phase 8 responsibilities. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

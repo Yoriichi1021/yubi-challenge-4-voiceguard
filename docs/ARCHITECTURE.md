@@ -26,6 +26,10 @@ The pipeline can run inline or use a ThreadPoolExecutor. Workers hold no SQLite 
 
 Policy IDs, schema versions and model/engine versions permit controlled extension and replay. New rules require fixtures and regression tests. Structured guarantees concern observed trusted evidence and stated source completeness. Transcripts alone cannot establish real-world identity, consent, production accuracy or upstream prevention.
 
+## Release runtime
+
+The Linux builder installs a non-editable distribution from the committed lock. The runtime copies its environment plus policy, synthetic inputs, the selected data-only model and Phase 3–6 evidence into `/app`. The wheel supplies all four dashboard assets via `importlib.resources`. The sample runs as UID 10001 without network access and writes a fresh UUID-named ledger in a project-scoped Compose volume. It uses the same Phase 5 generator and oracle as the recorded benchmarks. Bootstrap publishes a verified model directory, while independent fits and evaluations write to `output/experiment`. [Release verification](../results/phase7/verification.json)
+
 ## Optional hybrid analysis
 
 A hybrid pipeline initializes one selected detector and calls hybrid.audit_hybrid on each normalized call. The function runs audit_call, screens bounded speaker windows, appends redacted semantic findings and uses the existing aggregate function for final precedence. Missing model or untrustworthy ordering is visible in coverage. A separate operational rule refers unresolved detected customer attempts for review. The classifier has no access to authentication or consent state transitions. [Model details](MODEL_CARD.md)

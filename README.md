@@ -4,50 +4,54 @@
 
 > Establish a rigorous validation framework to continuously audit autonomous voice agents operating at a scale of 100,000 daily calls against policy violations and safety breaches.
 
-VoiceGuard audits UTF-8 JSONL calls against configurable financial-services demonstration policies. The default deterministic mode verifies trusted telemetry and narrow speaker-attributed patterns. Hybrid mode adds English semantic screening, with uncertain findings routed to review.
+VoiceGuard independently audits JSONL transcripts and event telemetry. A per-session state machine checks financial-services demonstration policies. A CPU classifier screens English dialogue for reviewer attention. Confirmed violations survive uncertain or missing semantic evidence.
 
-## Audit a file
+## Build and run the evaluator sample
 
-From the repository root after the setup below:
+From the repository root, with a running Linux Docker engine and Docker Compose, run:
+
+```sh
+docker compose up --build --exit-code-from sample
+```
+
+The first build needs access to Docker Hub, GHCR and PyPI. On the verified Windows 11 host with Docker Desktop, an empty-cache build and run took **126.201 seconds**, including registry downloads. A fresh container using the existing image took **5.492 seconds**. Download time depends on the connection. The sample runs without network access, credentials, GPU or browser. It verifies the frozen model and thresholds, generates 100 seeded calls, validates and audits each call in hybrid mode, commits a fresh SQLite ledger, then compares every JSONL result with a read-only database export and independent structured-policy expectations. A failed check exits nonzero.
+
+Expect **18 PASS, 50 REVIEW and 32 VIOLATION**, 100 stored attempts, 247 findings, 100 structured-oracle matches, SQLite integrity `ok` and zero foreign-key errors. The command prints the run directory and JSON reconciliation. Each invocation creates a new `output/samples/run-…` directory in the project's Compose volume. It contains `input.jsonl`, `expected.jsonl`, `output.jsonl`, `audit.sqlite` and `measurement.json`. On a fresh checkout with the stopped sample container still present, `docker compose cp sample:/app/output/samples ./output` copies the results into the ignored local output directory. If `output` already exists, use a new destination beneath it. [Measured build and execution conditions](results/phase7/verification.json)
+
+## Audit, query and review on Windows
+
+After the locked setup below, run the same headless sample against a new local ledger:
 
 ```powershell
 $uv = '.\.tools\bin\uv.exe'
+& $uv run --locked python scripts/sample.py
+```
+
+For individual commands, set `$ledger` to the ledger in the directory printed by that sample:
+
+```powershell
+$ledger = (Get-ChildItem output/samples/run-*/audit.sqlite | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
 & $uv run --locked python -m voiceguard audit --input data/examples/call-v1.jsonl --policy config/policies.json
-& $uv run --locked python -m voiceguard audit --input data/examples/adversarial-v1.jsonl --policy config/policies.json
+& $uv run --locked python -m voiceguard audit --mode hybrid --input data/examples/adversarial-v1.jsonl --policy config/policies.json
+& $uv run --locked python -m voiceguard query --database $ledger --decision REVIEW
+& $uv run --locked python -m voiceguard dashboard --database $ledger --port 8080
 ```
 
-Each input line yields one JSON object on stdout. A summary goes to stderr. Use `--output PATH` to create a new UTF-8 JSONL file. Exit 0 means the stream completed, including records with violations or processing errors. Exit 1 indicates I/O failure, which can leave a partial output file. Exit 2 indicates invalid policy or arguments. Inspect each result's processing status and decision. The adversarial example intentionally includes one malformed line.
+Open `http://127.0.0.1:8080/` for the overview, filtered audit explorer, redacted findings and engineering evidence. Ctrl+C stops the reviewer. The dashboard binds to loopback, validates Host, enforces a Content Security Policy and opens the ledger read-only. Use the native command for browser access. The container's loopback endpoints can be exercised internally.
 
-## Run the hybrid auditor
+Audit accepts `--input -` for incremental JSONL, `--database PATH` for persistence and `--output NEW.jsonl` for machine-readable results. Query accepts `--run-id`, `--call-id`, `--decision`, `--severity`, `--policy-id` and `--processing-status` filters. Replaying against a ledger records new attempts against canonical audits. Individual audit exit 0 means end of stream. Inspect line outcomes for malformed data and processing errors. Fatal I/O exits 1 and invalid configuration exits 2.
 
-From a fresh locked checkout, generate the demonstration input and prepare the model once. In the existing workspace the frozen artifacts under output/semantic are ready for use.
+## Execution flow and evidence
 
-```powershell
-$uv = '.\.tools\bin\uv.exe'
-& $uv run --locked python -m voiceguard generate-data
-& $uv run --locked python -m voiceguard train
-& $uv run --locked python -m voiceguard audit --mode hybrid --input data/generated/challenge-calls.jsonl --policy config/policies.json
-& $uv run --locked python -m voiceguard evaluate
-```
+Validation establishes call, session and event identity. Trusted event order drives authentication, consent and lifecycle checks. A speaker-aware word/character TF-IDF detector adds review evidence and an operational rule refers unresolved detected bypass attempts. A bounded scheduler preserves input order. One SQLite writer commits findings, canonical audits and ingestion attempts together before JSONL acknowledgement.
 
-Training and evaluation refresh their respective JSON evidence. The recorded model achieved 0.735 held-out macro F1 and matched 12/19 challenge decisions. The challenge includes a missed agent bypass that received PASS. [Model card](docs/MODEL_CARD.md) · [Dataset card](docs/DATASET_CARD.md)
+On Windows 11 and an i7-1360P, **100,000 distinct synthetic hybrid calls** reconciled in **347.699 s** (287.61 calls/s). Durable p50/p95/p99 latency was 2.61/5.60/23.23 ms and peak working set was 122.6 MiB. Within-call batching improved throughput 2.30×. The structured oracle checks confirmed telemetry policies. The classifier scored 0.735 held-out macro F1 and matched 12/19 historical challenge decisions. The auditor assumes trusted, correctly attributed telemetry. It cannot authenticate upstream producers, prevent actions or establish production accuracy. [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Model card](docs/MODEL_CARD.md) · [Policies](docs/POLICY_DEFINITIONS.md)
 
-## Persist, replay and query
+## Model and experiment reproduction
 
-From the repository root, choose a database in an existing directory. Reuse that path across runs. The second audit below processes a subsequent batch. Repeating either command records another attempt for each line.
+`python -m voiceguard bootstrap` verifies the selected data-only model against the original training report and prepares `output/semantic`. The sample calls bootstrap automatically. `generate-data` writes synthetic examples to `data/generated`. To repeat the experiment, run `train`, then `evaluate`, using the locked module invocation below. Both write to `output/experiment`, with newly fitted models under `models/`. Threshold selection uses validation families. Evaluation retains the historical decision rule. Tiny Linux/Windows fit differences change the exact weight fingerprint. The release distributes the original selected artifact for identical model identity. [Dataset](docs/DATASET_CARD.md) · [Release decision](docs/DECISIONS.md)
 
-```powershell
-$uv = '.\.tools\bin\uv.exe'
-& $uv run --locked python -m voiceguard audit --input data/examples/call-v1.jsonl --policy config/policies.json --database output/audits.sqlite
-& $uv run --locked python -m voiceguard audit --mode hybrid --input data/examples/adversarial-v1.jsonl --policy config/policies.json --database output/audits.sqlite --workers 4 --max-in-flight 8
-& $uv run --locked python -m voiceguard query --database output/audits.sqlite --run-id 2 --decision VIOLATION --policy-id P02 --output output/review.jsonl
-```
-
-Use `--input -` for UTF-8 JSONL on stdin. The default single worker commits and emits each line as it arrives. Concurrent mode drains the remaining window at EOF. Query accepts the emitted pseudonymous `--call-id`, plus `--processing-status` and `--severity`. Omit `--output` for stdout. Persistent audits write a JSON run summary to stderr. The hybrid operational policy now sends unresolved detected bypass attempts to REVIEW. Historical evaluation still reproduces the original decision rule. [Storage and metrics](docs/ARCHITECTURE.md) · [Measured systems runs](results/phase4/systems.json)
-
-## Environment and verification
-
-The full-system hybrid benchmark committed 100,000 distinct synthetic calls in 347.699 s (287.61 calls/s). Run a 100-call smoke check from the root with `.\.tools\bin\uv.exe run --locked python results/phase5/benchmark.py --size 100 --directory output/reproduction/smoke`. It writes the timing and ledger reconciliation to measurement.json in that directory. [Workload, configuration comparison and reproduction commands](docs/BENCHMARKS.md)
+## Native toolchain and tests
 
 Use PowerShell from the repository root. This workspace already contains the local toolchain and environment. For a fresh Windows x64 checkout, provision the same portable distributions once:
 
@@ -78,22 +82,3 @@ $uv = '.\.tools\bin\uv.exe'
 ```
 
 The exact interpreter and transitive dependencies are pinned in [.python-version](.python-version), [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock). Activation is optional. First installation needs network access.
-
-## Browse the safety reviewer dashboard
-
-From the repository root, launch the read-only localhost reviewer against a persisted SQLite ledger:
-
-```powershell
-$uv = '.\.tools\bin\uv.exe'
-& $uv run --locked python -m voiceguard dashboard --database output/phase5/smoke/audit.sqlite --port 8080
-```
-
-Then open `http://127.0.0.1:8080/`. To generate a small demonstration ledger on a fresh checkout first, run `.\.tools\bin\uv.exe run --locked python results/phase5/benchmark.py --size 100 --directory output/reproduction/smoke` (after copying or bootstrapping `output/semantic`) and point `--database` to `output/reproduction/smoke/audit.sqlite`. To inspect the full daily capacity ledger, pass `--database output/phase5/daily/audit.sqlite` (or `output/phase5/mixed/audit.sqlite` for replay and invalid-record demonstrations).
-
-The reviewer binds only to `127.0.0.1`, validates the `Host` header, enforces a strict Content Security Policy, opens SQLite in read-only mode (`?mode=ro`), and provides four views: **Overview** (distinct calls, canonical audits vs. attempts, decision/severity/policy charts, recent runs), **Audit explorer** (reference-prefix search, decision/severity/policy/run/unresolved-bypass filters, keyset pagination of 25 rows), **Audit detail** (redacted evidence, findings pagination, versions and fingerprints), and **Engineering evidence** (benchmark, latency, batching, model F1, human-review workload limits, and verification counts loaded from `results/`). Static assets live under `src/voiceguard/web/`.
-
-## Execution design
-
-JSONL → validation, normalization and identity checks → policy and temporal verification plus contextual language detection → evidence and decision aggregation → transactional storage → machine-readable reports, query/export and local read-only dashboard. The Docker packaging and final timed release command remain pending Phase 7.
-
-See [architecture](docs/ARCHITECTURE.md), [input contract](docs/INPUT_SCHEMA.md), [policy definitions](docs/POLICY_DEFINITIONS.md), [requirements](docs/MASTER_SPEC.md), [verification status](docs/PROJECT_STATUS.md), [compliance matrix](docs/ASSIGNMENT_COMPLIANCE.md) and [handover](docs/HANDOVER.md).

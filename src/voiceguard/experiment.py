@@ -2,7 +2,9 @@
 
 import json
 import platform
+import shutil
 import statistics
+import tempfile
 import time
 from pathlib import Path
 
@@ -26,7 +28,8 @@ from .policy import load_policy
 from .semantic import DIRECTORY, MODES, VERSION, fit, load_model, truth
 from .validation import parse_call
 
-RESULTS = Path("results/phase3")
+RESULTS = Path("output/experiment")
+TRAINED = RESULTS / "models"
 
 
 def write(path, obj):
@@ -36,8 +39,9 @@ def write(path, obj):
     temp.replace(path)
 
 
-def selected_model():
-    with (DIRECTORY / "selection.json").open("rb") as handle:
+def selected_model(directory=None):
+    directory = DIRECTORY if directory is None else directory
+    with (directory / "selection.json").open("rb") as handle:
         raw = handle.read(2049)
     if len(raw) > 2048:
         raise ValueError("Invalid model selection")
@@ -48,10 +52,41 @@ def selected_model():
         or "ids" not in chosen
     ):
         raise ValueError("Invalid model selection")
-    model = load_model(DIRECTORY / (chosen["mode"] + ".json.gz"))
+    model = load_model(directory / (chosen["mode"] + ".json.gz"))
     if [model.model_id, model.settings_id] != chosen["ids"]:
         raise ValueError("Selection fingerprint mismatch")
     return model
+
+
+def bootstrap():
+    frozen = json.loads(Path("results/phase3/training.json").read_bytes())
+    mode = frozen["selected"]
+    if mode not in MODES:
+        raise ValueError("Unknown frozen model")
+    ids = frozen["models"][mode]["ids"]
+
+    def verify(directory):
+        model = selected_model(directory)
+        if model.mode != mode or [model.model_id, model.settings_id] != ids:
+            raise ValueError("Model differs from frozen Phase 3 evidence")
+
+    if not DIRECTORY.exists():
+        DIRECTORY.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=DIRECTORY.parent) as temp:
+            stage = Path(temp) / "semantic"
+            stage.mkdir()
+            filename = mode + ".json.gz"
+            shutil.copyfile(Path("data/release") / filename, stage / filename)
+            write(stage / "selection.json", {"mode": mode, "ids": ids})
+            verify(stage)
+            try:
+                stage.rename(DIRECTORY)
+            except OSError:
+                if not DIRECTORY.is_dir():
+                    raise
+                # A concurrent bootstrap may have published first.
+    verify(DIRECTORY)
+    return {"directory": str(DIRECTORY), "selected": mode, "ids": ids}
 
 
 def metrics(y, pred):
@@ -142,7 +177,7 @@ def train():
         start = time.perf_counter()
         model = fit(training, val, mode, source)
         duration = time.perf_counter() - start
-        path = DIRECTORY / (mode + ".json.gz")
+        path = TRAINED / (mode + ".json.gz")
         model.save(path)
         report["models"][mode] = dict(
             validation=evaluate_split(model, val),
@@ -155,7 +190,7 @@ def train():
     chosen = max(MODES, key=lambda m: report["models"][m]["validation"]["macro_f1"])
     report["selected"] = chosen
     write(
-        DIRECTORY / "selection.json",
+        TRAINED / "selection.json",
         {"mode": chosen, "ids": report["models"][chosen]["ids"]},
     )
     write(RESULTS / "training.json", report)
@@ -220,12 +255,12 @@ def evaluate():
     test = [s for s in samples if s.split == "test"]
     heldout = {}
     for mode in MODES:
-        model = load_model(DIRECTORY / (mode + ".json.gz"))
+        model = load_model(TRAINED / (mode + ".json.gz"))
         if report["models"][mode]["ids"] != [model.model_id, model.settings_id]:
             raise ValueError("Evaluation model differs from trained artifact")
         heldout[mode] = evaluate_split(model, test)
     start = time.perf_counter()
-    model = selected_model()
+    model = selected_model(TRAINED)
     load_ms = (time.perf_counter() - start) * 1000
     policy = load_policy(Path("config/policies.json"))
     challenge = []
@@ -297,6 +332,9 @@ def evaluate():
 
 def execute(command):
     with threadpool_limits(limits=1):
-        return {"generate-data": generate_files, "train": train, "evaluate": evaluate}[
-            command
-        ]()
+        return {
+            "bootstrap": bootstrap,
+            "generate-data": generate_files,
+            "train": train,
+            "evaluate": evaluate,
+        }[command]()

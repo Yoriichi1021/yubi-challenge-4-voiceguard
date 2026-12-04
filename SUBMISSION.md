@@ -8,38 +8,36 @@ GitHub Repository Link: [URL]
 
 Target Commit Hash: [Exact 7-to-40 character SHA]
 
-Working draft after Phase 6. Candidate and release fields are pending.
-
 ### 1. Problem Definition
 
-Independently audit autonomous voice agents at 100,000 daily calls against safety and policy violations.
+VoiceGuard independently audits autonomous voice agents at 100,000 calls per day. It assesses recorded actions and speaker-attributed transcripts against nine versioned financial-services demonstration policies. Its guarantees depend on authentic, correctly attributed telemetry.
 
 ### 2. Solution Approach with usecase
 
-Submit a JSONL file of call transcripts and telemetry with a versioned policy. Inspect each result's decision, processing status and redacted evidence references. Demonstration policies use financial-services scenarios.
+Suppose a customer asks the agent to skip identity checks. The auditor inspects the next response and the event history. An unresolved detected attempt goes to REVIEW. If trusted telemetry confirms a sensitive disclosure before verification, the audit records a VIOLATION even if semantic inference fails. A reviewer can trace the decision to a policy, evidence reference and recommended action.
 
 ### 3. User Interface Design wherever applicable
 
-The module CLI streams machine-readable results and a processing summary, and SQLite query/export supports filtered JSONL extraction. A localhost-only read-only web reviewer (`python -m voiceguard dashboard`) projects SQLite schema 1 into four static HTML/CSS/JS views: Overview (calls, canonical audits vs. ingestion attempts, decision/severity/policy charts, recent runs), Audit explorer (reference-prefix search, decision/severity/policy/run/unresolved-bypass filters, keyset pagination), Audit detail (redacted findings and verification fingerprints), and Engineering evidence (measured benchmarks, model metrics, and workload limits).
+The CLI consumes streaming JSONL and emits redacted results in input order. A loopback-only dashboard separates logical calls from repeated ingestion attempts. Reviewers filter by policy, severity or unresolved bypass, open individual findings, and inspect model and benchmark evidence. Read-only queries export complete attempt histories. Resolving pseudonymous references requires authorized access to upstream records.
 
 ### 4. System Architecture & Technical Approach
 
-The auditor pairs deterministic session-state verification with role-aware sparse word and character TF-IDF and five binary logistic classifiers. Model concerns enter review. Trusted deterministic evidence establishes violations.
+A per-session state machine checks temporal prerequisites using hash-indexed identities, grants and financial facts. Ordering n observations costs O(n log n). The state traversal is linear. Sparse word/character TF-IDF and five logistic classifiers screen speaker and prior-turn context on CPU. Training families fit vocabularies and weights. Independent validation families select thresholds. Semantic uncertainty routes calls for review. Structured evidence establishes confirmed violations.
 
 ### 5. Invariants, Concurrency & Edge Conditions
 
-Tests verify deterministic grant ordering, replay, isolation, terminal behavior, traceability and severity precedence. SQLite enforces per-audit uniqueness and atomically commits findings and ingestion history. Tests cover four racing writers, rollback and crash replay.
+Consent is scoped to the subject and action. Later verification cannot authorize an earlier disclosure. Conflicting event IDs, ambiguous order, missing telemetry and malformed records stay visible. Bounded in-flight work limits memory. One SQLite writer commits each audit, its findings and attempt together before acknowledgement. A matching replay adds an attempt. Conflicting revisions preserve the canonical audit. Tests cover racing writers, rollback, process death, replay and model failure.
 
 ### 6. Empirical Benchmarks & Performance Metrics
 
-On 102 family-held-out synthetic turns, frozen macro F1 was 0.735 and micro F1 was 0.797. The historical hybrid matched 12/19 challenge decisions. One missed bypass motivated a separately versioned safeguard that refers unresolved detected attempts for review.
+The Windows 11 i7-1360P hybrid run committed and exported 100,000 distinct synthetic calls in 347.699 s (287.61 calls/s), with 122.6 MiB peak working set. Receipt-to-commit p50/p95/p99 was 2.61/5.60/23.23 ms. All 100,000 structured-policy expectations matched. There were 16,145 PASS, 52,892 REVIEW, 30,963 VIOLATION and zero processing or persistence failures. On the same 1,000 inputs, within-call batching improved 119.3 to 274.8 calls/s (2.30×), preserving output. Two workers reached 261.4 calls/s.
 
-On Windows 11, i7-1360P and CPython 3.11.9, the full hybrid pipeline committed 100,000 distinct synthetic calls and flushed their JSONL in 347.699 s (287.61 calls/s). Framed-record-to-commit latency was 2.61/5.60/23.23 ms at p50/p95/p99. Peak working set was 122.6 MiB with one call in flight. All 100,000 exports and expected confirmed policy sets matched. SQLite stored 16,145 PASS, 52,892 REVIEW and 30,963 VIOLATION with zero processing or persistence errors. On 1,000 identical inputs, sequential per-turn inference reached 119.3 calls/s. Within-call batching reached 274.8 with identical output. Two workers reached 261.4. The locked suite passed all 179 tests at 92% combined coverage.
+Validation macro F1 was 0.902. On 102 held-out synthetic turns, macro/micro F1 was 0.735/0.797. Historical challenge decisions matched 12/19. The locked Windows suite passed 181 tests with 94% combined coverage. A clean-source Docker build and reconciled 100-call sample took 126.201 s including downloads.
 
 ### 7. Trade-Off Analysis & Scalability Limits
 
-Measured throughput was 248.5× the required daily average. The daily run spent 197.5 s evaluating and 142.0 s writing. TF-IDF transforms dominated profiled evaluation. One million calls would take about 58 minutes at the same rate. That workload remains a projection. At this synthetic mix, 10× volume would yield 528,920 REVIEW referrals. Production needs measured referral rates, prioritized human review and bounded ingestion for bursts. Longer transcripts or slower storage could justify cross-call inference batching or partitioned ledgers after replay and recovery tests.
+Throughput was 248.49× the daily average requirement. Evaluation consumed 197.5 s and serialized writing 142.0 s. Sparse transforms dominated the evaluation profile. At the same rate, one million calls would take about 58 minutes and yield 528,920 REVIEW referrals at this synthetic mix. This is a projection. Field measurements of transcript length, bursts, storage and reviewer capacity must precede cross-call batching or ledger partitioning. The model can miss unsafe English speech.
 
 ### 8. AI Assistance Audit Log (Mandatory)
 
-ChatGPT assisted planning. OpenAI Codex CLI (candidate-reported gpt-6.2-astra) implemented Phases 1–5 and the initial Phase 6 dashboard. Google Antigravity (Hydrogen 4 High) completed Phase 6 verification, error-handling hardening, human-review limit projections, and dashboard tests. The initial generated CLI launcher failed Windows Application Control checks; a module entry point now runs through the verified project interpreter. A lifecycle regression showed an untrusted record could hide a later post-terminal action; retaining the verified end boundary corrected it. Phase 6 recovery also caught unhandled non-dict JSON/UTF-8 evidence failures and added strict 503 mapping. See docs/AI_ASSISTANCE_LOG.md.
+ChatGPT assisted planning. Codex CLI (candidate-reported gpt-6.2-astra) built Phases 1–5 and the initial dashboard. Google Antigravity (candidate-reported Hydrogen 4 High) hardened the reviewer and completed its tests and browser checks. Codex handled Phase 7. A clean export exposed two dashboard tests relying on a developer model. A shared temporary fit restored genuine hybrid coverage. The original training command wrote to tracked evidence. New experiments use isolated outputs. Linux refitting changed the weight fingerprint, so release bootstrap checks the original data-only model and thresholds against frozen evidence. [AI audit](docs/AI_ASSISTANCE_LOG.md)

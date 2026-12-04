@@ -98,7 +98,7 @@ def main() -> int:
         "--version", action="version", version=f"%(prog)s {version('voiceguard')}"
     )
     commands = parser.add_subparsers(dest="command")
-    for name in ("generate-data", "train", "evaluate"):
+    for name in ("bootstrap", "generate-data", "train", "evaluate"):
         commands.add_parser(name)
     audit = commands.add_parser("audit", help="Audit a JSONL file or stdin.")
     audit.add_argument(

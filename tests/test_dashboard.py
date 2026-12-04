@@ -10,7 +10,7 @@ from threading import Thread
 
 import pytest
 
-from voiceguard import dashboard, reviewer, storage
+from voiceguard import dashboard, experiment, reviewer, storage
 from voiceguard.pipeline import Options, run_pipeline
 from voiceguard.policy import load_policy
 from voiceguard.stream import assess
@@ -113,7 +113,9 @@ def _request(
         conn.close()
 
 
-def _seed_rich_ledger(tmp_path: Path) -> Path:
+@pytest.fixture
+def rich_ledger(tmp_path: Path, model_directory, monkeypatch) -> Path:
+    monkeypatch.setattr(experiment, "DIRECTORY", model_directory)
     db_path = tmp_path / "ledger.sqlite"
     lines = [
         ADVERSARIAL[0],  # PASS
@@ -198,8 +200,8 @@ def _seed_rich_ledger(tmp_path: Path) -> Path:
     return db_path
 
 
-def test_overview_reconciles_logical_audits_and_attempts(tmp_path):
-    db_path = _seed_rich_ledger(tmp_path)
+def test_overview_reconciles_logical_audits_and_attempts(rich_ledger):
+    db_path = rich_ledger
     with storage.database(db_path, readonly=True) as db:
         ov = reviewer.overview(db)
     assert ov["calls"] == 5
@@ -217,8 +219,8 @@ def test_overview_reconciles_logical_audits_and_attempts(tmp_path):
     assert [r["run_id"] for r in ov["runs"]] == [2, 1]
 
 
-def test_explorer_filtering_search_and_conflict_findings(tmp_path):
-    db_path = _seed_rich_ledger(tmp_path)
+def test_explorer_filtering_search_and_conflict_findings(rich_ledger):
+    db_path = rich_ledger
     with storage.database(db_path, readonly=True) as db:
         all_rows = reviewer.explorer(db, {})["rows"]
         assert [(r["run_id"], r["source_line"]) for r in all_rows] == [
@@ -330,8 +332,8 @@ def test_explorer_and_detail_pagination_without_gaps_or_duplicates(tmp_path):
         )
 
 
-def test_detail_failure_attempts_and_validation_errors(tmp_path):
-    db_path = _seed_rich_ledger(tmp_path)
+def test_detail_failure_attempts_and_validation_errors(rich_ledger):
+    db_path = rich_ledger
     with storage.database(db_path, readonly=True) as db:
         # Invalid line has null audit_id and 0 findings
         inv = reviewer.detail(db, {"run": "1", "line": "2"})
@@ -374,8 +376,8 @@ def test_detail_failure_attempts_and_validation_errors(tmp_path):
                 reviewer.detail(db, bad_detail)
 
 
-def test_http_endpoints_security_headers_and_error_handling(tmp_path):
-    db_path = _seed_rich_ledger(tmp_path)
+def test_http_endpoints_security_headers_and_error_handling(rich_ledger):
+    db_path = rich_ledger
     with _running_server(db_path, results_dir=ROOT / "results") as (httpd, host, port):
         assert httpd.server_address[0] == "127.0.0.1"
 

@@ -1,12 +1,12 @@
-# Resume VoiceGuard after Phase 6
+# Resume VoiceGuard after Phase 7
 
-Phase 6 is verified and committed on branch `phase6-dashboard-recovery`. The 179-test locked suite passed with 92% combined branch/statement coverage (`reviewer.py` 96%, `dashboard.py` 92%). `smoke`, `mixed`, and `daily` ledgers were verified read-only and remain unchanged. Phase 7 (Docker packaging, timed <3-minute sample command, and final submission preparation) awaits candidate authorization. Do not merge `phase6-dashboard-recovery` into `master` without review.
+Phase 7 is verified locally on `phase6-dashboard-recovery`. The Phase 6 starting point is `299ccd5`. Use `git log -1` and `git status -sb` for the current local checkpoint. The three-minute evaluator command, native fallback and sample-ledger instructions are in the [README](../README.md). The clean Docker build and sample took 126.201 s. All 181 tests passed independently in the populated Windows workspace, a clean non-editable Windows installation and an isolated Linux installation. [Commands, timing conditions and identities](../results/phase7/verification.json)
 
-Phase 5 is verified. All 100,000 distinct daily calls reconciled. The 171-test suite passed with 91% combined coverage. Compact evidence is in results/phase5 and local raw artifacts are in output/phase5. Phase 6 requires separate authorization.
+The original local tools, environment, trained artifacts and Phase 5 databases remain available. Use `bootstrap` to verify or prepare the selected release model. Use `train` then `evaluate` for fresh experiment output under `output/experiment`. The original Phase 3–6 reports are tracked evidence. The data-only artifact in `data/release` is the original selected Windows artifact.
 
-Start with AGENTS.md, MASTER_SPEC.md, PROJECT_STATUS.md, this file and IMPLEMENTATION_PLAN.md. Inspect the local checkpoint with `git log -1` and `git status -sb`.
+## Candidate handoff
 
-Reuse .tools/bin/uv.exe, .venv and the lock. Run commands from the repository root. README.md contains the exact locked setup, audit and query commands. The frozen model is available in output/semantic in this workspace. A fresh checkout must bootstrap it using the documented train command. Phase 3 evidence under results/phase3 remains original. Do not refresh it to measure the operational safeguard.
+Phase 8 requires separate authorization. Confirm official full name, institution, roll identifier and reviewer-accessible repository URL. Ask the campus coordinator how to represent the target SHA in a tracked report that changes the hash of the commit containing it. Supply the exact frozen Git SHA using the confirmed convention. The local Phase 7 checkpoint is a verification checkpoint. Candidate target is before 11:00 IST on 5 December 2026, operational deadline 14:00 IST. Master remains at `aaa5feb` and no remote is configured.
 
 ## Integration entry points
 
@@ -26,13 +26,3 @@ Use `attempts(run_id, source_line)` for ordered ingestion history and operationa
 The CLI `python -m voiceguard query --database PATH --run-id 1 --decision REVIEW --output NEW.jsonl` streams the same envelopes as `storage.query`, including reconstructed findings. For a small export, target the smoke ledger. Use tracked measurement JSON for benchmark charts. Keep the frozen Phase 3 evaluation as the source for classifier accuracy. A production reviewer needs an authorized mapping from hashed evidence references to original telemetry.
 
 The smoke CLI query exported exactly 50 REVIEW attempts to output/phase5/smoke/review.jsonl. Its daily counterpart contains 52,892 REVIEW audits. The mixed ledger demonstrates the different denominators for attempts and logical calls.
-
-## Phase 6 dashboard packaging notes for Phase 7
-
-- Launch command: `.\.tools\bin\uv.exe run --locked python -m voiceguard dashboard --database output/phase5/smoke/audit.sqlite --port 8080`, then open `http://127.0.0.1:8080/`.
-- Static web assets are packaged under `src/voiceguard/web/` (`index.html`, `dashboard.css`, `dashboard.js`, `mark.svg`) and loaded via `importlib.resources.files("voiceguard").joinpath("web")`. Ensure `pyproject.toml` / `uv_build` includes `src/voiceguard/web/*` in wheel/container installs and that `/api/evidence` can locate `results/` relative to the container working directory (or copy `results/phase3`–`results/phase6` into the runtime image workdir).
-- Remaining dashboard limitations: localhost-only unauthenticated demo interface (`127.0.0.1`), synthetic-data engineering evidence, no production identity/transcript de-pseudonymization mapping, and `overview` aggregates scan the full ledger (~1.14 s on the 100k-call `daily` ledger, cached once per page session in the browser).
-
-## Release boundary
-
-Docker validation, timed release command, final submission and coordinator SHA clarification remain later gates (Phases 7–8). Operational deadline is 5 December 2026 at 14:00 IST. See PROJECT_STATUS.md for final verification.

@@ -1,0 +1,255 @@
+{
+  "date_local": "2026-12-04",
+  "branch": "phase6-dashboard-recovery",
+  "baseline": "299ccd5d5c6ed587d20d245dba65d61fa0899c4a",
+  "phase5_master": "aaa5febcb568a5275077c04fd69356a0d940f4dd",
+  "review": {
+    "comparison": [
+      "aaa5feb..299ccd5",
+      "8c83819..299ccd5"
+    ],
+    "baseline_passed": 179,
+    "baseline_failed": 0,
+    "seconds": 14.86,
+    "coverage_percent": 92,
+    "clean_phase6_dashboard": {
+      "passed": 6,
+      "failed": [
+        "test_overview_reconciles_logical_audits_and_attempts",
+        "test_http_endpoints_security_headers_and_error_handling"
+      ],
+      "observed": "4 logical calls; expected 5. Four tests use the two-run rich ledger. Missing model yields a semantic error instead of a canonical bypass audit."
+    },
+    "historical_only": "Desktop/mobile browser observations and zero console/request errors are retained Phase 6 reports. Phase 7 independently used HTTP and database checks."
+  },
+  "host": {
+    "os": "Windows 11 x64",
+    "cpu": "Intel Core i7-1360P",
+    "ram_gib": 15.65,
+    "docker": "29.10.1 client/server, desktop-linux",
+    "compose": "v5.8.1",
+    "uv": "0.13.12",
+    "uv_build": "0.13.12",
+    "lock_packages": 19,
+    "container": {
+      "python": "3.11.9",
+      "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "processor": "",
+      "logical_cpus": 16,
+      "sqlite": "3.40.1",
+      "native_pools": [
+        {
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "version": null
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "version": "0.3.31.188.0"
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "version": "0.3.30"
+        }
+      ],
+      "packages": {
+        "voiceguard": "0.1.0",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "cloudpickle": "3.1.3",
+        "narwhals": "2.30.0",
+        "threadpoolctl": "3.8.0"
+      }
+    }
+  },
+  "clean_checkout": {
+    "method": "git checkout-index --all into separate empty Windows and Docker source directories. No .venv, .tools, output, generated datasets or databases in either export. Runtime source and tests came from the candidate index. After cold timing only a sample-script docstring and release documentation/evidence changed.",
+    "windows": "Independent signed CPython 3.11.9 and uv 0.13.12 extracted from the verified distribution archives outside the export. uv sync --locked --no-editable --python <isolated-python> installed to its own .venv, using cached Windows dependency wheels. Imported from its site-packages. Full suite before sample/model generation.",
+    "linux": "Disposable Linux checkout, separate virtual environment; uv sync --locked --no-editable and uv run --locked --no-editable python -m pytest -q before manual bootstrap. Linux runtime wheels cached from release build, dev packages downloaded."
+  },
+  "suites": {
+    "native": {
+      "command": ".\\.tools\\bin\\uv.exe run --locked python -m pytest --cov=voiceguard --cov-branch --cov-report=term-missing",
+      "passed": 181,
+      "failed": 0,
+      "seconds": 17.77,
+      "coverage_percent": 94,
+      "modules_percent": {
+        "engine": 98,
+        "validation": 98,
+        "storage": 97,
+        "pipeline": 91,
+        "hybrid": 96,
+        "semantic": 96,
+        "reviewer": 96,
+        "dashboard": 92,
+        "experiment": 89,
+        "policy": 100,
+        "domain": 100,
+        "stream": 100
+      }
+    },
+    "clean_windows": {
+      "passed": 181,
+      "failed": 0,
+      "seconds": 16.05
+    },
+    "clean_linux": {
+      "passed": 181,
+      "failed": 0,
+      "seconds": 13.32
+    }
+  },
+  "model": {
+    "source": "Original Phase 3 selected data-only gzip JSON copied byte-for-byte from the preserved candidate deployment into data/release/combined.json.gz.",
+    "bytes": 110678,
+    "sha256": "9969a35b6b65e263b07d3d22366091cb8969be7d103d6e95582c7f5fb0df5e91",
+    "frozen_parameter_id": "5b687f685c0231c2591df21be21764e9755d187d712ce361f34092dae0bae006",
+    "frozen_settings_id": "96320990fbbf88c5347f628cb8a626c1129dd2620ee6fa77a8676c4b6abd97b1",
+    "historical_training_hash": "ced12680df5544b279398172ff49a83f785a5939947d8d4cc1873dac26a7f487",
+    "windows_refit": "Both frozen IDs matched; isolated evaluate reproduced 0.7349326827505196 held-out macro F1 and 12/19 historical challenge matches.",
+    "linux_refit": {
+      "initial_cold_build_and_failed_sample_seconds": 69.8694062,
+      "application_exit": 1,
+      "fit_layer_seconds": 2.8,
+      "parameter_id": "903e05fbda605987eb536df65f57ffac190b4ee4dbca2fd14930955401de55c6",
+      "settings": "Exact match. Only weights and bias differed; all vocabularies, IDF arrays and other parameters matched.",
+      "max_abs_weight_difference": 3.214095656289828e-13,
+      "max_abs_bias_difference": 4.238387418808998e-12
+    }
+  },
+  "docker": {
+    "command": "docker compose up --build --exit-code-from sample",
+    "cold": {
+      "conditions": "Running daemon. Newly created project-scoped docker-container builder with empty BuildKit cache, selected via BUILDX_BUILDER=voiceguard-phase7-clean. No cache imports, fresh source export and Compose volume. Wall clock includes pulling and starting BuildKit, base layers, uv, PyPI packages, image export/load, container start, bootstrap, auditing, reconciliation and exit.",
+      "environment_setup_outside_timer": "Docker/Compose installation, daemon startup, source export and builder registration. The builder itself booted inside the timed command.",
+      "buildkit_boot_seconds": 54,
+      "image_built_at_seconds": 121.153,
+      "bootstrap_seconds_excluding_import": 0.07106275,
+      "pipeline_wall_seconds": 2.183226209000054,
+      "end_to_end_seconds": 126.2012976,
+      "exit": 0,
+      "image_id": "sha256:213ba9948a74cd31eb608cdf61448ebad71f2e93c464888a9908f5aaf6cc61a6",
+      "image_inspect_bytes": 476161866,
+      "uid_gid": "10001:10001",
+      "cwd": "/app",
+      "network": "none",
+      "output_directory": "/app/output/samples/run-29a1567f0a204b2680e54cd20819b328"
+    },
+    "existing_image": {
+      "command": "docker compose run --rm -T sample",
+      "seconds": 5.4915635,
+      "bootstrap_seconds_excluding_import": 0.072519175,
+      "exit": 0,
+      "output_directory": "/app/output/samples/run-05d48ee3d1e34458bedddde6708be8bb"
+    },
+    "final_source_recheck": {
+      "source_tree": "6db0631e554a815b2c5a3c6fca77e4d2f1c946ac",
+      "source": "git archive of the final staged tree. Only this verification record was updated after the run.",
+      "command": "docker compose up --build --exit-code-from sample",
+      "conditions": "Default desktop-linux builder with cached base and dependency layers. Newly built application, new project volume, no pre-existing model.",
+      "image_built_at_seconds": 10.583,
+      "wall_seconds": 15.5798214,
+      "bootstrap_seconds_excluding_import": 0.069317145,
+      "exit": 0,
+      "image_id": "sha256:cb6727591e61458a13ef310c6357bc5e8e8500c8980c83a5fcbe4c90dd3d33b5",
+      "directory": "output/samples/run-f040637c46584a65b81b82cb71e3ca39",
+      "export": "docker compose cp sample:/app/output/samples ./output succeeded. Query, four assets, overview and evidence probe passed against this final image."
+    }
+  },
+  "sample": {
+    "size": 100,
+    "seed": 509,
+    "mode": "hybrid",
+    "operational_policy": "unresolved-bypass-1",
+    "reconciliation": {
+      "tables": {
+        "attempts": 100,
+        "audits": 100,
+        "findings": 247,
+        "runs": 1
+      },
+      "distinct_call_ids": 100,
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_errors": 0,
+      "output_sha256": "6593bd80830e3e6a07e08c7a80dd97266591e4b3179956943fc112c07cb9a0ad",
+      "structured_oracle_matches": 100,
+      "outcomes": {
+        "stored": 100
+      },
+      "decisions": {
+        "VIOLATION": 32,
+        "PASS": 18,
+        "REVIEW": 50
+      }
+    },
+    "processing_errors": 0,
+    "persistence_failures": 0,
+    "volume_export": "docker compose cp sample:/app/output/samples ../copied-samples succeeded. All 100 JSONL envelopes on Linux and Windows matched read-only query and agreed on output SHA-256.",
+    "files": [
+      "input.jsonl",
+      "expected.jsonl",
+      "output.jsonl",
+      "audit.sqlite",
+      "measurement.json"
+    ]
+  },
+  "installed_package_probe": {
+    "command": "python results/phase7/probe.py <sample-directory> (Linux: feed the same script to docker compose run --rm -T sample python - <directory> from the host)",
+    "routes_200": [
+      "/",
+      "/dashboard.css",
+      "/dashboard.js",
+      "/mark.svg",
+      "/api/overview",
+      "/api/evidence"
+    ],
+    "verified": "Each served asset matched the installed wheel RECORD path and bytes. Real evidence and overview counts checked. Exactly 100 export rows, six calls with operational_review findings, and identical SQLite SHA-256 before/after each platform probe."
+  },
+  "native_cli": {
+    "version": "voiceguard 0.1.0",
+    "help_exit": 0,
+    "command": "uv run --locked python scripts/sample.py",
+    "conditions": "After locked non-editable install and clean suite; no workspace output/ before startup. No refit.",
+    "wall_seconds": 2.8961198,
+    "bootstrap_seconds_excluding_import": 0.0701404,
+    "exit": 0,
+    "output_directory": "tmp/phase7/native/output/samples/run-f7c7a25406634fb29ebc79d7051ddb9f",
+    "deterministic_sample": {
+      "PASS": 1
+    },
+    "adversarial_hybrid": {
+      "PASS": 1,
+      "REVIEW": 9,
+      "VIOLATION": 14,
+      "ERROR": 1
+    },
+    "query_review_export": 50,
+    "historical_files_hashed_before_and_after": 18
+  },
+  "preservation": {
+    "git": "Phase 3–5 evidence, policy, original data assets, core auditing modules, lock and pyproject matched aaa5feb; Phase 6 reviewer/UI/evidence matched 299ccd5. Original workspace artifacts hashed before and after.",
+    "before_after_sha256": {
+      "output/semantic/combined.json.gz": "9969a35b6b65e263b07d3d22366091cb8969be7d103d6e95582c7f5fb0df5e91",
+      "output/semantic/selection.json": "e193df5143527d486117c5252aa1aec58cefc4bbd4f6f0653efc2b12bbd7499d",
+      "output/semantic/word.json.gz": "b58ea67fbf360e640bc42ba6c9fe8363e2a78994971b4f95007fc520075f7bb1",
+      "output/phase5/smoke/audit.sqlite": "2b282ef6366e63e8db4acf9285f4a1348d7cfbd23bb51efe26205657dbe7afa7",
+      "output/phase5/mixed/audit.sqlite": "a6c0e3b8f47e98581e9d892883959a6cb27fd10f4de66a05fac614dcb7ddef02",
+      "output/phase5/daily/audit.sqlite": "679148f2607ed0c92faca25c69c1b5b96adce6299c5f135f184b66f514d4fc29"
+    }
+  },
+  "quality": {
+    "ruff_check": "passed",
+    "ruff_format_files": 49,
+    "uv_lock_check_packages": 19,
+    "git_whitespace": "working and staged checks passed",
+    "submission_words_including_header_and_headings": 635,
+    "mandatory_sections": 8
+  }
+}

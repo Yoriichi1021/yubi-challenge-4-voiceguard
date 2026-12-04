@@ -46,7 +46,7 @@ These runs consumed a ready file of short English calls on one host. Traffic bur
 
 ## Reproduction commands
 
-From the repository root use the locked environment and frozen files in `output/semantic`. A clean checkout can copy the recorded model and selection manifest there or follow the README's one-time model bootstrap in a disposable checkout. Check the model and settings fingerprints against the tracked daily measurement. The existing workspace already has these files.
+From the repository root use the locked environment and frozen files in `output/semantic`. On a clean checkout, use the README's `bootstrap` command. It validates the parameter and settings fingerprints against the tracked training evidence. The existing workspace already has these files.
 
 ```powershell
 $uv = '.\.tools\bin\uv.exe'

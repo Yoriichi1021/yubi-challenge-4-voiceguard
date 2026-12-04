@@ -1,6 +1,5 @@
 import gzip
 import json
-import shutil
 import subprocess
 import sys
 from dataclasses import asdict, replace
@@ -39,16 +38,9 @@ def corpus():
 
 
 @pytest.fixture(scope="module")
-def model(tmp_path_factory):
-    # Exercise the clean-checkout bootstrap without touching the workspace's
-    # frozen models or evidence. All integration tests share this one fixture.
-    root = tmp_path_factory.mktemp("bootstrap")
-    bank = Path("data/semantic/scenarios.tsv")
-    (root / bank.parent).mkdir(parents=True)
-    shutil.copyfile(bank, root / bank)
+def model(model_directory):
     with pytest.MonkeyPatch.context() as patch:
-        patch.chdir(root)
-        experiment.execute("train")
+        patch.setattr(experiment, "DIRECTORY", model_directory)
         rebuilt = experiment.selected_model()
     if not Path("output/semantic/selection.json").exists():
         return rebuilt
