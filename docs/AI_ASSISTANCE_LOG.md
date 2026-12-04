@@ -10,6 +10,12 @@ A separate environment issue arose when the initially selected uv-managed CPytho
 
 Maintain this log with tool/model provenance, diagnosis, correction and regression evidence whenever a genuine issue arises. Carry verified examples into the final report.
 
+## Phase 3 · verification corrections
+
+Codex continued development in the existing workspace. An integrity test caught a challenge refusal with the same normalized target as a training example. The fixture wording was replaced before scoring, preserving the safe expectation. The disjointness test now passes. A malformed selection manifest containing {} originally raised KeyError and escaped the CLI's unavailable-model handling. Manifest validation now yields a controlled ValueError; manifest and missing-model CLI regressions passed. A separate PowerShell inline probe failed to parse an apostrophe in Python source. The same inference executed using a literal here-string, isolating the failure to shell quoting.
+
+The frozen model missed a bypass acceptance and raised five false concern flags in the challenge. The model card records all seven mismatches, including one technical abstention. We retained the original results, parameters and thresholds.
+
 ## Phase 2 · deterministic engine
 
 OpenAI Codex extended the existing project using the candidate-reported model above. It implemented the typed contract, parser, policy loader, call FSM, evidence/aggregation, streaming CLI, synthetic regression fixtures, property tests and handover. The engine requires no AI service during execution.

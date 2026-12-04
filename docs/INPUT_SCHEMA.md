@@ -87,6 +87,10 @@ IDENTITY_VERIFIED and CONSENT_GRANTED optionally carry metadata.expires_at stric
 
 Source labels must match the configured case-sensitive allowlist for their event type. This demonstration assumes producer bindings at the file boundary. A matching label is not cryptographic authentication. An actual deployment needs authenticated channels, subject binding and completeness guarantees. Within a contiguous trusted prefix, absence of a required grant establishes a configured violation. Missing or conflicting history only establishes uncertainty. The wire format cannot detect an upstream producer omitting and renumbering records.
 
+## Hybrid result extension
+
+HybridResult adds deterministic_audit_id, model_fingerprint and settings_fingerprint. audit_id binds these to the hybrid version. SemanticFinding adds score, band, thresholds and model_version, with null score for unavailable or abstained inference. The existing coverage and processing fields distinguish incomplete checks. Source references retain their deterministic pseudonymization. A completed PASS is scoped to enabled rules, model, language and thresholds.
+
 ## Result fields and evidence resolution
 
 A parsed record yields pseudonymous call_id, revision, audit_id, schema_version, engine_version, policy_version, policy_fingerprint, coverage, processing_status, decision, severity, findings, diagnostic and source_line. An unprocessable line yields ERROR with null decision, identifiers and severity, a safe diagnostic code and no findings. Policy and engine metadata remain available. Inspect every result even when the CLI returns 0.

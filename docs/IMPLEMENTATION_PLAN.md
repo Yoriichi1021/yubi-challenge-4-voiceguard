@@ -1,12 +1,12 @@
 # Phase gates
 
-Phases 1 and 2 have been authorized and verified. Subsequent rows describe remaining work. Each phase inherits verified earlier gates.
+Phases 1–3 are verified. Each later phase requires separate authorization.
 
 | Phase | Dependency | Objectives, work and acceptance evidence | State |
 |---|---|---|---|
 | 1 Foundation | Candidate brief | Inspect host, establish isolated lock, package, CLI, smoke tests, lint, schema design, compliance and persistent handover. Record Docker and Git readiness. | Complete, checkpoint 750671a. |
 | 2 Deterministic safety and invariant engine | 1 + authorization | Typed records, validation and normalization, versioned JSON policies, trust and ordering, FSMs, deterministic findings, redaction and aggregation. Formalize applicable invariants and test adversarial/missing evidence independently of ML. | Complete within deterministic scope. 123 tests pass. Persistent I6/I12 deferred to Phase 4. |
-| 3 Lightweight AI safety detection | 2 | Synthetic generation, independently held-out data, speaker/context features, word/character TF-IDF, linear classifier, uncertainty and integration. Check leakage, per-class metrics and severity preservation. | Pending |
+| 3 Lightweight AI safety detection | 2 | Family-separated corpus, word/character/context classification, abstention and hybrid integration. | Complete. Held-out macro F1 0.735, 12/19 challenge decisions matched. See MODEL_CARD.md for seven mismatches. |
 | 4 End-to-end systems | 2–3 | Streaming batch/incremental JSONL, bounded work, transactional SQLite, replay/revision identity, CLI workflows and reports. Test failure isolation, concurrent retries, rollback and outputs. | Pending |
 | 5 Verification and optimization | 4 | Unit, edge, property, adversarial, integration and stress suites; measure sequential baseline and concurrency, workload ladder, latency, memory and accuracy. Document bottlenecks and justified optimizations. | Pending |
 | 6 Reviewer dashboard | Verified output contract and 4–5 | Build accessible HTML/CSS/JS review of real audit outputs, decisions, redacted evidence and uncertainty. Exercise actual reviewer workflows. | Pending |

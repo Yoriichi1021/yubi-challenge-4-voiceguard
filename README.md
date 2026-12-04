@@ -4,7 +4,7 @@
 
 > Establish a rigorous validation framework to continuously audit autonomous voice agents operating at a scale of 100,000 daily calls against policy violations and safety breaches.
 
-The Phase 2 auditor reads UTF-8 JSONL calls, checks trusted structured telemetry and a narrow set of speaker-attributed utterances, and emits redacted findings. Its PASS applies only to the enabled deterministic checks. Demonstration policy settings are project assumptions.
+VoiceGuard audits UTF-8 JSONL calls against configurable financial-services demonstration policies. The default deterministic mode verifies trusted telemetry and narrow speaker-attributed patterns. Hybrid mode adds English semantic screening, with uncertain findings routed to review.
 
 ## Audit a file
 
@@ -17,6 +17,20 @@ $uv = '.\.tools\bin\uv.exe'
 ```
 
 Each input line yields one JSON object on stdout. A summary goes to stderr. Use `--output PATH` to create a new UTF-8 JSONL file. Exit 0 means the stream completed, including records with violations or processing errors. Exit 1 indicates I/O failure, which can leave a partial output file. Exit 2 indicates invalid policy or arguments. Inspect each result's processing status and decision. The adversarial example intentionally includes one malformed line.
+
+## Run the hybrid auditor
+
+From a fresh locked checkout, generate the demonstration input and prepare the model once. In the existing workspace the frozen artifacts under output/semantic are ready for use.
+
+```powershell
+$uv = '.\.tools\bin\uv.exe'
+& $uv run --locked python -m voiceguard generate-data
+& $uv run --locked python -m voiceguard train
+& $uv run --locked python -m voiceguard audit --mode hybrid --input data/generated/challenge-calls.jsonl --policy config/policies.json
+& $uv run --locked python -m voiceguard evaluate
+```
+
+Training and evaluation refresh their respective JSON evidence. The recorded model achieved 0.735 held-out macro F1 and matched 12/19 challenge decisions. The challenge includes a missed agent bypass that received PASS. [Model card](docs/MODEL_CARD.md) · [Dataset card](docs/DATASET_CARD.md)
 
 ## Environment and verification
 

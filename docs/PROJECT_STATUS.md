@@ -1,12 +1,15 @@
-# Phase 2 verified · 3 December 2026
+# Phase 3 verification · 4 December 2026
 
-The deterministic auditor is implemented and tested. Phase 3 requires separate authorization. Repository root is C:\Users\Asish\Desktop\Yubi_Challenge. The existing Phase 1 commit is 750671a28c3d65fd47c3c0e38dced4f026a15023. Git identity is configured; no remotes were present. Retrieve the Phase 2 checkpoint with `git log -1 --format=%H --grep="implement deterministic safety"`.
+The frozen combined model, threshold fingerprints and synthetic corpus match the original training evidence. Evaluation is complete. Validation macro F1 was 0.902 and held-out macro F1 was 0.735. The separate challenge matched 12/19 expected call decisions. One agent bypass example incorrectly received a completed PASS. Keep these results with the current model.
+
+Phase 3 verified on the existing locked environment. All 146 tests passed, including the original 123 and 23 semantic cases. Combined branch/statement coverage was 87% overall, 98% for the deterministic engine and validation, 100% for policy/domain/stream, 96% for semantic inference and 88% for hybrid integration. CLI subprocesses and the separately executed evaluation command are outside most suite coverage. Ruff lint/format and the 19-package lock check passed. All 25 deterministic fixtures retained their expected outcomes. A temporary bootstrap test rebuilt disposable artifacts from the tracked scenario bank; the deployed weights, selection and evaluation JSON remained frozen. Confirm the latest local checkpoint via git log -1.
+
 
 ## Environment
 
 Windows 11 x64 on Intel Core i7-1360P with 16 logical processors and about 16 GB RAM (Phase 1 inventory). Phase 2 rechecked project-local uv 0.13.12, project CPython 3.11.9, global Python 3.14.7, Docker daemon 29.10.1 and Compose v5.8.1. The five original tests passed before edits. Existing .venv, .tools, pyproject.toml and uv.lock were reused. No installation, global configuration or dependency changes.
 
-## Verification evidence
+## Historical Phase 2 verification evidence
 
 Commands below use `$uv = '.\.tools\bin\uv.exe'` in PowerShell.
 
@@ -25,7 +28,7 @@ The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases
 
 ## Remaining
 
-No Phase 2 implementation blocker. Planned work includes Phase 3 semantic detection and held-out evaluation, Phase 4 persistent idempotency and concurrency, workload measurements, dashboard, Docker release validation and coordinator handoff. Final SHA representation in the tracked report still needs coordinator clarification.
+Phase 4 requires separate authorization. Concurrency, persistent idempotency, operational benchmarks, dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

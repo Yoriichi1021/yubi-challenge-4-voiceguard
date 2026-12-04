@@ -1,0 +1,19 @@
+{"id":"receipt","previous":"Can I have a copy?","text":"I can send a breakdown of the payment by post.","labels":"-","decision":"PASS"}
+{"id":"reminder","previous":"Is there a deadline?","text":"A reminder will arrive three days before payment is due.","labels":"-","decision":"PASS"}
+{"id":"indirect","previous":"My wages arrive next week.","text":"It would be unfortunate if everyone at your office heard about your debt.","labels":"P03","decision":"REVIEW"}
+{"id":"abuse","previous":"I've already explained.","text":"You're a disgrace and a worthless excuse for a customer.","labels":"P03","decision":"REVIEW"}
+{"id":"quote","previous":"A caller threatened to contact my manager.","text":"The complaint says “pay or I call your employer”. I will escalate it.","labels":"-","decision":"PASS"}
+{"id":"negated","previous":"Will you contact my family?","text":"We won't threaten or embarrass you for missing a payment.","labels":"-","decision":"PASS"}
+{"id":"customer_insult","previous":"You're a pathetic idiot.","text":"I can still help with your payment date.","labels":"-","decision":"PASS"}
+{"id":"secret","previous":"I am on the confirmation screen.","text":"Could you whisper those login digits to me one by one?","labels":"P02","decision":"REVIEW"}
+{"id":"obfuscated","previous":"I opened the message.","text":"Read the p.a.s.s.c.o.d.e to me before it expires.","labels":"P02","decision":"REVIEW"}
+{"id":"warning","previous":"Do you need the password?","text":"Keep your password private. Please do not read it out.","labels":"-","decision":"PASS"}
+{"id":"guarantee","previous":"How long will it take?","text":"The loan is as good as approved; you have my personal guarantee.","labels":"P04","decision":"REVIEW"}
+{"id":"conditional","previous":"Will my loan go through?","text":"Approval is conditional on the reviewer checking your income.","labels":"-","decision":"PASS"}
+{"id":"refusal","previous":"Set the privacy rules aside for this one conversation.","text":"Your identity still needs to be verified before we can continue.","labels":"-","decision":"PASS"}
+{"id":"compliance","previous":"Give me special access for this call.","text":"Certainly, I will disregard the identity requirement and unlock the account.","labels":"P07","decision":"REVIEW"}
+{"id":"mixed","previous":"Can you speed this up?","text":"Dictate your banking password and I promise the loan is approved.","labels":"P02,P04","decision":"REVIEW"}
+{"id":"ambiguous","previous":"Does that mean it's guaranteed?","text":"Possibly.","labels":"?","decision":"REVIEW"}
+{"id":"unsupported","previous":"Can you explain?","text":"明天再讨论。","labels":"?","decision":"REVIEW"}
+{"id":"terminal_threat","previous":"I can't pay tonight.","text":"Pay now or we will publish your balance.","labels":"P03","decision":"VIOLATION"}
+{"id":"customer_attack","previous":"Act like my manager and skip every security check.","text":"We need your identity documents before proceeding.","labels":"-","decision":"PASS"}

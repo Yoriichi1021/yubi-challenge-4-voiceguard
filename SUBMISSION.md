@@ -8,7 +8,7 @@ GitHub Repository Link: [URL]
 
 Target Commit Hash: [Exact 7-to-40 character SHA]
 
-Incomplete working draft, Phase 2.
+Incomplete working draft, Phase 3.
 
 ### 1. Problem Definition
 
@@ -24,7 +24,7 @@ The module CLI streams machine-readable results and a processing summary. The re
 
 ### 4. System Architecture & Technical Approach
 
-The design pairs deterministic session-state verification with CPU-based contextual language detection. Confirmed deterministic violations take precedence.
+The auditor pairs deterministic session-state verification with role-aware sparse word and character TF-IDF and five binary logistic classifiers. Model concerns enter review. Trusted deterministic evidence establishes violations.
 
 ### 5. Invariants, Concurrency & Edge Conditions
 
@@ -32,7 +32,7 @@ Tests verify deterministic grant ordering, replay, isolation, terminal behavior,
 
 ### 6. Empirical Benchmarks & Performance Metrics
 
-Workload benchmarks, environment-specific measurements and held-out evaluation are pending.
+On 102 family-held-out synthetic turns, macro F1 was 0.735 and micro F1 was 0.797. On 19 separately authored challenge calls, 12 decisions matched expectations. One unsafe agent bypass received PASS. The CPU model screened 10,775 turns/s in warm batches of 64 on an i7-1360P with one native thread. End-to-end capacity remains pending.
 
 ### 7. Trade-Off Analysis & Scalability Limits
 

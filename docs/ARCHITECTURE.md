@@ -1,6 +1,6 @@
 # Audit architecture
 
-Phase 2 implements the sequential path from JSONL input through deterministic decisions to JSONL output. The diagram shows the eventual system including semantic detection, storage and dashboard.
+The implemented sequential path covers validation, deterministic verification, optional hybrid inference and JSONL export. Storage, parallel workers and dashboard remain planned.
 
 ```mermaid
 flowchart TD
@@ -25,6 +25,10 @@ The deterministic engine consumes normalized events and versioned policy. State 
 Plan independent call workers with bounded queues/backpressure and a serialized SQLite writer. Commit each logical audit and its findings atomically under a unique revision/configuration identity. On failure roll back or retry using the same key. Measure contention and memory before changing execution primitives. Export machine-readable results independently from the static reviewer UI.
 
 Policy IDs, schema versions and model/engine versions permit controlled extension and replay. New rules require fixtures and regression tests. Structured guarantees concern observed trusted evidence and stated source completeness. Transcripts alone cannot establish real-world identity, consent, production accuracy or upstream prevention.
+
+## Optional hybrid analysis
+
+The CLI initializes one selected detector and calls hybrid.audit_hybrid on each normalized call. The function runs audit_call, screens bounded speaker windows, appends redacted semantic findings and uses the existing aggregate function for final precedence. Missing model or untrustworthy ordering is visible in coverage. Customer attempts are informational. The classifier has no access to authentication or consent state transitions. [Model details](MODEL_CARD.md)
 
 ## Implemented execution path
 

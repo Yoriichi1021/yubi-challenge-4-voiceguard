@@ -5,15 +5,15 @@ Statuses apply to the evidence in the current workspace. Official requirements c
 | Requirement | Artifact | Verification method | Evidence | Status |
 |---|---|---|---|---|
 | Exact Problem 4 identity and purpose | README, MASTER_SPEC, SUBMISSION | Inspect title and quoted brief | Consistent selected problem and scope | COMPLETE |
-| README architecture and run instructions | README, ARCHITECTURE | Compare actual commands and execution flow | Deterministic CLI runs on both sample files; final workflow pending | IN PROGRESS |
+| README architecture and run instructions | README, ARCHITECTURE | Execute deterministic and hybrid examples | Both CLI modes verified. Final integrated sample command pending | IN PROGRESS |
 | One build/run command on representative sample in <3 minutes | Final README, sample and timing record | Time release command from documented starting state | Deterministic audit available; release workflow untimed | PENDING |
 | Pinned dependency configuration | .python-version, pyproject.toml, uv.lock | Lock check, locked sync and imports | 3.11.9; 19 packages resolved | COMPLETE |
 | Additional project commitment to Docker | Future Dockerfile | Build and run pinned sample | Client, Compose and daemon checked only | PENDING |
 | Modular src/ codebase | src/voiceguard | Import and invoke installed module | Typed domain, validation, policies, stream, engine and CLI | COMPLETE |
-| Automated unit, edge and invariant tests (correctness 35%) | tests/, policy catalog | Execute tests and inspect invariant coverage | 123 tests pass; I1–I5/I7–I11 verified within deterministic contract. Persistent I6/I12 pending | IN PROGRESS |
+| Automated unit, edge and invariant tests (correctness 35%) | tests/, policy catalog | Full branch-coverage suite | 146 passed including deterministic precedence and hybrid failure handling. Persistent I6/I12 pending | IN PROGRESS |
 | Engineering rigor (25%) | Lock, tests, quality config and decisions | Rebuild, lint, format and review | Foundation checks pass; full system pending | IN PROGRESS |
-| Novel inputs, adversarial and stress verification; no hardcoded answers | Future fixtures, generator and tests | Independent held-out evaluation, leakage and code review | 25 independent adversarial fixture outcomes plus generated event sequences; stress and semantic holdout pending | IN PROGRESS |
-| 100k calls/day; performance and quantitative depth (20%) | Future benchmark harness and metrics | Measure baseline and concurrency under declared conditions | Required workloads/metrics specified | PENDING |
+| Novel inputs, adversarial and stress verification | Test fixtures, MODEL_CARD, results/phase3 | Independent labels, grouped split and challenge review | 25 deterministic cases verified. Frozen model scored on 102 held-out turns and 19 challenge calls. Stress workloads pending | IN PROGRESS |
+| 100k calls/day; performance and quantitative depth (20%) | Phase 3 measurements and future system benchmarks | Time model and full pipeline separately | ML microbenchmarks recorded. Full daily workload pending | IN PROGRESS |
 | Technical defense (20%) | DECISIONS, ARCHITECTURE, final report | Trace claims to implementation and measurements | Initial rationale documented | IN PROGRESS |
 | ≤800-word report, mandatory header and eight sections | SUBMISSION.md | Review final word count, headings and content | Draft with placeholders | IN PROGRESS |
 | AI utility/model audit and genuine corrected flaw | AI_ASSISTANCE_LOG, SUBMISSION | Check provenance, actual failure and regression | Launcher and two core lifecycle defects diagnosed, corrected and regression tested; future use to track | IN PROGRESS |

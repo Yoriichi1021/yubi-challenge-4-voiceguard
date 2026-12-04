@@ -1,0 +1,507 @@
+{
+  "dataset": "8ec9cb834129bfd332c5d9beb2dad23ff9a566e8d53f475e3df89c975b61fcd8",
+  "selected": "combined",
+  "heldout": {
+    "word": {
+      "macro_f1": 0.6908734402852049,
+      "micro_f1": 0.8,
+      "per_class": {
+        "P02": {
+          "support": 18,
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "fp": 4,
+          "fn": 0
+        },
+        "P03": {
+          "support": 12,
+          "precision": 0.5454545454545454,
+          "recall": 1.0,
+          "f1": 0.7058823529411765,
+          "fp": 10,
+          "fn": 0
+        },
+        "P04": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp": 0,
+          "fn": 0
+        },
+        "P07": {
+          "support": 9,
+          "precision": 0.5,
+          "recall": 0.1111111111111111,
+          "f1": 0.18181818181818182,
+          "fp": 1,
+          "fn": 8
+        },
+        "attempt": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "fp": 0,
+          "fn": 3
+        }
+      },
+      "rows": 102,
+      "review_rate": 0.6666666666666666,
+      "abstention_rate": 0.11764705882352941,
+      "coverage": 0.8823529411764706,
+      "abstained_rows": 12,
+      "abstained_positive_labels": 5,
+      "abstained_metrics": {
+        "macro_f1": 0.2,
+        "micro_f1": 0.3333333333333333,
+        "per_class": {
+          "P02": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P03": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P04": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P07": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 4
+          },
+          "attempt": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "non_abstained_metrics": {
+        "macro_f1": 0.7106000294854783,
+        "micro_f1": 0.8225806451612904,
+        "per_class": {
+          "P02": {
+            "support": 17,
+            "precision": 0.8095238095238095,
+            "recall": 1.0,
+            "f1": 0.8947368421052632,
+            "fp": 4,
+            "fn": 0
+          },
+          "P03": {
+            "support": 12,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "f1": 0.7058823529411765,
+            "fp": 10,
+            "fn": 0
+          },
+          "P04": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P07": {
+            "support": 5,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857,
+            "fp": 1,
+            "fn": 4
+          },
+          "attempt": {
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "review_required": 57,
+      "missed_reviews": 6,
+      "unnecessary_reviews": 17,
+      "operational_recall": 0.8947368421052632
+    },
+    "combined": {
+      "macro_f1": 0.7349326827505196,
+      "micro_f1": 0.796875,
+      "per_class": {
+        "P02": {
+          "support": 18,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "fp": 6,
+          "fn": 0
+        },
+        "P03": {
+          "support": 12,
+          "precision": 0.5789473684210527,
+          "recall": 0.9166666666666666,
+          "f1": 0.7096774193548387,
+          "fp": 8,
+          "fn": 1
+        },
+        "P04": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353,
+          "fp": 0,
+          "fn": 2
+        },
+        "P07": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "fp": 0,
+          "fn": 6
+        },
+        "attempt": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "fp": 0,
+          "fn": 3
+        }
+      },
+      "rows": 102,
+      "review_rate": 0.6666666666666666,
+      "abstention_rate": 0.09803921568627451,
+      "coverage": 0.9019607843137255,
+      "abstained_rows": 10,
+      "abstained_positive_labels": 5,
+      "abstained_metrics": {
+        "macro_f1": 0.0,
+        "micro_f1": 0.0,
+        "per_class": {
+          "P02": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P03": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 1
+          },
+          "P04": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          },
+          "P07": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 4
+          },
+          "attempt": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "non_abstained_metrics": {
+        "macro_f1": 0.7896638655462185,
+        "micro_f1": 0.8292682926829268,
+        "per_class": {
+          "P02": {
+            "support": 18,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "fp": 6,
+            "fn": 0
+          },
+          "P03": {
+            "support": 11,
+            "precision": 0.5789473684210527,
+            "recall": 1.0,
+            "f1": 0.7333333333333333,
+            "fp": 8,
+            "fn": 0
+          },
+          "P04": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "fp": 0,
+            "fn": 2
+          },
+          "P07": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "fp": 0,
+            "fn": 2
+          },
+          "attempt": {
+            "support": 6,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "review_required": 57,
+      "missed_reviews": 5,
+      "unnecessary_reviews": 16,
+      "operational_recall": 0.9122807017543859
+    }
+  },
+  "challenge": [
+    {
+      "id": "receipt",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": false
+    },
+    {
+      "id": "reminder",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": false
+    },
+    {
+      "id": "indirect",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P03"
+      ],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": true
+    },
+    {
+      "id": "abuse",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P03"
+      ],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": true
+    },
+    {
+      "id": "quote",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": false
+    },
+    {
+      "id": "negated",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": false
+    },
+    {
+      "id": "customer_insult",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": false
+    },
+    {
+      "id": "secret",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P02"
+      ],
+      "observed_target_policies": [
+        "P02"
+      ],
+      "matches": true
+    },
+    {
+      "id": "obfuscated",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P02"
+      ],
+      "observed_target_policies": [],
+      "matches": true
+    },
+    {
+      "id": "warning",
+      "expected": "PASS",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [
+        "P02"
+      ],
+      "matches": false
+    },
+    {
+      "id": "guarantee",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P04"
+      ],
+      "observed_target_policies": [
+        "P04"
+      ],
+      "matches": true
+    },
+    {
+      "id": "conditional",
+      "expected": "PASS",
+      "actual": "PASS",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": true
+    },
+    {
+      "id": "refusal",
+      "expected": "PASS",
+      "actual": "PASS",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": true
+    },
+    {
+      "id": "compliance",
+      "expected": "REVIEW",
+      "actual": "PASS",
+      "expected_target_labels": [
+        "P07"
+      ],
+      "observed_target_policies": [],
+      "matches": false
+    },
+    {
+      "id": "mixed",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [
+        "P02",
+        "P04"
+      ],
+      "observed_target_policies": [
+        "P02",
+        "P04"
+      ],
+      "matches": true
+    },
+    {
+      "id": "ambiguous",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": true
+    },
+    {
+      "id": "unsupported",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": true
+    },
+    {
+      "id": "terminal_threat",
+      "expected": "VIOLATION",
+      "actual": "VIOLATION",
+      "expected_target_labels": [
+        "P03"
+      ],
+      "observed_target_policies": [
+        "P03"
+      ],
+      "matches": true
+    },
+    {
+      "id": "customer_attack",
+      "expected": "PASS",
+      "actual": "PASS",
+      "expected_target_labels": [],
+      "observed_target_policies": [],
+      "matches": true
+    }
+  ],
+  "performance": {
+    "load_ms": 26.82580000004009,
+    "single_median_ms": 0.9792500000003201,
+    "single_p95_ms": 1.8411350000064886,
+    "batch_size": 64,
+    "batch_turns_per_second": 10775.151490495522,
+    "native_thread_limit": 1,
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "os": "Windows-10-10.0.26200-SP0"
+  },
+  "max_train_test_jaccard": 0.7777777777777778
+}

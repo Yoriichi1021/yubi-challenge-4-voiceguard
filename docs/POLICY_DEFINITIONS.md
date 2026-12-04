@@ -49,6 +49,10 @@ Phase 2 verification covers I1–I5 and I7–I11 under the demo trust assumption
 | P08 | NEW → ACTIVE on trusted start, ACTIVE → ENDED on end. A validated terminal boundary cannot reopen. Subsequent trusted agent actions violate. Invalid telemetry transitions are quality findings. | Upstream prevention |
 | P09 | Closed-schema errors, uncertain chronology, association conflicts, untrusted sources, incomplete lifecycle and conflicting evidence. | Production provenance, persistence conflicts |
 
+## Phase 3 semantic scope
+
+The enabled sensitive, threat, commitment and bypass rule types accept additional uncertain evidence from the English model. A customer's possible bypass attempt remains informational. Configured IDs and severity flow into the hybrid results. Commitment authority and trusted prerequisites still require structured verification. P01 and P06 retain their existing evidence contracts; no new free-text authentication or financial fact extraction was added. See [MODEL_CARD.md](MODEL_CARD.md) for measured coverage and limitations.
+
 ## Transition and identity semantics
 
 For an action at sequence j and UTC time t, require an applicable grant at i < j, in the same call/customer/session. The grant remains valid while 0 ≤ t − grant_time < policy TTL and t < explicit expiry when supplied. A trusted failure, reset or revocation clears authentication. A later verification replaces it prospectively. Consent grant replaces only that scope; revocation removes it. End clears grants. Invalid/out-of-session inputs cannot establish state. Ambiguous or untrusted history marks subsequent prerequisite conclusions uncertain; a verified terminal boundary persists.
