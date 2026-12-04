@@ -1,3 +1,7 @@
+# Phase 6 in progress
+
+Resumed clean master at aaa5feb. Phase 6 adds a localhost reviewer on schema 1. The existing audit path, model and measurement files remain the evidence sources.
+
 # Phase 5 verification · 4 December 2026
 
 Resumed clean master at ea5f248. The unchanged locked baseline passed all 167 tests in 6.84 s. The 100,000-distinct-call hybrid run completed in 347.699 s at 287.61 calls/s with 237,616 findings and zero processing or persistence errors. All per-line oracle and export checks passed. The seeded benchmark, profile, 1,020-attempt mixed run, exact configurations and 10× projection are in [BENCHMARKS.md](BENCHMARKS.md). The frozen deployment and historical ML evidence retain their original fingerprints.

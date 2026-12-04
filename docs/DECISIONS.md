@@ -1,5 +1,7 @@
 # Design decisions
 
+Phase 6 adds separate read-only projections for the browser. The existing export reconstructs complete findings for every attempt, which is appropriate for JSONL export but unnecessarily expensive for a table page. Use the same read-only storage opener, indexed attempt cursor and paginated findings. Verify replay counts, filtered pages, exact evidence and the original CLI regressions. No ledger migration is needed.
+
 | Decision | Rationale and boundary | State |
 |---|---|---|
 | Exact PSF CPython 3.11.9 on x64 Windows | Code Integrity rejected the newer uv-managed 3.11.18 DLL. The official Python NuGet distribution runs from ignored .tools with a valid PSF executable signature. Avoid machine registration or PATH edits. The older patch requires reevaluation when an approved newer build becomes available. | Implemented |

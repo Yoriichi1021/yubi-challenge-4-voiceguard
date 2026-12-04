@@ -119,6 +119,9 @@ def main() -> int:
     query = commands.add_parser(
         "query", help="Export matching ingestion attempts as JSONL."
     )
+    dashboard = commands.add_parser("dashboard", help="Open a local read-only reviewer.")
+    dashboard.add_argument("--database", type=Path, default=Path("output/phase5/smoke/audit.sqlite"))
+    dashboard.add_argument("--port", type=int, default=8080)
     query.add_argument("--database", type=Path, required=True)
     query.add_argument("--run-id", type=int)
     query.add_argument("--call-id", help="Pseudonymous call_id from an audit result.")
@@ -134,7 +137,11 @@ def main() -> int:
         return 0
     try:
         with ExitStack() as stack:
-            if args.command == "query":
+            if args.command == "dashboard":
+                from .dashboard import serve
+
+                serve(args.database, args.port)
+            elif args.command == "query":
                 check_paths(args.database, args.output)
                 db = stack.enter_context(storage.database(args.database, readonly=True))
                 sink = output_file(stack, args.output)

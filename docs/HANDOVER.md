@@ -1,4 +1,6 @@
-# Resume VoiceGuard after Phase 5
+# Resume VoiceGuard during Phase 6
+
+The reviewer CLI, paged SQLite projections and packaged web assets are implemented. Next verify smoke/daily endpoints, browser rendering, coverage and the local checkpoint. The existing capacity run is the source for engineering evidence.
 
 Phase 5 is verified. All 100,000 distinct daily calls reconciled. The 171-test suite passed with 91% combined coverage. Compact evidence is in results/phase5 and local raw artifacts are in output/phase5. Phase 6 requires separate authorization.
 
