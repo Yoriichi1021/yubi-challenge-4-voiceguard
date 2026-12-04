@@ -66,6 +66,7 @@ class Call:
     events: tuple[Event, ...]
     facts: tuple[Fact, ...]
     revision: str
+    revision_label: str | None = None
 
 
 class Decision(StrEnum):

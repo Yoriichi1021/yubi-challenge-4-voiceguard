@@ -1,13 +1,13 @@
 # Phase gates
 
-Phases 1–3 are verified. Each later phase requires separate authorization.
+Phases 1–4 are verified. Each later phase requires separate authorization.
 
 | Phase | Dependency | Objectives, work and acceptance evidence | State |
 |---|---|---|---|
 | 1 Foundation | Candidate brief | Inspect host, establish isolated lock, package, CLI, smoke tests, lint, schema design, compliance and persistent handover. Record Docker and Git readiness. | Complete, checkpoint 750671a. |
 | 2 Deterministic safety and invariant engine | 1 + authorization | Typed records, validation and normalization, versioned JSON policies, trust and ordering, FSMs, deterministic findings, redaction and aggregation. Formalize applicable invariants and test adversarial/missing evidence independently of ML. | Complete within deterministic scope. 123 tests pass. Persistent I6/I12 deferred to Phase 4. |
 | 3 Lightweight AI safety detection | 2 | Family-separated corpus, word/character/context classification, abstention and hybrid integration. | Complete. Held-out macro F1 0.735, 12/19 challenge decisions matched. See MODEL_CARD.md for seven mismatches. |
-| 4 End-to-end systems | 2–3 | Streaming batch/incremental JSONL, bounded work, transactional SQLite, replay/revision identity, CLI workflows and reports. Test failure isolation, concurrent retries, rollback and outputs. | Pending |
+| 4 End-to-end systems | 2–3 | Streaming batch/incremental JSONL, bounded work, transactional SQLite, replay/revision identity, CLI workflows and reports. Test failure isolation, concurrent retries, rollback and outputs. | Complete. 167 tests pass. Six 200-record measurements saved in results/phase4. |
 | 5 Verification and optimization | 4 | Unit, edge, property, adversarial, integration and stress suites; measure sequential baseline and concurrency, workload ladder, latency, memory and accuracy. Document bottlenecks and justified optimizations. | Pending |
 | 6 Reviewer dashboard | Verified output contract and 4–5 | Build accessible HTML/CSS/JS review of real audit outputs, decisions, redacted evidence and uncertainty. Exercise actual reviewer workflows. | Pending |
 | 7 Reproducibility and submission docs | 1–6 | Pin Docker build, validate native/container execution, time one-command sample, finish ≤800-word report and technical defense with actual metrics and AI audit. Resolve SHA representation. | Pending |

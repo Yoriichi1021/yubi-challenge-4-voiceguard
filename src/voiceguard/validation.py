@@ -226,7 +226,7 @@ def parse_call(raw: bytes, limits: Limits = Limits()) -> Call:
             "turns",
             "events",
         ),
-        ("ended_at", "account_facts", "metadata"),
+        ("ended_at", "account_facts", "metadata", "revision"),
     )
     require(obj["schema_version"] == "1.0", "unsupported_schema")
     require(isinstance(obj.get("metadata", {}), dict), "invalid_metadata")
@@ -273,6 +273,9 @@ def parse_call(raw: bytes, limits: Limits = Limits()) -> Call:
         )
     except RecursionError:
         raise Invalid("excessive_nesting") from None
+    label = token(obj["revision"]) if "revision" in obj else None
+    if label is not None:
+        revision = digest(["labeled-revision-1", label, revision])
     return Call(
         **ids,
         started_at=start,
@@ -281,4 +284,5 @@ def parse_call(raw: bytes, limits: Limits = Limits()) -> Call:
         events=events,
         facts=facts,
         revision=revision,
+        revision_label=label,
     )

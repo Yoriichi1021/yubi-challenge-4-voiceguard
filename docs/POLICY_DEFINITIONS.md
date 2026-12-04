@@ -31,7 +31,7 @@ Deterministic demonstration rules are implemented for financial-services calls. 
 | I11 | Every confirmed finding references policy and source event, turn/span or documented missing prerequisite. | Resolve finding references to the input revision. |
 | I12 | Concurrent writers/retries preserve transaction atomicity and defined uniqueness. | Race duplicate submissions and interrupt a write. |
 
-Phase 2 verification covers I1–I5 and I7–I11 under the demo trust assumptions. I6 covers deterministic audit identity in memory. Persistent uniqueness and I12 transactions await Phase 4.
+Phase 2 verification covers I1–I5 and I7–I11 under the demo trust assumptions. Phase 4 verifies persistent I6 and I12 locally. Independent SQLite connections racing four identical audits produced one canonical result and three replays. An abort on the second finding rolled back the revision claim, result, findings and attempt. Retry succeeded. Ordered sequential/threaded results matched, including all 25 deterministic fixtures. See tests/test_storage.py and tests/test_pipeline.py.
 
 ## Rule dispatch and scope in demo-1
 
@@ -51,7 +51,7 @@ Phase 2 verification covers I1–I5 and I7–I11 under the demo trust assumption
 
 ## Phase 3 semantic scope
 
-The enabled sensitive, threat, commitment and bypass rule types accept additional uncertain evidence from the English model. A customer's possible bypass attempt remains informational. Configured IDs and severity flow into the hybrid results. Commitment authority and trusted prerequisites still require structured verification. P01 and P06 retain their existing evidence contracts; no new free-text authentication or financial fact extraction was added. See [MODEL_CARD.md](MODEL_CARD.md) for measured coverage and limitations.
+The enabled sensitive, threat, commitment and bypass rule types accept additional uncertain evidence from the English model. A customer's possible bypass attempt remains informational. Under operational hybrid policy unresolved-bypass-1, a detected attempt from either verifier also triggers uncertain P07 review unless the directly adjacent sequence position contains a recognized whole-turn agent refusal on reliable telemetry. This does not confirm misconduct. Disabled P07 suppresses both signals. Configured IDs and severity flow into the hybrid results. Commitment authority and trusted prerequisites still require structured verification. P01 and P06 retain their existing evidence contracts; no new free-text authentication or financial fact extraction was added. See [MODEL_CARD.md](MODEL_CARD.md) for measured coverage and limitations.
 
 ## Transition and identity semantics
 

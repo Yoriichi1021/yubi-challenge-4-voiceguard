@@ -1,3 +1,13 @@
+# Phase 4 verification · 4 December 2026
+
+Started from clean master a4d8591ec7c386996ec841e622d2df9c98f701c7. All 146 baseline tests passed in 4.39 s before changes. The final locked branch-coverage suite passed all 167 tests in 6.87 s, including 5 storage, 8 pipeline and 8 additional hybrid regression cases. Coverage was 91% overall, 95% storage, 91% pipeline, 93% hybrid, 96% semantic, 98% deterministic engine and validation, and 100% stream, policy and domain. Ruff lint and format passed. CPython 3.11.9, uv 0.13.12, the 19-package lock and frozen Phase 3 evidence were preserved. The 25 adversarial fixtures still yielded 4 PASS, 6 REVIEW, 14 VIOLATION and one input error.
+
+Five demonstration runs committed 29 attempts, 26 canonical results and 33 findings. Two attempts were replays and one was malformed. SQLite integrity_check returned ok and foreign_key_check returned no rows. The filtered P02 violation export contained one record. Tests exercised independent writers, a mid-finding rollback, abrupt process exit, lock timeout, worker and model failures, output failure after commit, retries and bounded ordered output. Local I6/I12 are verified within the documented SQLite assumptions.
+
+The fixed systems comparison used 180 distinct synthetic calls plus 20 replays, fresh CLI processes and databases, WAL/FULL and flushed JSONL. Each run finished with zero processing errors. One/two/four workers yielded respectively 666.1/651.4/633.8 records/s deterministic and 139.2/135.2/134.9 hybrid, including interpreter startup. Each mode produced identical output hashes across worker counts. Default to one worker. Serialized persistence consumed 0.130 s of the 0.182 s sequential deterministic pipeline. Sequential hybrid evaluation consumed 0.313 s plus 0.163 s in the writer and substantial model/runtime setup. One small sample per configuration cannot establish sustained capacity, peak memory or tail latency at scale. [Full counters](../results/phase4/systems.json)
+
+Verification used the README locked commands for Python version, pytest with branch coverage, Ruff lint/format and lock --check. The fixed comparison command was `.\.tools\bin\uv.exe run --locked python results/phase4/measure.py`. See HANDOVER.md for the operational API and remaining gates.
+
 # Phase 3 verification · 4 December 2026
 
 The frozen combined model, threshold fingerprints and synthetic corpus match the original training evidence. Evaluation is complete. Validation macro F1 was 0.902 and held-out macro F1 was 0.735. The separate challenge matched 12/19 expected call decisions. One agent bypass example incorrectly received a completed PASS. Keep these results with the current model.
@@ -28,7 +38,7 @@ The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases
 
 ## Remaining
 
-Phase 4 requires separate authorization. Concurrency, persistent idempotency, operational benchmarks, dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
+Phase 4 subsequently delivered bounded concurrency, persistent idempotency and the small systems comparison. Full workload benchmarks, dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

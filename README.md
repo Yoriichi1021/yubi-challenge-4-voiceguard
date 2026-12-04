@@ -32,6 +32,19 @@ $uv = '.\.tools\bin\uv.exe'
 
 Training and evaluation refresh their respective JSON evidence. The recorded model achieved 0.735 held-out macro F1 and matched 12/19 challenge decisions. The challenge includes a missed agent bypass that received PASS. [Model card](docs/MODEL_CARD.md) · [Dataset card](docs/DATASET_CARD.md)
 
+## Persist, replay and query
+
+From the repository root, choose a database in an existing directory. Reuse that path across runs. The second audit below processes a subsequent batch. Repeating either command records another attempt for each line.
+
+```powershell
+$uv = '.\.tools\bin\uv.exe'
+& $uv run --locked python -m voiceguard audit --input data/examples/call-v1.jsonl --policy config/policies.json --database output/audits.sqlite
+& $uv run --locked python -m voiceguard audit --mode hybrid --input data/examples/adversarial-v1.jsonl --policy config/policies.json --database output/audits.sqlite --workers 4 --max-in-flight 8
+& $uv run --locked python -m voiceguard query --database output/audits.sqlite --run-id 2 --decision VIOLATION --policy-id P02 --output output/review.jsonl
+```
+
+Use `--input -` for UTF-8 JSONL on stdin. The default single worker commits and emits each line as it arrives. Concurrent mode drains the remaining window at EOF. Query accepts the emitted pseudonymous `--call-id`, plus `--processing-status` and `--severity`. Omit `--output` for stdout. Persistent audits write a JSON run summary to stderr. The hybrid operational policy now sends unresolved detected bypass attempts to REVIEW. Historical evaluation still reproduces the original decision rule. [Storage and metrics](docs/ARCHITECTURE.md) · [Measured systems runs](results/phase4/systems.json)
+
 ## Environment and verification
 
 Use PowerShell from the repository root. This workspace already contains the local toolchain and environment. For a fresh Windows x64 checkout, provision the same portable distributions once:
@@ -66,6 +79,6 @@ The exact interpreter and transitive dependencies are pinned in [.python-version
 
 ## Execution design
 
-JSONL → validation, normalization and identity checks → policy and temporal verification plus contextual language detection → evidence and decision aggregation → transactional storage → machine-readable reports and dashboard. The final timed one-command sample run is pending pipeline integration and release validation.
+JSONL → validation, normalization and identity checks → policy and temporal verification plus contextual language detection → evidence and decision aggregation → transactional storage → machine-readable reports and query/export. The dashboard and final timed release command remain pending.
 
 See [architecture](docs/ARCHITECTURE.md), [input contract](docs/INPUT_SCHEMA.md), [policy definitions](docs/POLICY_DEFINITIONS.md), [requirements](docs/MASTER_SPEC.md), [verification status](docs/PROJECT_STATUS.md), [compliance matrix](docs/ASSIGNMENT_COMPLIANCE.md) and [handover](docs/HANDOVER.md).

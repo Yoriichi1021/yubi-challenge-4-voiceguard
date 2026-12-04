@@ -47,6 +47,10 @@ The frozen hybrid auditor matched 12 of 19 expected call decisions. Actual decis
 
 The last case is a critical-category semantic miss consistent with the configured decision rule. A matched REVIEW can also hide a missed label: the obfuscated secret-request fixture went to review through uncertainty. Conversely, a refused customer attack passed and the mixed password/guarantee case produced P02 and P04 together. The challenge results support reviewer triage only. [Full evaluation](../results/phase3/evaluation.json)
 
+## Operational review after the frozen evaluation
+
+The compliance miss motivated operational policy `unresolved-bypass-1`. The same frozen detector now yields REVIEW for that known call when used in operational mode. This is a regression on an observed failure. New tests isolate speaker attribution, response adjacency, unrelated negatives, compliance, appropriate refusal and disabled P07. The policy only helps after an attempt is detected. Other refusal wording can increase reviewer workload. The figures above and the historical evaluation command use the original policy. [Policy contract](POLICY_DEFINITIONS.md)
+
 ## Artifacts and performance
 
 From the root of a fresh locked checkout, run `& .\.tools\bin\uv.exe run --locked python -m voiceguard train`, then substitute `evaluate` to generate measurements. These commands write local artifacts and refresh evidence files; the checked-in JSON records the original run. The persisted model is bounded gzip JSON of vocabulary, IDF, linear coefficients, intercepts, version metadata and thresholds. Loading validates checksums, versions, dimensions, finite numeric values and the selection manifest. Checksum agreement detects corruption; deployment needs a trusted source for artifacts and manifests.

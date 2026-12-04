@@ -1,5 +1,6 @@
 """Append probabilistic evidence to the immutable deterministic audit."""
 
+from contextlib import nullcontext
 from dataclasses import dataclass
 
 from .corpus import LABELS, Window
@@ -13,11 +14,12 @@ from .domain import (
     digest,
     reference,
 )
-from .engine import aggregate, audit_call
+from .engine import REFUSALS, aggregate, audit_call
 from .policy import Policy
 from .semantic import VERSION, Detector
 
 RULES = ("sensitive", "threat", "commitment", "bypass", "bypass")
+REVIEW_POLICY = "unresolved-bypass-1"
 
 
 @dataclass(frozen=True)
@@ -33,6 +35,8 @@ class HybridResult(Result):
     deterministic_audit_id: str = ""
     model_fingerprint: str | None = None
     settings_fingerprint: str | None = None
+    operational_policy: str | None = None
+    model_version: str | None = None
 
 
 def windows(turns):
@@ -58,11 +62,24 @@ def windows(turns):
         previous = turn
 
 
-def audit_hybrid(call: Call, policy: Policy, model: Detector | None) -> HybridResult:
+def audit_hybrid(
+    call: Call,
+    policy: Policy,
+    model: Detector | None,
+    *,
+    operational: bool = True,
+    batch_size: int = 64,
+    prediction_lock=None,
+) -> HybridResult:
+    if not 1 <= batch_size <= 64:
+        raise ValueError("invalid inference batch size")
     base = audit_call(call, policy)
     model_id = model.model_id if model else None
     settings = model.settings_id if model else None
-    identity = digest(["hybrid-1", base.audit_id, model_id, settings])
+    identity_parts = ["hybrid-1", base.audit_id, model_id, settings]
+    if operational:
+        identity_parts.append(REVIEW_POLICY)
+    identity = digest(identity_parts)
     findings = list(base.findings)
     coverage = "deterministic and English semantic screening"
 
@@ -81,7 +98,7 @@ def audit_hybrid(call: Call, policy: Policy, model: Detector | None) -> HybridRe
                 rule.type,
                 Severity.INFO if attempt else rule.severity,
                 Classification.ATTEMPT if attempt else Classification.UNCERTAIN,
-                "semantic_tfidf",
+                "operational_review" if band == "unresolved" else "semantic_tfidf",
                 ref,
                 "[content withheld]",
                 reason,
@@ -101,9 +118,14 @@ def audit_hybrid(call: Call, policy: Policy, model: Detector | None) -> HybridRe
         pairs = list(windows(call.turns))
         if not pairs:
             raise ValueError("missing_transcript")
-        for offset in range(0, len(pairs), 64):
-            batch = pairs[offset : offset + 64]
-            predictions = model.predict([w for _, w in batch])
+        for offset in range(0, len(pairs), batch_size):
+            batch = pairs[offset : offset + batch_size]
+            try:
+                with prediction_lock or nullcontext():
+                    predictions = model.predict([w for _, w in batch])
+            except Exception as exc:
+                # Isolate external inference failures after deterministic verification.
+                raise ValueError("semantic_prediction_failed") from exc
             for (turn, _), pred in zip(batch, predictions, strict=True):
                 if pred.abstention:
                     coverage = "partial semantic coverage"
@@ -137,6 +159,31 @@ def audit_hybrid(call: Call, policy: Policy, model: Detector | None) -> HybridRe
         reason = str(exc) if str(exc) in known else "semantic_prediction_failed"
         coverage = "partial semantic coverage"
         note(policy.rules["integrity"], None, reason, "unavailable")
+    if operational:
+        attempts = {
+            f.source_ref for f in findings if f.classification == Classification.ATTEMPT
+        }
+        if attempts:
+            positions = {turn.sequence: turn for turn in call.turns}
+            reliable = not any(f.category == "integrity" for f in base.findings)
+            for turn in set(call.turns):
+                if (
+                    turn.speaker != "customer"
+                    or reference("turn", turn.turn_id) not in attempts
+                ):
+                    continue
+                reply = positions.get((turn.sequence or 0) + 1) if reliable else None
+                if not (
+                    reply
+                    and reply.speaker == "agent"
+                    and reply.text.strip().casefold().rstrip(".!") in REFUSALS
+                ):
+                    note(
+                        policy.rules["bypass"],
+                        turn,
+                        "No adjacent explicit agent refusal established.",
+                        "unresolved",
+                    )
     findings = tuple(
         sorted(findings, key=lambda f: (f.policy_id, f.source_ref, f.finding_id))
     )
@@ -154,4 +201,6 @@ def audit_hybrid(call: Call, policy: Policy, model: Detector | None) -> HybridRe
         deterministic_audit_id=base.audit_id,
         model_fingerprint=model_id,
         settings_fingerprint=settings,
+        operational_policy=REVIEW_POLICY if operational else None,
+        model_version=VERSION if model else None,
     )

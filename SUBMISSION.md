@@ -8,7 +8,7 @@ GitHub Repository Link: [URL]
 
 Target Commit Hash: [Exact 7-to-40 character SHA]
 
-Incomplete working draft, Phase 3.
+Incomplete working draft, Phase 4.
 
 ### 1. Problem Definition
 
@@ -20,7 +20,7 @@ Submit a JSONL file of call transcripts and telemetry with a versioned policy. I
 
 ### 3. User Interface Design wherever applicable
 
-The module CLI streams machine-readable results and a processing summary. The reviewer dashboard is pending.
+The module CLI streams machine-readable results and a processing summary. SQLite query/export supports reviewer filtering. The dashboard is pending.
 
 ### 4. System Architecture & Technical Approach
 
@@ -28,11 +28,11 @@ The auditor pairs deterministic session-state verification with role-aware spars
 
 ### 5. Invariants, Concurrency & Edge Conditions
 
-Tests verify deterministic grant ordering, replay, isolation, terminal behavior, traceability and severity precedence. Persistent uniqueness and transactions await Phase 4.
+Tests verify deterministic grant ordering, replay, isolation, terminal behavior, traceability and severity precedence. SQLite enforces per-audit uniqueness and atomically commits findings and ingestion history. Tests cover four racing writers, rollback and crash replay.
 
 ### 6. Empirical Benchmarks & Performance Metrics
 
-On 102 family-held-out synthetic turns, macro F1 was 0.735 and micro F1 was 0.797. On 19 separately authored challenge calls, 12 decisions matched expectations. One unsafe agent bypass received PASS. The CPU model screened 10,775 turns/s in warm batches of 64 on an i7-1360P with one native thread. End-to-end capacity remains pending.
+On 102 family-held-out synthetic turns, macro F1 was 0.735 and micro F1 was 0.797. On 19 separately authored challenge calls, 12 decisions matched expectations. One unsafe agent bypass received PASS. The CPU model screened 10,775 turns/s in warm batches of 64 on an i7-1360P with one native thread. On 200 short records including 20 replays, fresh sequential CLI processes with durable SQLite and JSONL reached 666 deterministic and 139 hybrid records/s. The daily-volume benchmark remains pending.
 
 ### 7. Trade-Off Analysis & Scalability Limits
 

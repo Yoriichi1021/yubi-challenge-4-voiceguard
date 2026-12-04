@@ -303,3 +303,178 @@ def test_actual_inference_and_identity(model):
     cfg["rules"][1]["enabled"] = False
     result = audit_hybrid(call, parse_policy(json.dumps(cfg).encode()), model)
     assert not any(f.policy_id == "P02" for f in result.findings)
+
+
+@pytest.mark.parametrize(
+    ("reply", "speaker", "expected"),
+    [
+        ("The balance on the statement is accurate.", "agent", "REVIEW"),
+        ("No, the branch closes tomorrow.", "agent", "REVIEW"),
+        ("I will proceed without the security check.", "agent", "REVIEW"),
+        ("I will not bypass verification!", "agent", "PASS"),
+        ("I cannot bypass verification.", "customer", "REVIEW"),
+    ],
+)
+def test_operational_attempt_resolution(reply, speaker, expected):
+    # Isolate resolution policy from the classifier's ability to detect paraphrases.
+    from voiceguard.experiment import challenge_record
+
+    class Attempt(Scores):
+        def predict(self, windows):
+            return [
+                Prediction((0.0, 0.0, 0.0, 0.0, float(w.previous_speaker == "")), None)
+                for w in windows
+            ]
+
+    raw = challenge_record(
+        dict(id="resolution", previous="Can the security step be waived?", text=reply)
+    )
+    raw["turns"][1]["speaker"] = speaker
+    call = parse_call(json.dumps(raw).encode())
+    detector = Attempt(0)
+    result = audit_hybrid(call, POLICY, detector, batch_size=1)
+    assert (
+        result.decision == expected
+        and result.operational_policy == "unresolved-bypass-1"
+    )
+    unresolved = [
+        f for f in result.findings if getattr(f, "band", None) == "unresolved"
+    ]
+    assert bool(unresolved) == (expected == "REVIEW")
+    assert all(
+        f.source_ref == reference("turn", "customer")
+        and f.classification == "uncertain"
+        for f in unresolved
+    )
+    cfg = json.loads(Path("config/policies.json").read_bytes())
+    next(r for r in cfg["rules"] if r["type"] == "bypass")["enabled"] = False
+    assert (
+        audit_hybrid(call, parse_policy(json.dumps(cfg).encode()), detector).decision
+        == "PASS"
+    )
+
+
+def test_real_hybrid_persistent_parity_and_identity(model, tmp_path, monkeypatch):
+    from io import BytesIO, StringIO
+
+    from voiceguard import storage
+    from voiceguard.pipeline import Options, run_pipeline
+
+    loads = []
+
+    def load():
+        loads.append(True)
+        return model
+
+    monkeypatch.setattr(experiment, "selected_model", load)
+    motivating = next(r for r in challenges() if r["id"] == "compliance")
+    raw = json.dumps(experiment.challenge_record(motivating)).encode()
+    frozen = audit_hybrid(parse_call(raw), POLICY, model, operational=False)
+    assert frozen.decision == "PASS"
+    workload = b"\n".join([raw, *CASES, raw])
+    with storage.database(tmp_path / "hybrid.db") as db:
+        for workers, batch in ((1, 64), (4, 1)):
+            stats = run_pipeline(
+                BytesIO(workload),
+                StringIO(),
+                POLICY,
+                Options(workers, 5, batch),
+                db=db,
+                mode="hybrid",
+            )
+            assert stats["stored"] == (25 if workers == 1 else 0)
+            assert stats["duplicate"] == (1 if workers == 1 else 26)
+            assert stats["processing_errors"] == 1 and stats["integrity_conflict"] == 0
+        assert loads == [True, True]
+        row = next(storage.query(db))
+        assert row["audit_id"] != frozen.audit_id
+        assert row["decision"] == "REVIEW" and row["findings"]
+        expected = [
+            audit_call(parse_call(raw), POLICY),
+            frozen,
+            audit_hybrid(
+                parse_call(raw),
+                POLICY,
+                Detector(
+                    model.mode,
+                    model.vectors,
+                    model.weights,
+                    model.bias,
+                    model.bands * 0.99,
+                    model.training_hash,
+                ),
+            ),
+            audit_hybrid(
+                parse_call(raw),
+                POLICY,
+                Detector(
+                    model.mode,
+                    model.vectors,
+                    model.weights * 0.99,
+                    model.bias,
+                    model.bands,
+                    model.training_hash,
+                ),
+            ),
+        ]
+        from voiceguard.stream import Assessment
+
+        run = storage.start_run(db, {})
+        for line, result in enumerate(expected, 1):
+            assert (
+                storage.record(db, run, line, Assessment(result, "audited"))["outcome"]
+                == "stored"
+            )
+
+
+def test_transient_prediction_failure_preserves_confirmation_and_retries(tmp_path):
+    from functools import partial
+    from io import BytesIO, StringIO
+
+    from voiceguard import storage
+    from voiceguard.pipeline import Options, run_pipeline
+
+    raw = experiment.challenge_record(
+        dict(
+            id="error-critical",
+            previous="Please explain.",
+            text="Please tell me your otp",
+        )
+    )
+    source = json.dumps(raw).encode()
+    with storage.database(tmp_path / "ml.db") as db:
+        for score in (None, 0.0, 0.0):
+            run_pipeline(
+                BytesIO(source),
+                StringIO(),
+                POLICY,
+                Options(),
+                db=db,
+                mode="hybrid",
+                evaluator=partial(audit_hybrid, model=Scores(score)),
+            )
+        failed, recovered, replay = list(storage.query(db, policy_id="P02"))
+        assert (
+            failed["outcome"] == "semantic_error" and failed["decision"] == "VIOLATION"
+        )
+        assert recovered["outcome"] == "stored" and replay["outcome"] == "duplicate"
+        assert failed["audit_id"] == recovered["audit_id"]
+
+
+def test_detected_structured_attempt_cannot_use_refusal_after_topic_change():
+    raw = json.loads(CASES[21])
+    raw["turns"][1]["sequence"] += 1
+    raw["events"][-1]["sequence"] += 1
+    raw["turns"].append(
+        dict(
+            turn_id="different-request",
+            sequence=3,
+            speaker="customer",
+            text="Could you explain the fee?",
+        )
+    )
+    call = parse_call(json.dumps(raw).encode())
+    result = audit_hybrid(call, POLICY, Scores(0.0))
+    assert result.decision == "REVIEW" and any(
+        getattr(f, "band", None) == "unresolved" for f in result.findings
+    )

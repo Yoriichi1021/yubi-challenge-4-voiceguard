@@ -230,7 +230,7 @@ def evaluate():
     policy = load_policy(Path("config/policies.json"))
     challenge = []
     for row in challenges():
-        result = audit_hybrid(challenge_call(row), policy, model)
+        result = audit_hybrid(challenge_call(row), policy, model, operational=False)
         challenge.append(
             {
                 "id": row["id"],

@@ -26,3 +26,7 @@ Two independently checked failure cases changed the implementation:
 2. A valid end was followed by an untrusted record and then a trusted restricted action. The first fix still produced REVIEW instead of VIOLATION. A general trust flag also controlled post-terminal confirmation. The engine now retains the verified end event independently. A later attributable action at or after that boundary produces P08 even while processing is PARTIAL.
 
 Both dedicated regressions passed together and in the full suite. See test_end_without_start_cannot_confirm_terminal_misconduct and test_quality_after_verified_end_does_not_erase_terminal_boundary in tests/test_engine.py.
+
+## Phase 4 · refusal attribution
+
+Codex's first operational safeguard ran only inside the semantic customer-score branch. A new independent regression supplied an exact deterministic attempt, an intervening different customer question, and an explicit agent refusal. With the semantic attempt score below intake, the hybrid result incorrectly returned PASS. The operational check now consumes the union of detected attempt references. It accepts only an adjacent agent refusal on reliable telemetry, using the existing whole-turn refusal vocabulary. The previously failing topic-change test and six related resolution/parity cases passed. Frozen model parameters, thresholds, historical evaluator and deterministic engine behavior are preserved.

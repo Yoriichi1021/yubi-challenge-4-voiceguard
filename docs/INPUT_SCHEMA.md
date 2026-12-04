@@ -87,9 +87,13 @@ IDENTITY_VERIFIED and CONSENT_GRANTED optionally carry metadata.expires_at stric
 
 Source labels must match the configured case-sensitive allowlist for their event type. This demonstration assumes producer bindings at the file boundary. A matching label is not cryptographic authentication. An actual deployment needs authenticated channels, subject binding and completeness guarantees. Within a contiguous trusted prefix, absence of a required grant establishes a configured violation. Missing or conflicting history only establishes uncertainty. The wire format cannot detect an upstream producer omitting and renumbering records.
 
+An optional top-level `revision` is a producer label using the identifier grammar. A labeled revision hashes the label and the existing normalized content digest. The ledger binds a pseudonymous call/label pair on its first committed valid attempt. Reusing that label for changed content produces a revision conflict even across configurations. Use a fresh label for a correction. Without a label the existing content-addressed revision is unchanged.
+
+Persistent JSONL adds `run_id` and `outcome`. Query returns the same fields and complete findings in run/line order. Failures retain redacted evidence when available. A persistence conflict yields ERROR and retains a confirmed VIOLATION if present. Interpret decision and outcome together. [Transaction and retry semantics](ARCHITECTURE.md)
+
 ## Hybrid result extension
 
-HybridResult adds deterministic_audit_id, model_fingerprint and settings_fingerprint. audit_id binds these to the hybrid version. SemanticFinding adds score, band, thresholds and model_version, with null score for unavailable or abstained inference. The existing coverage and processing fields distinguish incomplete checks. Source references retain their deterministic pseudonymization. A completed PASS is scoped to enabled rules, model, language and thresholds.
+HybridResult adds deterministic_audit_id, model_fingerprint and settings_fingerprint, model_version and operational_policy. Operational audit_id binds these to the hybrid version. SemanticFinding adds score, band, thresholds and model_version, with null score for unavailable or abstained inference. The existing coverage and processing fields distinguish incomplete checks. Source references retain their deterministic pseudonymization. A completed PASS is scoped to enabled rules, model, language and thresholds.
 
 ## Result fields and evidence resolution
 
