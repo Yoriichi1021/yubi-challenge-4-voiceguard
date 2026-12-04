@@ -37,7 +37,7 @@ $ledger = (Get-ChildItem output/samples/run-*/audit.sqlite | Sort-Object LastWri
 & $uv run --locked python -m voiceguard dashboard --database $ledger --port 8080
 ```
 
-Open `http://127.0.0.1:8080/` for the overview, filtered audit explorer, redacted findings and engineering evidence. Ctrl+C stops the reviewer. The dashboard binds to loopback, validates Host, enforces a Content Security Policy and opens the ledger read-only. Use the native command for browser access. The container's loopback endpoints can be exercised internally.
+Open `http://127.0.0.1:8080/` for the Welcome guide, P01–P09 Safety policies, Safety overview, filtered Audit explorer (with keyset First/Previous/Next pagination and descriptive policy selector), plain-language Audit detail, Engineering evidence, and About & help. Ctrl+C stops the reviewer. The dashboard binds to loopback, validates Host, enforces a Content Security Policy and opens the ledger read-only. Use the native command for browser access. The container's loopback endpoints can be exercised internally.
 
 Audit accepts `--input -` for incremental JSONL, `--database PATH` for persistence and `--output NEW.jsonl` for machine-readable results. Query accepts `--run-id`, `--call-id`, `--decision`, `--severity`, `--policy-id` and `--processing-status` filters. Replaying against a ledger records new attempts against canonical audits. Individual audit exit 0 means end of stream. Inspect line outcomes for malformed data and processing errors. Fatal I/O exits 1 and invalid configuration exits 2.
 

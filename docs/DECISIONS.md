@@ -6,6 +6,10 @@ The first Linux image built successfully, but a fresh liblinear fit changed the 
 
 The Phase 6 rich-ledger fixture opened the working directory's selected model. Two dashboard assertions failed in a model-free export. Share the existing temporary semantic fit across tests and point the hybrid fixture at its files. Preserve the production pipeline and every ledger assertion. Move fresh experiment reports from tracked Phase 3 evidence to ignored output. Compare the selected detector's parameter and settings IDs with the original evidence during sample reconciliation. Reuse the Phase 5 seed, pipeline and independent per-line reconciliation for the small evaluator run.
 
+## Phase 7A frontend usability choice
+
+On `phase7-ui-enhancement` (from `7060a2e`), the static reviewer adds a welcome-first landing view (`#welcome`), a plain-English P01–P09 policy catalog (`#policies`), a descriptive policy `<select>` filter, an About & Help view (`#help`), conservative ledger-provenance labeling, and plain-language decision/severity/redaction explanations aligned with `engine.aggregate()`. Explorer pagination (`First`/`Previous`/`Next`) tracks visited cursors in an in-memory map per filter set rather than introducing SQL `OFFSET` queries or fabricating total page counts, preserving the bounded 25-row keyset backend API unchanged. Backend Interactive Audit Lab execution and `/api/evidence` phase alignment remain deferred to Phase 7B.
+
 ## Reviewer architecture
 
 Phase 6 implements separate read-only projections in `reviewer.py` and a localhost-only HTTP server in `dashboard.py` serving static HTML/CSS/JS (`src/voiceguard/web/`) without external frameworks or runtime dependencies. The existing export reconstructs complete findings for every attempt, which is appropriate for JSONL export but unnecessarily expensive for a table page. The dashboard uses the same read-only storage opener (`readonly=True`), keyset `(run_id, source_line)` pagination (page size 25), and offset-paged findings, plus explicit `EvidenceError` / UTF-8 / type validation so corrupt stored records or evidence artifacts fail cleanly with HTTP 503. No ledger migration is needed.

@@ -1,3 +1,11 @@
+# Phase 7A usability enhancement · 4 December 2026
+
+Resumed on branch `phase7-ui-enhancement` from `phase7-verified-release` (`7060a2e`). Improved only static frontend assets (`src/voiceguard/web/index.html`, `dashboard.css`, `dashboard.js`) and documentation while preserving all protected Python modules, tests, policies, frozen model artifacts, dependency lock, and Docker configuration.
+
+Added Welcome / Getting Started (`#welcome`), Safety Policies (`#policies`, P01–P09 with safe/unsafe examples and configured-vs-finding severity distinction), grouped sidebar navigation, About & Help (`#help`), conservative ledger provenance banner, descriptive policy `<select>` filter, Review/Unresolved-bypass explanations, plain-language Audit Detail decision/severity/redaction explanations grounded in `engine.aggregate`, and visited-cursor `First`/`Previous`/`Next` pagination without changing the 25-row keyset backend API.
+
+Verified all 181 tests passing (`11.03 s`, `94%` combined branch/statement coverage), Ruff lint/format (`49` files), `uv lock --check` (`19` packages), and `git diff --check`. Verified `smoke` (`8080`, desktop `1280x800` & mobile `390x844`), `mixed` (`8081`), and `daily` (`8082`) in the live browser and via HTTP probes with zero console errors, zero CSP violations, zero failed requests, and identical pre/post SHA-256 checksums on all three Phase 5 ledgers. Docker timing (`126.201 s` cold) remains historical from `7060a2e` and requires re-verification after Phase 7B. [Phase 7A evidence](../results/phase7a/verification.json) · [Handover](HANDOVER.md)
+
 # Phase 7 verification · 4 December 2026
 
 On clean recovery branch `299ccd5`, the unchanged 179 tests passed at 92% combined coverage. Four tests used the rich hybrid ledger. Without a deployed model, the overview and HTTP tests failed (4 logical calls instead of 5). All eight dashboard tests now use their original assertions. The four hybrid fixtures load a genuine temporary fit.
@@ -58,7 +66,7 @@ The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases
 
 ## Submission handoff
 
-Phase 7 completed the Docker release, timed sample and near-final report. Candidate metadata, repository access, coordinator SHA clarification and the final freeze remain Phase 8 responsibilities. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
+Phase 7A completed frontend usability enhancements on `phase7-ui-enhancement`. Interactive Audit Lab integration (Phase 7B), post-7B Docker timing re-verification, candidate metadata, repository access, coordinator SHA clarification and the final freeze remain pending. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

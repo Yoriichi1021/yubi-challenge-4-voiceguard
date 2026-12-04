@@ -1,6 +1,20 @@
-# Resume VoiceGuard after Phase 7
+# Resume VoiceGuard after Phase 7A
 
-Phase 7 is verified locally on `phase6-dashboard-recovery`. The Phase 6 starting point is `299ccd5`. Use `git log -1` and `git status -sb` for the current local checkpoint. The three-minute evaluator command, native fallback and sample-ledger instructions are in the [README](../README.md). The clean Docker build and sample took 126.201 s. All 181 tests passed independently in the populated Windows workspace, a clean non-editable Windows installation and an isolated Linux installation. [Commands, timing conditions and identities](../results/phase7/verification.json)
+Phase 7A usability enhancements are verified and committed on `phase7-ui-enhancement` (branched from `phase7-verified-release` `7060a2e`). All 181 tests passed at `94%` combined branch/statement coverage; `smoke`, `mixed`, and `daily` passed live browser and HTTP checks with unchanged SHA-256 ledger checksums. Phase 7B (Interactive Audit Lab backend + UI integration, `/api/evidence` latest-verification update, and final Docker build/sample re-verification) awaits Codex authorization.
+
+## Phase 7A frontend architecture & Phase 7B handover
+
+- **Frontend architecture & navigation (`src/voiceguard/web/`)**: Single-page vanilla HTML/CSS/JS reviewer (`index.html`, `dashboard.css`, `dashboard.js`, `mark.svg`) with strict CSP (`default-src 'self'`), zero external CDNs/frameworks, and DOM-only construction (no `innerHTML`/`outerHTML`, enforced by `tests/test_dashboard.py`). Grouped sidebar navigation covers **Get started** (`#welcome`, `#policies`), **Monitoring** (`#overview`, `#explorer`, plus `#detail` highlighting `explorer`), and **Information** (`#engineering`, `#help`). Explorer retains `lastExplorer` and a per-filter in-memory `explorerHistory` cursor stack for `First`/`Previous`/`Next` keyset pagination (25 rows/page).
+- **Existing API contracts (unchanged)**:
+  - Static assets: `/`, `/dashboard.css`, `/dashboard.js`, `/mark.svg` (`dashboard.py` `ASSETS` allowlist).
+  - Read-only JSON APIs (`storage.database(path, readonly=True)`): `/api/overview`, `/api/audits` (`decision`, `severity`, `policy`, `run`, `search`, `cursor`, `unresolved`), `/api/detail` (`run`, `line`, `offset`), and `/api/evidence`.
+- **Suggested integration point for Phase 7B Interactive Audit Lab**:
+  - Add a dedicated `#lab` view under **Monitoring** in `index.html` and `dashboard.js` alongside a new explicit JSON POST endpoint in `dashboard.py` (for example `/api/audit` with Host/Origin checks, payload size bounds matching `config/policies.json`, and read-only policy/model invocation via `validation.parse_call` + `engine.audit_call` / `hybrid.audit_hybrid` without mutating the opened historical SQLite ledger). Display real turn-by-turn conversation and event timelines only for user-submitted lab payloads (never fabricating historical transcripts).
+- **Remaining Phase 7B backend & verification work**:
+  - Implement Interactive Audit Lab backend endpoint and UI view.
+  - Update `/api/evidence` (`reviewer.engineering()`) to expose latest verified suite results cleanly (currently reads `results/phase6/verification.json`; Phase 7A explicitly labeled the displayed phase without hardcoding Phase 7 counts in JS).
+  - Re-run `docker compose up --build --exit-code-from sample` after Phase 7B changes to verify the `<180 s` cold build/run timing against the final release tree (the `126.201 s` measurement on `7060a2e` is historical).
+  - Review and finalize `SUBMISSION.md` (currently untouched at 635 words from `7060a2e`).
 
 The original local tools, environment, trained artifacts and Phase 5 databases remain available. Use `bootstrap` to verify or prepare the selected release model. Use `train` then `evaluate` for fresh experiment output under `output/experiment`. The original Phase 3–6 reports are tracked evidence. The data-only artifact in `data/release` is the original selected Windows artifact.
 
