@@ -30,3 +30,9 @@ Both dedicated regressions passed together and in the full suite. See test_end_w
 ## Phase 4 · refusal attribution
 
 Codex's first operational safeguard ran only inside the semantic customer-score branch. A new independent regression supplied an exact deterministic attempt, an intervening different customer question, and an explicit agent refusal. With the semantic attempt score below intake, the hybrid result incorrectly returned PASS. The operational check now consumes the union of detected attempt references. It accepts only an adjacent agent refusal on reliable telemetry, using the existing whole-turn refusal vocabulary. The previously failing topic-change test and six related resolution/parity cases passed. Frozen model parameters, thresholds, historical evaluator and deterministic engine behavior are preserved.
+
+## Phase 5 · benchmark verification
+
+Codex authored the seeded workload, structured-policy oracle, benchmark scripts and four regression cases. The initial harness recorded the deployed model and settings fingerprints but did not compare them with the original Phase 3 training evidence. An internally consistent replacement model could therefore have been reported as a frozen-model run. The harness now checks the selection before generation and the actual loaded fingerprints during reconciliation. An isolated manifest with a changed ID exited 2 before creating a run directory. All archived hybrid measurements contain the original IDs. An alternate-seed hybrid run with separate output and database paths reconciled all 113 attempts using the final harness.
+
+A shell loop initially lacked access to uv's cache lock. The same locked commands completed with cache permission. The 171-test suite and daily workload exposed no new confirmed engine defect. The Phase 2 lifecycle and Phase 4 topic-change regressions passed. The original semantic false negatives remain in the accuracy evidence.

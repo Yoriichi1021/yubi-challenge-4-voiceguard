@@ -478,3 +478,44 @@ def test_detected_structured_attempt_cannot_use_refusal_after_topic_change():
     assert result.decision == "REVIEW" and any(
         getattr(f, "band", None) == "unresolved" for f in result.findings
     )
+
+
+def test_failure_in_second_inference_batch_preserves_prior_findings():
+    from functools import partial
+
+    from voiceguard.stream import assess
+
+    class InterruptedDetector(Scores):
+        def predict(self, windows):
+            assert len(windows) == 1
+            if windows[0].previous:
+                raise RuntimeError("private second turn")
+            return super().predict(windows)
+
+    raw = json.loads(CASES[23])
+    end = raw["events"][-1]
+    for i in range(2):
+        raw["turns"].append(
+            dict(
+                turn_id=f"agent-{i}",
+                sequence=end["sequence"],
+                speaker="agent",
+                text="Could we review the schedule?",
+            )
+        )
+        end["sequence"] += 1
+    item = assess(
+        json.dumps(raw).encode(),
+        POLICY,
+        partial(audit_hybrid, model=InterruptedDetector(0.8), batch_size=1),
+    )
+    assert item.outcome == "semantic_error"
+    assert item.result.decision == "VIOLATION" and item.result.severity == "CRITICAL"
+    assert {
+        f.policy_id for f in item.result.findings if f.classification == "confirmed"
+    } == {"P01", "P02", "P03", "P05"}
+    assert any(getattr(f, "band", None) == "high" for f in item.result.findings)
+    assert any(
+        f.explanation == "semantic_prediction_failed" for f in item.result.findings
+    )
+    assert "private second turn" not in repr(item.result)

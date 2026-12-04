@@ -47,6 +47,8 @@ Use `--input -` for UTF-8 JSONL on stdin. The default single worker commits and 
 
 ## Environment and verification
 
+The full-system hybrid benchmark committed 100,000 distinct synthetic calls in 347.699 s (287.61 calls/s). Run a 100-call smoke check from the root with `.\.tools\bin\uv.exe run --locked python results/phase5/benchmark.py --size 100 --directory output/reproduction/smoke`. It writes the timing and ledger reconciliation to measurement.json in that directory. [Workload, configuration comparison and reproduction commands](docs/BENCHMARKS.md)
+
 Use PowerShell from the repository root. This workspace already contains the local toolchain and environment. For a fresh Windows x64 checkout, provision the same portable distributions once:
 
 ```powershell

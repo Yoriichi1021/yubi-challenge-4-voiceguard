@@ -171,3 +171,44 @@ def test_sensitive_transcript_and_authoritative_amount_withheld(tmp_path):
                 raw["call_id"],
             )
         )
+
+
+def test_concurrent_conflicting_revision_has_one_winner_across_retries(tmp_path):
+    raw = json.loads(Path("data/examples/call-v1.jsonl").read_bytes())
+    raw["revision"] = "explicit-v1"
+    versions = []
+    for text in ("Review the statement.", "Please check the payment date."):
+        raw["turns"][0]["text"] = text
+        versions.append(assess(json.dumps(raw).encode(), POLICY))
+    path = tmp_path / "revision.db"
+    with storage.database(path) as db:
+        runs = [storage.start_run(db, {}) for _ in versions]
+    ready = Barrier(2)
+
+    def race(pair):
+        run, item = pair
+        with storage.database(path) as db:
+            ready.wait(timeout=10)
+            return storage.record(db, run, 1, item)
+
+    with ThreadPoolExecutor(2) as pool:
+        rows = list(pool.map(race, zip(runs, versions, strict=True)))
+    assert sorted(r["outcome"] for r in rows) == ["revision_conflict", "stored"]
+    winner = next(r for r in rows if r["outcome"] == "stored")
+    loser = next(r for r in rows if r["outcome"] == "revision_conflict")
+    assert winner["decision"] == "PASS" and loser["decision"] is None
+    with storage.database(path) as db:
+        run = storage.start_run(db, {})
+        for i, item in enumerate(versions, 1):
+            replay = storage.record(db, run, i, item)
+            expected = (
+                "duplicate"
+                if item.result.revision == winner["revision"]
+                else "revision_conflict"
+            )
+            assert replay["outcome"] == expected
+        assert counts(db) == (1, 0, 4, 1)
+        assert (
+            db.execute("SELECT revision FROM revision_claims").fetchone()[0]
+            == winner["revision"]
+        )

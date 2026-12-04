@@ -1,0 +1,31 @@
+{
+  "comparison_records": 1000,
+  "comparison_input_sha256": "7bab5e88175a15ccc01fb4105bf7f00a671d1813f19fa7355586624764b8e79e",
+  "comparison_output_sha256": "d044780ddcf2d0a58b9e835190fd6fb12df67807cb6bb6e589c8d07525c1f460",
+  "inline_batch64_vs_inline_batch1": 2.3023977332710954,
+  "inline_batch64_vs_two_worker_batch64": 1.0513284854242704,
+  "daily_records_per_second": 287.6050344910419,
+  "measured_daily_seconds": 347.69905949999884,
+  "daily_average_required": 1.1574074074074074,
+  "million_average_required": 11.574074074074074,
+  "capacity_multiple_daily": 248.4907498002602,
+  "capacity_multiple_million": 24.84907498002602,
+  "projected_100k_seconds": 347.69905949999884,
+  "projected_million_seconds": 3476.9905949999884,
+  "observed_review_fraction": 0.52892,
+  "projected_million_reviews": 528920,
+  "million_estimate_basis": "linear projection from the 100,000-call run",
+  "workload_inventory": {
+    "events": 364458,
+    "turns": 423458,
+    "min_turns": 2,
+    "max_turns": 12,
+    "mean_event_json_bytes": 207.44887202366255,
+    "mean_call_jsonl_bytes": 1420.48606
+  },
+  "limitations": [
+    "Short synthetic English calls with complete-file ingestion.",
+    "Single local host, one run per configuration, uncontrolled OS cache.",
+    "Projection assumes the same call mix and sustained service rate."
+  ]
+}

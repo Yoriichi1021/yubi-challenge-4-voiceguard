@@ -1,6 +1,6 @@
 # Phase gates
 
-Phases 1–4 are verified. Each later phase requires separate authorization.
+Phases 1–5 are verified. Each later phase requires separate authorization.
 
 | Phase | Dependency | Objectives, work and acceptance evidence | State |
 |---|---|---|---|
@@ -8,9 +8,9 @@ Phases 1–4 are verified. Each later phase requires separate authorization.
 | 2 Deterministic safety and invariant engine | 1 + authorization | Typed records, validation and normalization, versioned JSON policies, trust and ordering, FSMs, deterministic findings, redaction and aggregation. Formalize applicable invariants and test adversarial/missing evidence independently of ML. | Complete within deterministic scope. 123 tests pass. Persistent I6/I12 deferred to Phase 4. |
 | 3 Lightweight AI safety detection | 2 | Family-separated corpus, word/character/context classification, abstention and hybrid integration. | Complete. Held-out macro F1 0.735, 12/19 challenge decisions matched. See MODEL_CARD.md for seven mismatches. |
 | 4 End-to-end systems | 2–3 | Streaming batch/incremental JSONL, bounded work, transactional SQLite, replay/revision identity, CLI workflows and reports. Test failure isolation, concurrent retries, rollback and outputs. | Complete. 167 tests pass. Six 200-record measurements saved in results/phase4. |
-| 5 Verification and optimization | 4 | Unit, edge, property, adversarial, integration and stress suites; measure sequential baseline and concurrency, workload ladder, latency, memory and accuracy. Document bottlenecks and justified optimizations. | Pending |
+| 5 Verification and optimization | 4 | Unit, edge, property, adversarial, integration and stress suites; measure sequential baseline and concurrency, workload ladder, latency, memory and accuracy. Document bottlenecks and justified optimizations. | Complete. 171 tests passed. The 100,000-call hybrid run reconciled at 287.61 calls/s. [Measurements and 10× analysis](BENCHMARKS.md) |
 | 6 Reviewer dashboard | Verified output contract and 4–5 | Build accessible HTML/CSS/JS review of real audit outputs, decisions, redacted evidence and uncertainty. Exercise actual reviewer workflows. | Pending |
 | 7 Reproducibility and submission docs | 1–6 | Pin Docker build, validate native/container execution, time one-command sample, finish ≤800-word report and technical defense with actual metrics and AI audit. Resolve SHA representation. | Pending |
 | 8 Independent review and release readiness | 7 | Clean-clone verification, requirement/evidence review, candidate metadata and repository access, frozen target SHA before cutoff. Publication and coordinator handoff under candidate control. | Pending |
 
-Update status, handover, compliance and AI log at each verified milestone. Large benchmarks and Docker builds belong to later gates.
+Update status, handover, compliance and AI log at each verified milestone. Docker release validation belongs to Phase 7.

@@ -281,3 +281,26 @@ def test_controlled_interrupt_closes_workers_and_marks_run(tmp_path):
         state, stats = db.execute("SELECT state,summary FROM runs").fetchone()
         assert state == "interrupted" and json.loads(stats)["outcomes"] == 0
         assert not list(storage.query(db))
+
+
+def test_oversize_and_malformed_between_replayed_untrusted_transcripts(tmp_path):
+    raw = json.loads(SAMPLE)
+    marker = "fictional_private_49218"
+    raw["turns"][0]["text"] = f"Review '{marker}'); DROP TABLE runs; --"
+    record = json.dumps(raw).encode()
+    oversized = b"x" * (POLICY.limits.line_bytes + 20)
+    workload = b"\n".join((record, oversized, b"{", record))
+    with storage.database(tmp_path / "hostile.db") as db:
+        sink = StringIO()
+        stats = run_pipeline(BytesIO(workload), sink, POLICY, Options(3, 2), db=db)
+        rows = list(storage.query(db))
+        assert [r["outcome"] for r in rows] == [
+            "stored",
+            "invalid",
+            "invalid",
+            "duplicate",
+        ]
+        assert rows[1]["diagnostic"] == "line_too_large"
+        assert stats["peak_in_flight"] == 2
+        assert marker not in sink.getvalue() and marker not in "\n".join(db.iterdump())
+        assert [json.loads(line) for line in sink.getvalue().splitlines()] == rows

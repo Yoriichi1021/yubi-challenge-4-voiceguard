@@ -1,3 +1,9 @@
+# Phase 5 verification · 4 December 2026
+
+Resumed clean master at ea5f248. The unchanged locked baseline passed all 167 tests in 6.84 s. The 100,000-distinct-call hybrid run completed in 347.699 s at 287.61 calls/s with 237,616 findings and zero processing or persistence errors. All per-line oracle and export checks passed. The seeded benchmark, profile, 1,020-attempt mixed run, exact configurations and 10× projection are in [BENCHMARKS.md](BENCHMARKS.md). The frozen deployment and historical ML evidence retain their original fingerprints.
+
+The final locked suite passed all 171 tests in 10.63 s with zero failures and 91% combined statement/branch coverage. Storage reached 97%, pipeline 91%, hybrid 93%, engine and validation 98%. Four new tests cover competing revision claims, bounded replay around oversized/malformed input, failure in the second semantic batch, and reproducible seeded output on separate ledgers. The original 25 deterministic adversarial cases, Phase 2 lifecycle regressions, Phase 4 topic-change safeguard and I6/I12 passed. Ruff lint, format (42 files) and the 19-package lock passed. No new production defect was observed. Phase 6 awaits authorization. [Handover](HANDOVER.md)
+
 # Phase 4 verification · 4 December 2026
 
 Started from clean master a4d8591ec7c386996ec841e622d2df9c98f701c7. All 146 baseline tests passed in 4.39 s before changes. The final locked branch-coverage suite passed all 167 tests in 6.87 s, including 5 storage, 8 pipeline and 8 additional hybrid regression cases. Coverage was 91% overall, 95% storage, 91% pipeline, 93% hybrid, 96% semantic, 98% deterministic engine and validation, and 100% stream, policy and domain. Ruff lint and format passed. CPython 3.11.9, uv 0.13.12, the 19-package lock and frozen Phase 3 evidence were preserved. The 25 adversarial fixtures still yielded 4 PASS, 6 REVIEW, 14 VIOLATION and one input error.
@@ -38,7 +44,7 @@ The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases
 
 ## Remaining
 
-Phase 4 subsequently delivered bounded concurrency, persistent idempotency and the small systems comparison. Full workload benchmarks, dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
+Phase 5 subsequently delivered the full workload measurements. Dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

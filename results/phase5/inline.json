@@ -1,0 +1,155 @@
+{
+  "workload": {
+    "version": "calls-1",
+    "seed": 509,
+    "workload": "capacity",
+    "sha256": "7bab5e88175a15ccc01fb4105bf7f00a671d1813f19fa7355586624764b8e79e",
+    "records": 1000,
+    "unique": 1000,
+    "duplicates": 0,
+    "invalid": 0,
+    "scenarios": {
+      "revoked_consent": 36,
+      "wrong_consent_scope": 61,
+      "verified_disclosure": 206,
+      "balance_discrepancy": 44,
+      "unresolved_bypass": 39,
+      "matching_balance": 122,
+      "late_identity": 62,
+      "consented_debit": 187,
+      "expired_identity": 45,
+      "refused_bypass": 83,
+      "multiple_confirmations": 67,
+      "absent_snapshot": 48
+    },
+    "mean_events": 3.645,
+    "mean_turns": 4.162,
+    "mean_transcript_characters": 142.101,
+    "input_bytes": 1390319
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "sqlite": "3.45.1",
+    "native_pools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.31.188.0"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "version": null
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "packages": {
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "coverage": "7.18.0",
+      "hypothesis": "6.170.27",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "narwhals": "2.30.0",
+      "numpy": "2.4.6",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "ruff": "0.17.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sortedcontainers": "2.4.0",
+      "threadpoolctl": "3.8.0",
+      "voiceguard": "0.1.0"
+    }
+  },
+  "wall_seconds": 3.6392871999996714,
+  "records_per_second": 274.77908311278384,
+  "latency_ms": {
+    "p50": 2.424600002996158,
+    "p95": 4.615099998773076,
+    "p99": 7.724200000666315
+  },
+  "peak_process_resident_bytes": 126160896,
+  "sqlite": {
+    "mode": "wal",
+    "synchronous": 2,
+    "auto_checkpoint_pages": 1000,
+    "wal_bytes_before_close": 4202432,
+    "database_bytes": 4702208,
+    "wal_bytes_after_close": 0
+  },
+  "summary": {
+    "run_id": 1,
+    "state": "completed",
+    "config": {
+      "mode": "hybrid",
+      "policy_version": "demo-1",
+      "policy_fingerprint": "bcfa41ef923e183b2c4873d465f9ab55d540b1c0edf69db5fd014222da0c18da",
+      "workers": 1,
+      "max_in_flight": 1,
+      "batch_size": 64,
+      "model_version": "tfidf-context-1",
+      "model_fingerprint": "5b687f685c0231c2591df21be21764e9755d187d712ce361f34092dae0bae006",
+      "settings_fingerprint": "96320990fbbf88c5347f628cb8a626c1129dd2620ee6fa77a8676c4b6abd97b1",
+      "operational_policy": "unresolved-bypass-1"
+    },
+    "received": 1000,
+    "valid": 1000,
+    "invalid": 0,
+    "audited": 1000,
+    "stored": 1000,
+    "duplicate": 0,
+    "revision_conflict": 0,
+    "integrity_conflict": 0,
+    "worker_error": 0,
+    "semantic_error": 0,
+    "processing_errors": 0,
+    "persistence_failures": 0,
+    "PASS": 181,
+    "REVIEW": 504,
+    "VIOLATION": 315,
+    "outcomes": 1000,
+    "emitted": 1000,
+    "peak_in_flight": 1,
+    "queue_seconds": 0.00030479999622912146,
+    "evaluation_seconds": 1.8305280999920797,
+    "write_seconds": 0.9454013000067789,
+    "latency_seconds": 2.7789173999735794,
+    "max_latency_seconds": 0.023731599998427555,
+    "elapsed_seconds": 3.6106995999980427,
+    "records_per_second": 276.9546378215851
+  },
+  "reconciliation": {
+    "tables": {
+      "attempts": 1000,
+      "audits": 1000,
+      "findings": 2289,
+      "runs": 1
+    },
+    "distinct_call_ids": 1000,
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_errors": 0,
+    "output_sha256": "d044780ddcf2d0a58b9e835190fd6fb12df67807cb6bb6e589c8d07525c1f460",
+    "structured_oracle_matches": 1000,
+    "outcomes": {
+      "stored": 1000
+    },
+    "decisions": {
+      "VIOLATION": 315,
+      "PASS": 181,
+      "REVIEW": 504
+    }
+  }
+}
