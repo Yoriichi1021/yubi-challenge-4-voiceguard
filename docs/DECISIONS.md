@@ -1,6 +1,6 @@
 # Design decisions
 
-Phase 6 adds separate read-only projections for the browser. The existing export reconstructs complete findings for every attempt, which is appropriate for JSONL export but unnecessarily expensive for a table page. Use the same read-only storage opener, indexed attempt cursor and paginated findings. Verify replay counts, filtered pages, exact evidence and the original CLI regressions. No ledger migration is needed.
+Phase 6 implements separate read-only projections in `reviewer.py` and a localhost-only HTTP server in `dashboard.py` serving static HTML/CSS/JS (`src/voiceguard/web/`) without external frameworks or runtime dependencies. The existing export reconstructs complete findings for every attempt, which is appropriate for JSONL export but unnecessarily expensive for a table page. The dashboard uses the same read-only storage opener (`readonly=True`), keyset `(run_id, source_line)` pagination (page size 25), and offset-paged findings, plus explicit `EvidenceError` / UTF-8 / type validation so corrupt stored records or evidence artifacts fail cleanly with HTTP 503. No ledger migration is needed.
 
 | Decision | Rationale and boundary | State |
 |---|---|---|
@@ -11,7 +11,7 @@ Phase 6 adds separate read-only projections for the browser. The existing export
 | Deterministic + probabilistic evidence | Independent logistic scores add review findings under the same configured policy IDs. Existing deterministic evidence and maximum confirmed severity survive aggregation. Family-held-out evaluation documents failures. | Implemented and tested |
 | SQLite and bounded call workers | Transactions and uniqueness support retries. A serialized writer limits contention; bounded submission limits memory. Measured single-worker throughput exceeded two and four workers on the Phase 4 sample. | Implemented and tested |
 | Independent synthetic evaluation | Real data is unavailable. Separate templates/scenarios and held-out fixtures; report leakage checks and domain limitations. | Planned |
-| Local inference and static dashboard | Offline operation supports reproducible review and keeps sensitive calls away from paid runtime services. Machine outputs remain usable without UI. | Planned |
+| Local inference and static dashboard | Offline operation supports reproducible review and keeps sensitive calls away from paid runtime services. Machine outputs remain usable without UI. | Implemented and tested |
 
 Phase 2 uses a closed schema to reject misspelled safety fields and interprets outcome-specific event names as authoritative assertions only after producer/association checks. A gap or conflict ends reliable prerequisite-history reasoning for the remainder of a call. This can increase REVIEW volume but avoids granting or accusing on incomplete history. A separately verified end boundary survives subsequent uncertainty.
 

@@ -1,6 +1,10 @@
-# Phase 6 in progress
+# Phase 6 verification · 4 December 2026
 
-Resumed clean master at aaa5feb. Phase 6 adds a localhost reviewer on schema 1. The existing audit path, model and measurement files remain the evidence sources.
+Resumed on branch `phase6-dashboard-recovery` from Codex's interrupted checkpoint `8c83819` (base Phase 5 verified commit `aaa5feb`). Completed Phase 6 recovery, hardening, automated tests, browser/HTTP verification, and documentation.
+
+The final locked suite passed all 179 tests (171 existing + 8 new dashboard/reviewer tests) in 11.21 s with zero failures and 92% combined statement/branch coverage (`reviewer.py` 96%, `dashboard.py` 92%, `engine.py` 98%, `validation.py` 98%, `storage.py` 97%, `pipeline.py` 91%, `hybrid.py` 93%, `semantic.py` 96%, `policy.py`/`domain.py`/`stream.py` 100%). Ruff lint, formatting (45 files), `uv lock --check` (19 packages), and `git diff --check` passed. Protected Phase 1–5 backend modules, tests, policies, model artifacts, and `results/phase3`–`phase5` remain untouched.
+
+Verified the localhost reviewer against `smoke` (`100` calls/audits/attempts) in a live local browser across desktop (`1280x800`) and mobile (`390x844`) viewports with zero console errors, zero CSP violations, and zero failed HTTP requests. Verified `mixed` (`100` calls/audits, `1,020` attempts: `100` stored, `900` duplicate, `20` invalid) and `daily` (`100,000` calls/audits/attempts, `237,616` findings, `6,895` critical confirmed) via read-only CLI launches and HTTP checks (`/api/overview`, `/api/audits` keyset pagination, `/api/detail`, `/api/evidence`), confirming all three Phase 5 SQLite ledgers remained byte-for-byte unchanged. Phase 7 (Docker packaging, timed sample command, and final submission) awaits authorization. [Handover](HANDOVER.md)
 
 # Phase 5 verification · 4 December 2026
 
@@ -48,7 +52,7 @@ The 123 cases include 45 contract/ingestion tests, 71 deterministic engine cases
 
 ## Remaining
 
-Phase 5 subsequently delivered the full workload measurements. Dashboard, Docker release validation and coordinator handoff remain pending. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
+Phase 5 and Phase 6 subsequently delivered the full workload measurements and localhost reviewer dashboard. Docker release validation, timed sample command, final submission polishing and coordinator handoff remain pending Phase 7–8. The tracked report's final SHA representation still needs coordinator clarification. [Model card](MODEL_CARD.md) · [Dataset card](DATASET_CARD.md)
 
 ## Historical Phase 1 inspection
 

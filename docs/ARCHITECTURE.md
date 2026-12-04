@@ -1,6 +1,6 @@
 # Audit architecture
 
-VoiceGuard streams independent call assessments through a bounded scheduler. The caller thread commits redacted results to an optional local SQLite ledger and emits ordered JSONL. The dashboard is planned.
+VoiceGuard streams independent call assessments through a bounded scheduler. The caller thread commits redacted results to an optional local SQLite ledger and emits ordered JSONL. A localhost-only static dashboard provides read-only review over the SQLite ledger and saved evidence JSON.
 
 ```mermaid
 flowchart TD
@@ -15,7 +15,7 @@ flowchart TD
   G --> H[Transactional SQLite writer]
   F --> H
   H --> I[JSONL results and reports]
-  I -.-> J[Planned reviewer dashboard]
+  I -.-> J[Localhost read-only reviewer dashboard]
 ```
 
 Ingestion owns record framing and bounded submission. Domain records retain source identifiers, timestamps, roles and normalization provenance. Validate trust at ingestion using configured origin bindings. Input assertions and transcript text are untrusted. Missing evidence, collisions or contradictory order must remain visible downstream. Isolate malformed records so subsequent lines can proceed.
@@ -36,7 +36,7 @@ A hybrid pipeline initializes one selected detector and calls hybrid.audit_hybri
 2. validation.parse_call produces immutable domain.Call, Event, Turn and Fact records. Dates use UTC, monetary values use Decimal, and event and turn references survive normalization. Associated IDs and sources are checked before state updates.
 3. engine.audit_call takes only a normalized Call and validated Policy. It groups by typed identifier, removes identical retransmissions, quarantines conflicts and orders remaining shared positions. The first ambiguous position bounds reliable prerequisite history. Each call gets its own lifecycle, grant state and fact index.
 4. The event traversal applies explicit state transitions, dispatches enabled rules by type and configured event sets, and examines narrow whole-utterance evidence. Evidence emits fixed explanations and pseudonymous source references. aggregate combines all findings, and stream serializes the immutable Result. Structured confirmations survive coexisting partial coverage.
-5. Callers can inspect events/turns in memory for additional authorized processing. Raw text, secret values and source IDs stay out of routine JSONL output. The future reviewer must resolve references against the matching input revision.
+5. Callers can inspect events/turns in memory for additional authorized processing. Raw text, secret values and source IDs stay out of routine JSONL output. The dashboard reviewer displays redacted evidence and references only (`dashboard.py`, `reviewer.py`, `src/voiceguard/web/`), binding strictly to `127.0.0.1` with `Host` validation, strict CSP, explicit asset routes, and `storage.database(path, readonly=True)`. Resolving source references back to raw telemetry remains an authorized external reviewer responsibility.
 
 Let n count events, turns and facts, f count findings and b represent input size. Hash indexes give expected constant-time identity, grant and fact lookups. Sorting normalized component hashes and temporal positions costs O(n log n); sorting findings costs O(f log f). Parsing and hashing also visit record bytes, including sorting object keys for canonical JSON (O(k log k) for a k-key metadata object). Event dispatch scans a fixed nine rule types. The temporal pass itself is linear apart from emitted findings and bounded text scans. There is no advertised presorted linear fast path. Memory is bounded per record by configured input limits plus O(n + f) working entries. With window W, the scheduler retains at most W unresolved calls, including completed futures waiting behind an earlier call. Memory is O(W times the configured per-record working bound) plus the model and SQLite buffers. Historical attempt and finding storage grows on disk. Index operations grow logarithmically with ledger size. Export holds one result and its findings at a time.
 

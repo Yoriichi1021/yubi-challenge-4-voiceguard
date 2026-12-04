@@ -145,7 +145,8 @@ function inputField(name, title, value, choices, placeholder) {
 }
 function ref(value, len=15) {
   if (!value) return "—";
-  const node = el("span","mono",value.slice(0,len)+"…");
+  const text = value.length > len ? value.slice(0,len)+"…" : value;
+  const node = el("span","mono",text);
   node.title = value;
   return node;
 }
@@ -190,11 +191,11 @@ function detail(d, params) {
   const audit = fields([["Call reference",h.call_id],["Audit identifier",h.audit_id],["Decision",h.decision],
     ["Processing status",h.processing_status],["Maximum severity",h.severity],["Attempt outcome",d.outcome],
     ["Coverage",h.coverage],["Diagnostic",h.diagnostic],["Recorded UTC",d.recorded_at]]);
-  const cards = d.findings.map(f=>el("article","finding",el("h3","",f.policy_id+" · "+f.category),
+  const cards = d.findings.map(f=>el("article","finding",el("h3","",(f.policy_id||"—")+" · "+(f.category||"—")),
     el("p","",f.explanation||""),fields([["Classification",f.classification],["Detection method",f.detection_method],
     ["Severity",f.severity],["Redacted evidence",f.redacted_evidence],["Source reference",f.source_ref],
     ["Recommendation",f.recommendation],["Model score",f.score],["Band",f.band],
-    ["Thresholds (lower / upper)",f.thresholds?.join(" / ")],["Model version",f.model_version]])));
+    ["Thresholds (lower / upper)",Array.isArray(f.thresholds)?f.thresholds.join(" / "):f.thresholds],["Model version",f.model_version]])));
   const offset = Number(params.offset || 0);
   const pager = el("div","pager",el("span","caption",cards.length ? "Findings "+(offset+1)+"–"+(offset+cards.length):""));
   if (offset) pager.append(link("Previous findings",route("detail",{...params,offset:Math.max(0,offset-25)})));
@@ -207,10 +208,13 @@ function detail(d, params) {
     ["Operational policy",h.operational_policy],["Engine version",h.engine_version],["Input revision",h.revision]]))];
 }
 function engineering(d) {
+  const fixed = (v, n) => typeof v === "number" ? v.toFixed(n) : "—";
+  const reviewPct = typeof d.review_fraction === "number" ? (d.review_fraction * 100).toFixed(2) + "%" : "—";
+  const limits = Array.isArray(d.limitations) ? d.limitations.join(" ") : "";
   return [heading("Engineering evidence","Saved synthetic workload measurements and frozen model evaluation."),
     el("div","grid",panel("Daily workload","Measured · persistent hybrid pipeline",
       kv("Distinct calls",fmt(d.calls)),kv("Elapsed",fmt(d.seconds)+" s"),kv("Throughput",fmt(d.throughput)+" calls/s"),
-      kv("Required daily average",d.required.toFixed(4)+" calls/s"),kv("Capacity / daily average",fmt(d.multiple)+"×"),
+      kv("Required daily average",fixed(d.required,4)+" calls/s"),kv("Capacity / daily average",fmt(d.multiple)+"×"),
       kv("Peak working set",fmt(d.memory/1048576)+" MiB")),
     panel("Durable latency","Framed input through SQLite commit",
       ...Object.entries(d.latency).map(([key,value])=>kv(key,fmt(value)+" ms")),
@@ -221,12 +225,14 @@ function engineering(d) {
       kv("Unit","calls/s"),kv("Measured speedup",fmt(d.speedup)+"×"),
       el("p","hint","The earlier systems comparison used "+d.historical_records+" attempts with "+d.historical_replays+" replays.")),
     panel("Frozen language model","Synthetic English evaluation · classifier accuracy",
-      kv("Validation macro F1",d.validation.toFixed(3)),kv("Held-out macro F1",d.heldout.toFixed(3)),
+      kv("Validation macro F1",fixed(d.validation,3)),kv("Held-out macro F1",fixed(d.heldout,3)),
       kv("Challenge decisions matched",d.matches+" / "+d.challenge))),
     panel("Verification and limits","",kv("Saved regression suite",fmt(d.verification.passed)+" passed · "+fmt(d.verification.failed)+" failed"),
       kv("Statement and branch coverage",d.verification.coverage_percent+"%"),
       kv("One million calls · projected",fmt(d.projection/60)+" min"),
-      el("p","note","The million-call workload was not executed. "+d.limitations.join(" ")))];
+      kv("Daily REVIEW referrals",fmt(d.daily_reviews)+" ("+reviewPct+")"),
+      kv("One million calls · projected reviews",fmt(d.projected_reviews)),
+      el("p","note","The million-call workload was not executed. "+limits+" Human-review referral volume reflects the risk-enriched synthetic mix and requires field-calibrated triage capacity."))];
 }
 const summary = get("overview").then(d=>{
   document.getElementById("source").textContent=d.source;

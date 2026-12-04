@@ -1,6 +1,6 @@
-# Resume VoiceGuard during Phase 6
+# Resume VoiceGuard after Phase 6
 
-The reviewer CLI, paged SQLite projections and packaged web assets are implemented. Next verify smoke/daily endpoints, browser rendering, coverage and the local checkpoint. The existing capacity run is the source for engineering evidence.
+Phase 6 is verified and committed on branch `phase6-dashboard-recovery`. The 179-test locked suite passed with 92% combined branch/statement coverage (`reviewer.py` 96%, `dashboard.py` 92%). `smoke`, `mixed`, and `daily` ledgers were verified read-only and remain unchanged. Phase 7 (Docker packaging, timed <3-minute sample command, and final submission preparation) awaits candidate authorization. Do not merge `phase6-dashboard-recovery` into `master` without review.
 
 Phase 5 is verified. All 100,000 distinct daily calls reconciled. The 171-test suite passed with 91% combined coverage. Compact evidence is in results/phase5 and local raw artifacts are in output/phase5. Phase 6 requires separate authorization.
 
@@ -27,6 +27,12 @@ The CLI `python -m voiceguard query --database PATH --run-id 1 --decision REVIEW
 
 The smoke CLI query exported exactly 50 REVIEW attempts to output/phase5/smoke/review.jsonl. Its daily counterpart contains 52,892 REVIEW audits. The mixed ledger demonstrates the different denominators for attempts and logical calls.
 
+## Phase 6 dashboard packaging notes for Phase 7
+
+- Launch command: `.\.tools\bin\uv.exe run --locked python -m voiceguard dashboard --database output/phase5/smoke/audit.sqlite --port 8080`, then open `http://127.0.0.1:8080/`.
+- Static web assets are packaged under `src/voiceguard/web/` (`index.html`, `dashboard.css`, `dashboard.js`, `mark.svg`) and loaded via `importlib.resources.files("voiceguard").joinpath("web")`. Ensure `pyproject.toml` / `uv_build` includes `src/voiceguard/web/*` in wheel/container installs and that `/api/evidence` can locate `results/` relative to the container working directory (or copy `results/phase3`–`results/phase6` into the runtime image workdir).
+- Remaining dashboard limitations: localhost-only unauthenticated demo interface (`127.0.0.1`), synthetic-data engineering evidence, no production identity/transcript de-pseudonymization mapping, and `overview` aggregates scan the full ledger (~1.14 s on the 100k-call `daily` ledger, cached once per page session in the browser).
+
 ## Release boundary
 
-The dashboard, Docker validation, timed release command, final submission and coordinator SHA clarification remain later gates. Operational deadline is 5 December 2026 at 14:00 IST. See PROJECT_STATUS.md for final verification.
+Docker validation, timed release command, final submission and coordinator SHA clarification remain later gates (Phases 7–8). Operational deadline is 5 December 2026 at 14:00 IST. See PROJECT_STATUS.md for final verification.

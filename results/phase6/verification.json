@@ -1,7 +1,9 @@
 {
-  "phase": 5,
-  "passed": 171,
+  "phase": 6,
+  "passed": 179,
   "failed": 0,
-  "coverage_percent": 91,
+  "coverage_percent": 92,
+  "reviewer_coverage_percent": 96,
+  "dashboard_coverage_percent": 92,
   "source": "docs/PROJECT_STATUS.md"
 }

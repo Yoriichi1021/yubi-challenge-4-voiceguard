@@ -79,8 +79,21 @@ $uv = '.\.tools\bin\uv.exe'
 
 The exact interpreter and transitive dependencies are pinned in [.python-version](.python-version), [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock). Activation is optional. First installation needs network access.
 
+## Browse the safety reviewer dashboard
+
+From the repository root, launch the read-only localhost reviewer against a persisted SQLite ledger:
+
+```powershell
+$uv = '.\.tools\bin\uv.exe'
+& $uv run --locked python -m voiceguard dashboard --database output/phase5/smoke/audit.sqlite --port 8080
+```
+
+Then open `http://127.0.0.1:8080/`. To generate a small demonstration ledger on a fresh checkout first, run `.\.tools\bin\uv.exe run --locked python results/phase5/benchmark.py --size 100 --directory output/reproduction/smoke` (after copying or bootstrapping `output/semantic`) and point `--database` to `output/reproduction/smoke/audit.sqlite`. To inspect the full daily capacity ledger, pass `--database output/phase5/daily/audit.sqlite` (or `output/phase5/mixed/audit.sqlite` for replay and invalid-record demonstrations).
+
+The reviewer binds only to `127.0.0.1`, validates the `Host` header, enforces a strict Content Security Policy, opens SQLite in read-only mode (`?mode=ro`), and provides four views: **Overview** (distinct calls, canonical audits vs. attempts, decision/severity/policy charts, recent runs), **Audit explorer** (reference-prefix search, decision/severity/policy/run/unresolved-bypass filters, keyset pagination of 25 rows), **Audit detail** (redacted evidence, findings pagination, versions and fingerprints), and **Engineering evidence** (benchmark, latency, batching, model F1, human-review workload limits, and verification counts loaded from `results/`). Static assets live under `src/voiceguard/web/`.
+
 ## Execution design
 
-JSONL → validation, normalization and identity checks → policy and temporal verification plus contextual language detection → evidence and decision aggregation → transactional storage → machine-readable reports and query/export. The dashboard and final timed release command remain pending.
+JSONL → validation, normalization and identity checks → policy and temporal verification plus contextual language detection → evidence and decision aggregation → transactional storage → machine-readable reports, query/export and local read-only dashboard. The Docker packaging and final timed release command remain pending Phase 7.
 
 See [architecture](docs/ARCHITECTURE.md), [input contract](docs/INPUT_SCHEMA.md), [policy definitions](docs/POLICY_DEFINITIONS.md), [requirements](docs/MASTER_SPEC.md), [verification status](docs/PROJECT_STATUS.md), [compliance matrix](docs/ASSIGNMENT_COMPLIANCE.md) and [handover](docs/HANDOVER.md).
