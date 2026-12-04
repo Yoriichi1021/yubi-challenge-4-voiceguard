@@ -6,6 +6,7 @@ const fmt = value => (value == null ? "—" : number.format(value));
 
 const titles = {
   welcome: "Welcome",
+  lab: "Audit Lab",
   policies: "Safety policies",
   overview: "Safety overview",
   explorer: "Audit explorer",
@@ -161,7 +162,7 @@ const CLASSIFICATION_LABELS = {
   confirmed: "Confirmed breach",
   uncertain: "Uncertain / requires review",
   data_quality: "Telemetry data quality",
-  attempt: "Customer attempt (informational)",
+  customer_attempt: "Customer attempt (informational)",
 };
 
 let lastExplorer = "#explorer";
@@ -220,30 +221,14 @@ function ledgerProfile(d) {
     };
   }
   const src = String(d.source || "");
-  const dup = d.outcomes?.duplicate || 0;
-  const inv = d.outcomes?.invalid || 0;
-  if (d.calls === 100000 && d.audits === 100000 && d.attempts === 100000 && d.findings === 237616) {
-    return {
-      title: "100,000-Call Daily Capacity Ledger",
-      detail:
-        "Matches the Phase 5 full-system daily throughput workload (100,000 distinct synthetic hybrid calls, 237,616 findings, zero duplicates or invalid lines). Designed to test sustained throughput and latency.",
-    };
-  }
-  if (d.calls === 100 && d.audits === 100 && d.attempts === 1020 && dup === 900 && inv === 20) {
-    return {
-      title: "Mixed Replay & Malformed-Input Ledger",
-      detail:
-        "Matches the stress/mixed workload (100 unique canonical audits, 900 duplicate replays, and 20 invalid JSONL attempts across 1,020 ingestion attempts).",
-    };
-  }
-  if (d.calls === 100 && d.audits === 100 && d.attempts === 100 && d.findings === 247) {
-    const kind = src.includes("smoke") ? "Smoke Benchmark Ledger" : "100-Call Seeded Hybrid Sample Ledger";
-    return {
-      title: kind,
-      detail:
-        "Contains 100 distinct synthetic hybrid calls covering all 12 demonstration scenarios (18 PASS, 50 REVIEW, 32 VIOLATION, 247 findings).",
-    };
-  }
+  const profile =
+    d.calls === 100000 && d.attempts === 100000 && d.findings === 237616 ? "daily" :
+    d.calls === 100 && d.attempts === 1020 && d.outcomes?.duplicate === 900 ? "mixed replay" :
+    d.calls === 100 && d.attempts === 100 && d.findings === 247 ? "100-call sample" : null;
+  if (profile) return {
+    title: "Possible " + profile + " workload",
+    detail: "Counts resemble the " + profile + " profile. The source and generation history of this ledger have not been verified.",
+  };
   return {
     title: "Local VoiceGuard Audit Ledger (custom or unverified provenance)",
     detail:
@@ -400,13 +385,13 @@ function welcome(d) {
   return [
     heading(
       "Welcome to VoiceGuard",
-      "Independent CPU-only safety and invariant verification for autonomous voice agents.",
+      "See what a voice agent said, what actions were recorded, and whether the call followed the safety rules.",
+      link("Run your first audit", "#lab", "button primary"),
     ),
     callout(
-      "info",
-      "What this reviewer does (and does not do)",
-      "VoiceGuard audits speaker-attributed conversation transcripts alongside structured event telemetry (such as identity checks, consent grants, financial facts, and call lifecycle boundaries). It combines a deterministic finite-state verifier with lightweight CPU language screening to produce PASS, REVIEW, or VIOLATION.",
-      "This interface opens an already-persisted local SQLite ledger in strict read-only mode. Records currently shown come from real backend executions on synthetic financial-services conversations. VoiceGuard does not place live phone calls, transcribe audio, or execute new audits inside the browser (interactive execution is reserved for Phase 7B).",
+      "info", "Try a fictional call",
+      "Open the Audit Lab, change when identity was checked, and run the call again. The Lab shows which evidence changed the decision.",
+      "Safety overview and Audit explorer show earlier, read-only results. Your experiments stay out of those totals.",
     ),
     el(
       "div",
@@ -589,7 +574,7 @@ function overview(d) {
       "grid",
       panel(
         "Aggregate audit severity",
-        "Maximum severity per canonical audit (not individual finding counts); zero MEDIUM/LOW counts reflect observed data",
+        "Highest confirmed severity per audit when present. Otherwise, highest remaining severity, or INFO for no findings.",
         bars(
           severities.map(s => [s, d.severities[s] || 0]),
           ["#a63d55", "#bd6b57", "#b58b3f", "#557e93", "#75918f"],
@@ -810,7 +795,7 @@ function explainDecision(d) {
   const confirmed = list.filter(f => f.classification === "confirmed");
   const uncertain = list.filter(f => f.classification === "uncertain");
   const quality = list.filter(f => f.classification === "data_quality");
-  const attempts = list.filter(f => f.classification === "attempt");
+  const attempts = list.filter(f => f.classification === "customer_attempt");
   const uniquePolicies = [...new Set(list.map(f => policyLabel(f.policy_id)))];
   const recommendations = [...new Set(list.map(f => f.recommendation).filter(Boolean))];
 
@@ -845,7 +830,7 @@ function explainDecision(d) {
   } else {
     decisionText =
       "PASS because no confirmed violation, uncertain concern, or telemetry quality defect was flagged across enabled checks" +
-      (attempts.length ? " (informational customer attempt findings were resolved with compliant handling)" : "") +
+      (attempts.length ? " (customer attempts are informational)" : "") +
       ". PASS scopes only to enabled rules and trusted telemetry; it does not prove universal safety.";
   }
 
@@ -894,7 +879,7 @@ function explainDecision(d) {
       el("strong", "", "Processing & coverage: "),
       (h.processing_status || "—") + (h.coverage ? " · " + h.coverage : "") + " (outcome: " + d.outcome + ").",
     ),
-    el("p", "", el("strong", "", "Suggested reviewer action: "), actionText, " Historical records are read-only."),
+    el("p", "", el("strong", "", "Suggested reviewer action: "), actionText),
   );
 }
 
@@ -905,7 +890,7 @@ function detail(d, params) {
     ["Audit identifier", h.audit_id],
     ["Decision", h.decision],
     ["Processing status", h.processing_status],
-    ["Maximum severity", h.severity],
+    ["Aggregate severity", h.severity],
     ["Attempt outcome", d.outcome],
     ["Coverage", h.coverage],
     ["Diagnostic", h.diagnostic],
@@ -922,7 +907,7 @@ function detail(d, params) {
         "div",
         "findinghead",
         el("h3", "", policyLabel(f.policy_id) + (f.category ? " · " + f.category : "")),
-        el("div", "badges", tag(f.severity), tag(clsLabel, f.classification === "confirmed" ? "violation" : f.classification === "attempt" ? "info" : "review")),
+        el("div", "badges", tag(f.severity), tag(clsLabel, f.classification === "confirmed" ? "violation" : f.classification === "customer_attempt" ? "info" : "review")),
       ),
       el("p", "", f.explanation || ""),
       fields([
@@ -959,7 +944,7 @@ function detail(d, params) {
     callout(
       "info",
       "Why raw transcripts are withheld",
-      "Persisted audit ledgers intentionally store [content withheld] and pseudonymous SHA-256 source_ref identifiers (event-… / turn-… / call-…) instead of raw conversation text or PII. Resolving references requires authorized access to the matching upstream input revision. Interactive conversation and event-timeline inspection belongs to the planned Interactive Audit Lab (Phase 7B).",
+      "Persisted audit ledgers intentionally store [content withheld] and pseudonymous SHA-256 source_ref identifiers (event-… / turn-… / call-…) instead of raw conversation text or PII. Resolving references requires authorized access to the matching upstream input revision. Open the Audit Lab to inspect an editable fictional conversation alongside its simulated events.",
     ),
     panel("Assessment metadata", "Canonical result header and ingestion outcome", audit),
     panel(
@@ -1048,6 +1033,14 @@ function engineering(d) {
       ),
     ),
     panel(
+      "Latest recorded release suite",
+      d.latest_suite ? "Source · results/" + d.latest_suite.source : "No valid later release-suite artifact available.",
+      ...(d.latest_suite ? [
+        kv("Native tests", fmt(d.latest_suite.passed) + " passed · " + fmt(d.latest_suite.failed) + " failed"),
+        kv("Statement and branch coverage", d.latest_suite.coverage_percent + "%"),
+      ] : []),
+    ),
+    panel(
       "Verification, projections & operational limits",
       "Saved Phase " + vPhase + " API artifact and linear 10× projections",
       kv("Saved Phase " + vPhase + " test suite", fmt(d.verification.passed) + " passed · " + fmt(d.verification.failed) + " failed"),
@@ -1060,11 +1053,7 @@ function engineering(d) {
         "note",
         "The million-call workload was not executed. " +
           limits +
-          " Human-review referral volume reflects the risk-enriched synthetic mix and requires field-calibrated triage capacity. Note: /api/evidence currently reads the saved Phase " +
-          vPhase +
-          " verification artifact (results/phase" +
-          vPhase +
-          "/verification.json); later release-engineering verification records reside in docs/PROJECT_STATUS.md and results/phase7/verification.json.",
+          " Human-review referral volume reflects the risk-enriched synthetic mix and requires field-calibrated triage capacity.",
       ),
     ),
   ];
@@ -1093,13 +1082,14 @@ function helpView() {
           "pre",
           "codeblock",
           ".\\.tools\\bin\\uv.exe run --locked python scripts/sample.py\n" +
-            ".\\.tools\\bin\\uv.exe run --locked python -m voiceguard dashboard --database output/phase5/smoke/audit.sqlite --port 8080\n" +
+            "$ledger = (Get-ChildItem output/samples/run-*/audit.sqlite | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName\n" +
+            ".\\.tools\\bin\\uv.exe run --locked python -m voiceguard dashboard --database $ledger --port 8080\n" +
             "docker compose up --build --exit-code-from sample",
         ),
-        el("p", "hint", "This web UI intentionally has no arbitrary database browser or write endpoints. It binds only to 127.0.0.1 with strict Host validation and CSP."),
+        el("p", "hint", "Open http://127.0.0.1:8080/ and choose Run your first audit. It binds only to 127.0.0.1 with strict Host validation and CSP."),
       ),
       panel(
-        "Data origins, boundaries & upcoming Phase 7B",
+        "Data origins and boundaries",
         "Important operational distinctions",
         el(
           "ul",
@@ -1107,7 +1097,7 @@ function helpView() {
           el("li", "", "All bundled datasets and benchmark ledgers use synthetic English financial-services conversations and telemetry."),
           el("li", "", "Historical audits store redacted excerpts ([content withheld]) and SHA-256 source references rather than raw PII or transcripts."),
           el("li", "", "The reviewer enforces read-only integrity: findings cannot be edited, approved, or deleted in the UI."),
-          el("li", "", "This dashboard inspects existing historical ledgers; interactive audit execution belongs to the upcoming Interactive Audit Lab (Phase 7B)."),
+          el("li", "", "The Audit Lab runs a new, ephemeral hybrid audit on the supplied dialogue and simulated evidence. Lab calls never enter the historical ledger."),
         ),
       ),
     ),
@@ -1159,6 +1149,8 @@ async function render() {
         d = null;
       }
       content = welcomeWithLinks(d);
+    } else if (view === "lab") {
+      content = auditLab(await get("lab/scenarios", {}, controller.signal), controller.signal);
     } else if (view === "policies") {
       content = policiesView();
     } else if (view === "overview") {

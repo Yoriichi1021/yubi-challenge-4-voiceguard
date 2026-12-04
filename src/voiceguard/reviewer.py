@@ -231,6 +231,21 @@ def _mapping(value: object) -> dict:
     return value
 
 
+def release_suite(root: Path):
+    for phase in ("7b", "7a", "7"):
+        source = f"phase{phase}/verification.json"
+        try:
+            native = json.loads((root / source).read_bytes())["suites"]["native"]
+            metrics = {k: native[k] for k in ("passed", "failed", "coverage_percent")}
+            if all(type(v) is int and v >= 0 for v in metrics.values()) and (
+                metrics["coverage_percent"] <= 100
+            ):
+                return dict(source=source, **metrics)
+        except (OSError, ValueError, TypeError, KeyError, RecursionError):
+            continue
+    return None
+
+
 def engineering(root: Path):
     def read(path):
         return _mapping(json.loads((root / path).read_bytes()))
@@ -277,4 +292,5 @@ def engineering(root: Path):
         historical_records=earlier["records"],
         historical_replays=earlier["repeats"],
         verification=verification,
+        latest_suite=release_suite(root),
     )

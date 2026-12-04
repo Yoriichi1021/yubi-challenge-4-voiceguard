@@ -1,4 +1,10 @@
-# Resume VoiceGuard after Phase 7A
+# Phase 7B release verification
+
+Phase 7B adds lab.py for bounded admission, synthetic inputs and per-request reference resolution, lab.js for the isolated editor, test_lab.py for independent HTTP and hybrid regressions, and results/phase7b/verification.json for the current suite and release evidence. Historical state and frozen inputs remain intact. The full native suite passed 202 tests at 94%. Fresh, non-editable Windows and Linux installations each passed all 202 tests. The final application took 55.633 seconds from an empty builder cache, 7.037 seconds cached, and 5.055 seconds using the existing image. All three reconciled 100 calls and exited 0. Desktop/mobile browser checks exercised actual submissions, error recovery, Engineering evidence and Explorer navigation. A generated sample ledger's long filename clipped the mobile header. The final CSS truncates the header label and keeps the full source on Welcome. Final export timing and packaging results are recorded in the linked release evidence.
+
+Resume any separately authorized Phase 8 work from the local Phase 7B checkpoint. The candidate still needs an accessible repository URL, coordinator guidance on the tracked SHA and the release freeze. Fallback tag `phase7-verified-release` resolves to `7060a2e`. [Phase 7B evidence](../results/phase7b/verification.json)
+
+# Historical handover after Phase 7A
 
 Phase 7A usability enhancements are verified and committed on `phase7-ui-enhancement` (branched from `phase7-verified-release` `7060a2e`). All 181 tests passed at `94%` combined branch/statement coverage; `smoke`, `mixed`, and `daily` passed live browser and HTTP checks with unchanged SHA-256 ledger checksums. Phase 7B (Interactive Audit Lab backend + UI integration, `/api/evidence` latest-verification update, and final Docker build/sample re-verification) awaits Codex authorization.
 

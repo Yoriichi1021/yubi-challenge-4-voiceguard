@@ -36,3 +36,7 @@ Retain the Phase 2 identity for unlabeled inputs. Add an optional revision label
 ## Phase 5 execution choice
 
 Select the existing inline worker with up to 64 windows from one call per prediction. A 1,000-call paired comparison produced identical hybrid output hashes, 2.30× throughput over single-turn inference and lower durable tail latency than two workers. Per-call FULL transactions retain the verified recovery boundary. A cross-call model batcher or a second writer would add failure and ordering cases. The measured daily workload and profile give the baseline for revisiting those costs. [Evidence](BENCHMARKS.md)
+
+## Phase 7B · isolated local audit execution
+
+The historical ledger omits raw inputs by design. To let reviewers change a fictional call and see its real assessment, add one bounded, same-origin POST to the loopback reviewer. Reuse the CLI per-record assessor and operational hybrid evaluator, with the original data-only release model loaded once and checked against the frozen training record. Keep SQLite out of this path. Compare entire result envelopes, exercise input and concurrency limits, hash the preserved artifacts and verify the installed release.

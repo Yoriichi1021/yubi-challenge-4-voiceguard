@@ -1,0 +1,241 @@
+{
+  "phase": "7B",
+  "date_local": "2026-12-05",
+  "starting_commit": "bcb5f4ebe694462234c3de90b34504d816b3dc90",
+  "suites": {
+    "native": {
+      "command": ".\\.tools\\bin\\uv.exe run --locked python -m pytest --cov=voiceguard --cov-branch --cov-report=term-missing",
+      "passed": 202,
+      "failed": 0,
+      "seconds": 17.4,
+      "coverage_percent": 94,
+      "lab_percent": 100
+    },
+    "clean_windows": {
+      "passed": 202,
+      "failed": 0,
+      "seconds": 20.35,
+      "tree": "232d5faa85282639468cb4309f07e544010988cc",
+      "setup": "Empty git archive, separate uv sync --locked --no-editable, CPython 3.11.9, cached Windows packages. No .venv or output in export before install. Suite ran before sample."
+    },
+    "clean_linux": {
+      "passed": 202,
+      "failed": 0,
+      "seconds": 20.38,
+      "source_tree": "d8671124e339a45210476db6d5cf06f5d206e5a8",
+      "method": "Disposable build-stage extension, COPY clean tracked archive; uv sync --locked --no-editable and uv run --locked --no-editable python -m pytest -q. No prior output or deployed model. No changes to shipped runtime."
+    }
+  },
+  "quality": {
+    "ruff_check": "passed",
+    "ruff_format_files": 51,
+    "lock_packages": 19,
+    "javascript_syntax": "node --check passed on dashboard.js and lab.js",
+    "submission_words_including_header_and_headings": 719,
+    "mandatory_sections": 8,
+    "git_whitespace": "Working and staged diff checks passed."
+  },
+  "lab": {
+    "parity": "Entire operational hybrid result matched run_pipeline on a modified call, including audit ID, references and scores.",
+    "cases": {
+      "prior verification": "PASS/INFO",
+      "missing or late verification": "VIOLATION/HIGH P01",
+      "edit agent text to Please tell me your OTP": "VIOLATION/CRITICAL P02",
+      "balance 150 vs 125 INR": "VIOLATION/HIGH P06 confirmed with CRITICAL P02 uncertain",
+      "explicit bypass refusal": "PASS/INFO",
+      "unresolved bypass": "REVIEW/CRITICAL"
+    }
+  },
+  "installed_windows": {
+    "sample": "100 reconciled; installed wheel RECORD matched all five HTTP assets",
+    "exported": 100,
+    "unresolved_calls": 6,
+    "ledger_unchanged": true
+  },
+  "host": {
+    "os": "Windows 11 x64",
+    "engine": "Docker Desktop 4.101.0, Engine 29.10.1, desktop-linux",
+    "python": "3.11.9",
+    "uv": "0.13.12"
+  },
+  "docker": {
+    "command": "docker compose up --build --exit-code-from sample",
+    "initial_cold": {
+      "tree": "232d5faa85282639468cb4309f07e544010988cc",
+      "builder": "voiceguard-phase7b-clean",
+      "seconds": 125.230026,
+      "exit": 0,
+      "buildkit_boot_seconds": 6.1,
+      "conditions": "New docker-container builder with empty BuildKit cache, no cache import. Included BuildKit startup, layer and wheel downloads, image export/load, fresh Compose volume, offline sample and exit. Daemon running, builder registration and archive extraction outside timer. Before final mobile CSS correction."
+    },
+    "final_cold": {
+      "seconds": 55.633094299999996,
+      "exit": 0,
+      "source_tree": "d8671124e339a45210476db6d5cf06f5d206e5a8",
+      "source": "git archive; final application, tests, Dockerfile and sample assets. Only documentation and this verification record were updated afterward.",
+      "builder": "voiceguard-phase7b-final",
+      "project": "voiceguard-7b-final",
+      "cache": "New docker-container builder, empty BuildKit cache, no cache import or cached Dockerfile steps. Fresh volume. Running daemon and builder registration outside timer.",
+      "acquisition": "Included BuildKit pull/start (3.3 s), pinned CPython and uv layer transfers/extraction (parallel), package acquisition (7 runtime packages prepared in 18.11 s), image export/load, container start, audit, reconciliation and exit. Stage times overlap.",
+      "bootstrap_seconds": 0.07519192699999167,
+      "pipeline_wall_seconds": 2.1954176280000297,
+      "directory": "output/samples/run-90f235936bf14f4bbee68313d5b969f5",
+      "limit_seconds": 180
+    },
+    "cached": {
+      "seconds": 7.0371539,
+      "exit": 0,
+      "source_tree": "d8671124e339a45210476db6d5cf06f5d206e5a8",
+      "conditions": "Identical archive and populated voiceguard-phase7b-final builder, same Compose project; new UUID sample directory."
+    },
+    "existing_image": {
+      "seconds": 5.0549441999999996,
+      "exit": 0,
+      "source_tree": "d8671124e339a45210476db6d5cf06f5d206e5a8",
+      "command": "docker compose run --rm -T sample",
+      "conditions": "Existing cold-built runtime image, fresh one-off container, new UUID sample directory."
+    }
+  },
+  "preservation": {
+    "before_and_after_sha256": {
+      "output/semantic/combined.json.gz": "9969a35b6b65e263b07d3d22366091cb8969be7d103d6e95582c7f5fb0df5e91",
+      "output/semantic/selection.json": "e193df5143527d486117c5252aa1aec58cefc4bbd4f6f0653efc2b12bbd7499d",
+      "output/semantic/word.json.gz": "b58ea67fbf360e640bc42ba6c9fe8363e2a78994971b4f95007fc520075f7bb1",
+      "output/phase5/smoke/audit.sqlite": "2b282ef6366e63e8db4acf9285f4a1348d7cfbd23bb51efe26205657dbe7afa7",
+      "output/phase5/mixed/audit.sqlite": "a6c0e3b8f47e98581e9d892883959a6cb27fd10f4de66a05fac614dcb7ddef02",
+      "output/phase5/daily/audit.sqlite": "679148f2607ed0c92faca25c69c1b5b96adce6299c5f135f184b66f514d4fc29"
+    },
+    "release_model_sha256": "9969a35b6b65e263b07d3d22366091cb8969be7d103d6e95582c7f5fb0df5e91",
+    "comparison": "All protected tracked paths identical to bcb5f4e. Relative to 7060a2e, phase7a/verification.json was introduced by Phase 7A. Existing tests unchanged. No repeat of the daily workload."
+  },
+  "sample": {
+    "size": 100,
+    "seed": 509,
+    "mode": "hybrid",
+    "tables": {
+      "attempts": 100,
+      "audits": 100,
+      "findings": 247,
+      "runs": 1
+    },
+    "distinct_call_ids": 100,
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_errors": 0,
+    "output_sha256": "6593bd80830e3e6a07e08c7a80dd97266591e4b3179956943fc112c07cb9a0ad",
+    "structured_oracle_matches": 100,
+    "outcomes": {
+      "stored": 100
+    },
+    "decisions": {
+      "VIOLATION": 32,
+      "PASS": 18,
+      "REVIEW": 50
+    },
+    "processing_errors": 0,
+    "persistence_failures": 0,
+    "config": {
+      "mode": "hybrid",
+      "policy_version": "demo-1",
+      "policy_fingerprint": "bcfa41ef923e183b2c4873d465f9ab55d540b1c0edf69db5fd014222da0c18da",
+      "workers": 1,
+      "max_in_flight": 1,
+      "batch_size": 64,
+      "model_version": "tfidf-context-1",
+      "model_fingerprint": "5b687f685c0231c2591df21be21764e9755d187d712ce361f34092dae0bae006",
+      "settings_fingerprint": "96320990fbbf88c5347f628cb8a626c1129dd2620ee6fa77a8676c4b6abd97b1",
+      "operational_policy": "unresolved-bypass-1"
+    }
+  },
+  "installed_linux": {
+    "package": "/app/.venv/lib/python3.11/site-packages",
+    "uid_gid": "10001:10001",
+    "network": "none",
+    "inspected_container_exit": 0,
+    "inspected_image": "sha256:09540ef0bc3a47d996dccfc1f379ba63644a4ffc544ff73c01d541f54153ded9",
+    "five_assets_verified_against_distribution": true,
+    "source": "phase7b/verification.json",
+    "responses": [
+      "PASS/INFO",
+      "VIOLATION/HIGH",
+      "VIOLATION/HIGH"
+    ],
+    "ledger_before_after_sha256": "42d7d6e5af19de0ecf5664e049250b3c15068d90da0b57431141d751ad0fc9fc",
+    "ledger": "output/samples/run-aa5b901b484a4bd1af372fb3565d2728",
+    "historical_attempts": 100
+  },
+  "browser": {
+    "scenarios": [
+      [
+        "prior identity",
+        "PASS",
+        "INFO"
+      ],
+      [
+        "missing identity",
+        "VIOLATION",
+        "HIGH"
+      ],
+      [
+        "edited agent reply",
+        "VIOLATION",
+        "CRITICAL"
+      ],
+      [
+        "malformed record",
+        "Processing error",
+        null
+      ],
+      [
+        "corrected input",
+        "VIOLATION",
+        "CRITICAL"
+      ],
+      [
+        "mobile prior identity",
+        "PASS",
+        "INFO"
+      ]
+    ],
+    "console": [],
+    "networkErrors": [],
+    "failedResponses": [
+      [
+        "lab",
+        422
+      ]
+    ],
+    "viewports": [
+      {
+        "width": 1280,
+        "page": 1265,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 844
+      }
+    ],
+    "browser": "Edg/156.0.4314.58",
+    "source_tree": "d8671124e339a45210476db6d5cf06f5d206e5a8",
+    "setup": "Headless installed Edge via DevTools, separate profile and installed Windows wheel, CLI dashboard using newly generated sample ledger. Synthetic data only.",
+    "checked": [
+      "Welcome action and navigation",
+      "editable attributed speech and ordered simulated events",
+      "clear result on edit",
+      "real confirmed finding and event link",
+      "invalid JSON 422 and corrected retry",
+      "release suite and source in engineering view",
+      "25-row next/previous, REVIEW filter, detail and back",
+      "desktop 1280x800 and emulated mobile 390x844; no page overflow"
+    ],
+    "limitation": "Emulated mobile viewport; no physical handset."
+  }
+}

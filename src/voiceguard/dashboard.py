@@ -5,14 +5,16 @@ import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
+from threading import Lock
 from urllib.parse import parse_qsl, urlsplit
 
-from . import reviewer, storage
+from . import lab, reviewer, storage
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/dashboard.css": ("dashboard.css", "text/css"),
     "/dashboard.js": ("dashboard.js", "text/javascript"),
+    "/lab.js": ("lab.js", "text/javascript"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
 }
 
@@ -25,6 +27,8 @@ def server(path: Path, port: int, *, results_dir: Path | None = None):
     source = f"{path.parent.name}/{path.name}" if path.parent.name else path.name
     assets = files("voiceguard").joinpath("web")
     results = (results_dir or Path("results")).resolve()
+    admission = Lock()
+    auditor = None
 
     class Handler(BaseHTTPRequestHandler):
         timeout = 10
@@ -48,12 +52,66 @@ def server(path: Path, port: int, *, results_dir: Path | None = None):
             self.end_headers()
             self.wfile.write(data)
 
-        def do_GET(self):
-            if self.headers.get("Host") not in (
+        def local_host(self):
+            hosts = self.headers.get_all("Host", [])
+            return len(hosts) == 1 and hosts[0] in (
                 f"127.0.0.1:{self.server.server_port}",
                 f"localhost:{self.server.server_port}",
                 *(("localhost", "127.0.0.1") if self.server.server_port == 80 else ()),
+            )
+
+        def send_error(self, code, message=None, explain=None):
+            self.close_connection = True
+            self.reply(code, {"error": "Unsupported or malformed HTTP request"})
+
+        def do_POST(self):
+            nonlocal auditor
+            if not self.local_host():
+                return self.reply(403, {"error": "Local access only"})
+            if self.path != "/api/lab":
+                return self.reply(501, {"error": "POST unsupported on this route"})
+            if self.headers.get_all("Origin") != [
+                "http://" + self.headers["Host"]
+            ] or self.headers.get_all("Sec-Fetch-Site", ["same-origin"]) != [
+                "same-origin"
+            ]:
+                return self.reply(403, {"error": "Same-origin requests only"})
+            if (
+                "Transfer-Encoding" in self.headers
+                or "Content-Encoding" in self.headers
             ):
+                return self.reply(400, {"error": "Encoded bodies are unsupported"})
+            if self.headers.get_all("Content-Type") != ["application/json"]:
+                return self.reply(415, {"error": "Expected application/json"})
+            lengths = self.headers.get_all("Content-Length", [])
+            if not lengths:
+                return self.reply(411, {"error": "Content-Length required"})
+            length = lengths[0]
+            if len(lengths) != 1 or not length.isascii() or not length.isdecimal():
+                return self.reply(400, {"error": "Invalid Content-Length"})
+            if len(length) > 5 or int(length) > lab.LIMITS.line_bytes:
+                return self.reply(413, {"error": "Limit is 65536 bytes per call"})
+            if not admission.acquire(blocking=False):
+                return self.reply(
+                    429, {"error": "Another audit is running. Retry shortly."}
+                )
+            try:
+                raw = self.rfile.read(int(length))
+                if len(raw) != int(length):
+                    return self.reply(400, {"error": "Incomplete request body"})
+                if auditor is None:
+                    auditor = lab.Lab()
+                data = auditor.execute(raw)
+                self.reply(422 if data["outcome"] == "invalid" else 200, data)
+            except TimeoutError:
+                self.reply(408, {"error": "Request timed out"})
+            except Exception:
+                self.reply(503, {"error": "Local auditor unavailable"})
+            finally:
+                admission.release()
+
+        def do_GET(self):
+            if not self.local_host():
                 return self.reply(403, {"error": "Local access only"})
             try:
                 if len(self.path) > 2048:
@@ -75,6 +133,8 @@ def server(path: Path, port: int, *, results_dir: Path | None = None):
                     return self.reply(200, assets.joinpath(name).read_bytes(), mime)
                 if url.path == "/api/evidence":
                     return self.reply(200, reviewer.engineering(results))
+                if url.path == "/api/lab/scenarios":
+                    return self.reply(200, lab.scenarios())
                 if url.path not in ("/api/overview", "/api/audits", "/api/detail"):
                     return self.reply(404, {"error": "Page not found"})
                 with storage.database(path, readonly=True) as db:

@@ -21,6 +21,9 @@ COPY results/phase3/ results/phase3/
 COPY results/phase4/ results/phase4/
 COPY results/phase5/ results/phase5/
 COPY results/phase6/ results/phase6/
+COPY results/phase7/verification.json results/phase7/
+COPY results/phase7a/verification.json results/phase7a/
+COPY results/phase7b/verification.json results/phase7b/
 COPY scripts/sample.py scripts/sample.py
 RUN install -d -o 10001 -g 10001 output output/samples data/generated
 USER 10001:10001

@@ -1,3 +1,7 @@
+# Phase 7B · 5 December 2026
+
+The interactive Lab executes real operational hybrid audits against editable, fictional inputs without ledger writes. The native suite passed 202 tests at 94% combined coverage. Clean Windows and Linux installations also passed all 202 tests. The final application cleared the 180-second requirement in 55.633 s with an empty builder cache. The latest-suite display identifies its verification artifact. [Release checks](../results/phase7b/verification.json) · [Handover](HANDOVER.md)
+
 # Phase 7A usability enhancement · 4 December 2026
 
 Resumed on branch `phase7-ui-enhancement` from `phase7-verified-release` (`7060a2e`). Improved only static frontend assets (`src/voiceguard/web/index.html`, `dashboard.css`, `dashboard.js`) and documentation while preserving all protected Python modules, tests, policies, frozen model artifacts, dependency lock, and Docker configuration.
