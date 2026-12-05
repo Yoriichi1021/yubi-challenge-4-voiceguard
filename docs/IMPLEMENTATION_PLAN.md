@@ -1,6 +1,6 @@
 # Phase gates
 
-Phases 1–7 are verified. Each later phase requires separate authorization.
+Historical engineering milestones and release checkpoints are recorded below.
 
 | Phase | Dependency | Objectives, work and acceptance evidence | State |
 |---|---|---|---|
@@ -13,6 +13,6 @@ Phases 1–7 are verified. Each later phase requires separate authorization.
 | 7 Reproducibility and submission docs | 1–6 | Pin Docker build, validate native/container execution, time one-command sample, finish ≤800-word report and technical defense with actual metrics and AI audit. Document the SHA self-reference for coordinator clarification in Phase 8. | Complete at `phase7-verified-release` (`7060a2e`). Cold Docker build/run 126.201 s; 181/181 tests. [Evidence](../results/phase7/verification.json) |
 | 7A UI usability enhancement | 7 | Improve frontend onboarding, P01–P09 policy guide, overview/detail explanations, descriptive policy filter, visited-cursor pagination, and About & Help on `phase7-ui-enhancement` without backend/Docker changes. | Complete on `phase7-ui-enhancement`. 181 tests pass (94% coverage); live browser + `smoke`/`mixed`/`daily` verified read-only. [Phase 7A evidence](../results/phase7a/verification.json) |
 | 7B Interactive Audit Lab | 7A | Ephemeral operational hybrid evaluation, evidence explanations, verification and clean release timing. | Complete. 202 tests, 94% combined native coverage, 55.633 s cold. [Phase 7B evidence](../results/phase7b/verification.json) and [handover](HANDOVER.md). |
-| 8 Independent review and release readiness | 7 | Clean-clone verification, requirement/evidence review, candidate metadata and repository access, frozen target SHA before cutoff. Publication and coordinator handoff under candidate control. | Pending |
+| 8 Independent review and release readiness | 7 | Clean-clone verification, requirement/evidence review, candidate metadata and repository access, frozen target SHA before cutoff. Publication and coordinator handoff under candidate control. | Local verification complete. P07 operational revision, clean exports, release report and defense guide verified. Publication is candidate-controlled. |
 
-Update status, handover, compliance and AI log at each verified milestone. Coordinator clarification and final branch freezing belong to Phase 8.
+[Final publication checklist and SHA convention](HANDOVER.md)

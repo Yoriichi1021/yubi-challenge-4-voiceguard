@@ -1,6 +1,6 @@
 # VoiceGuard full-system benchmarks
 
-**100,000 distinct valid calls completed in 347.699 s (5 min 47.7 s), or 287.61 calls/s**, through the full hybrid pipeline with durable SQLite and flushed JSONL. All 100,000 results matched their expected confirmed policies and read-only exports. [Daily measurement](../results/phase5/daily.json)
+**The historical Phase 5 run of 100,000 distinct valid calls completed in 347.699 s (5 min 47.7 s), or 287.61 calls/s**, through the full hybrid pipeline with durable SQLite and flushed JSONL. All 100,000 results matched their expected confirmed policies and read-only exports. [Daily measurement](../results/phase5/daily.json)
 
 | Selected hybrid configuration | Elapsed s | Calls/s | Commit latency p50 / p95 / p99 ms | Peak working set | Peak in flight |
 |---|---:|---:|---|---:|---:|
@@ -65,3 +65,8 @@ $runs = 'output/reproduction'
 ```
 
 On another supported host with the pinned interpreter and uv on PATH, the daily command is `uv run --locked python results/phase5/benchmark.py --size 100000 --seed 509 --directory output/reproduction/daily`. Each directory must be new. Use `--database` and `--output` to place fresh artifacts on specific volumes. In mixed mode, `--size` counts unique valid calls. Machine evidence is archived under [results/phase5](../results/phase5/).
+
+
+## Corrected operational release
+
+The paired 1,000-call, seed-509 runs used the same input digest, default inline worker and fresh SQLite ledgers. Wall time was 3.750 s on the previous release and 3.723 s on the corrected release. All 1,000 structured expectations and logical findings agreed. There were 181 PASS, 504 REVIEW, 315 VIOLATION and zero processing or persistence failures in each run. The rule-version change produced 1,000 new hybrid IDs while preserving all deterministic IDs. The 0.027 s difference is within the variation possible in a single pair. The synthetic generator does not estimate operational false-positive rates. [Paired measurements](../results/phase7c/comparison.json)

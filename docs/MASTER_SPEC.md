@@ -8,7 +8,7 @@ The Yubi Engineering Campus Challenge for VIT students uses real-world systems a
 
 Evaluation weights are correctness and system invariants 35%, engineering rigor and maintainability 25%, performance optimization and quantitative depth 20%, technical defense and architectural mastery 20%. The first two together carry 60%. Justify design decisions and prioritize measured correctness over visual polish.
 
-VoiceGuard — AI Voice Agent Safety & Invariant Verification Engine lives directly in C:\Users\Asish\Desktop\Yubi_Challenge. The candidate uses Windows 11 and VS Code, reports OpenAI Codex CLI v0.173.0, gpt-6.2-astra, high effort, and may resume in Google Antigravity using the same folder. See PROJECT_STATUS.md for machine measurements. Protect the global Python 3.14.7 installation and system settings. Use CPU-only execution.
+VoiceGuard runs on CPU. The verified native platform is Windows 11 x64. The evaluator image uses Linux amd64.
 
 ## Official deliverables and deadlines
 
@@ -16,7 +16,7 @@ README.md must explain execution flow and a single command that builds and runs 
 
 The candidate reports an earlier operational deadline of Saturday 5 December 2026 at 14:00 IST, taking precedence over the assignment's Sunday 17:00 IST cutoff. Internal completion target is Friday 4 December 2026 at 22:00 IST. Source is the candidate-supplied protocol. No assignment PDF was present in the workspace.
 
-Give the coordinator full name, roll number, exact problem identifier and title, public or authorized reviewer-accessible GitHub URL (proposed repository yubi-challenge-4-voiceguard), and frozen target SHA from Git. The tracked report's own SHA changes on editing. Clarify the accepted representation before release. No alternative has coordinator approval.
+Give the coordinator full name, roll number, exact problem identifier and title, public or designated-reviewer-accessible GitHub URL (yubi-challenge-4-voiceguard), and frozen target SHA from Git. The tracked report's own SHA changes on editing. Clarify the accepted representation before release. No alternative has coordinator approval.
 
 Use the exact header and eight headings in ../SUBMISSION.md. The header carries the selected problem, candidate name, institution/roll, URL and exact 7–40-character target SHA. Keep final report ≤800 words. Cover problem understanding, user workflow and trade-offs, actual interface, mathematical/domain formulation and choice of structures/algorithms/runtime/ML, invariant guarantees/concurrency/adversarial cases, measured results with environment and baseline, 10× bottlenecks and remediation, and the mandatory AI log naming engines/utilities plus at least one genuine diagnosed and corrected AI flaw. Leave unknown fields pending.
 

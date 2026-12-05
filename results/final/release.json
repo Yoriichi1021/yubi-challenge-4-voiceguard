@@ -1,0 +1,230 @@
+{
+  "implementation": "68f3ea8d996aa983bd990334676824c24cbe184c",
+  "tree": "ebc6764c18c9f48d99357fecb620f8eb441cda76",
+  "host": "Windows 11 x64, Intel Core i7-1360P, 16 logical CPUs, approximately 16 GB RAM; Docker Desktop 4.101.0, client/server 29.10.1, Linux amd64.",
+  "docker": {
+    "command": "docker compose up --build --exit-code-from sample",
+    "cold": {
+      "exit": 0,
+      "seconds": 79.62277739999999
+    },
+    "warm": {
+      "exit": 0,
+      "seconds": 6.7820339999999995
+    },
+    "image_only": {
+      "exit": 0,
+      "seconds": 6.4484543
+    },
+    "image_only_command": "docker compose run --rm -T sample",
+    "builder": "voiceguard-submission-clean",
+    "project": "voiceguard-submission",
+    "conditions": "Clean git archive of the implementation commit. New docker-container builder; no cache import, fresh project volume, base layers and packages downloaded. Timed command includes BuildKit boot, export/load, offline sample and automatic exit; running daemon and builder registration outside timer. Warm uses identical archive and populated builder. Sample-only reuses image. Later report commit changes documentation and compact evidence only.",
+    "bootstrap_seconds": 0.07116111899995303,
+    "limit_seconds": 180,
+    "measurement": {
+      "wall_seconds": 2.099645889000385,
+      "summary": {
+        "run_id": 1,
+        "state": "completed",
+        "config": {
+          "mode": "hybrid",
+          "policy_version": "demo-1",
+          "policy_fingerprint": "bcfa41ef923e183b2c4873d465f9ab55d540b1c0edf69db5fd014222da0c18da",
+          "workers": 1,
+          "max_in_flight": 1,
+          "batch_size": 64,
+          "model_version": "tfidf-context-1",
+          "model_fingerprint": "5b687f685c0231c2591df21be21764e9755d187d712ce361f34092dae0bae006",
+          "settings_fingerprint": "96320990fbbf88c5347f628cb8a626c1129dd2620ee6fa77a8676c4b6abd97b1",
+          "operational_policy": "unresolved-bypass-2"
+        },
+        "received": 100,
+        "valid": 100,
+        "invalid": 0,
+        "audited": 100,
+        "stored": 100,
+        "duplicate": 0,
+        "revision_conflict": 0,
+        "integrity_conflict": 0,
+        "worker_error": 0,
+        "semantic_error": 0,
+        "processing_errors": 0,
+        "persistence_failures": 0,
+        "PASS": 18,
+        "REVIEW": 50,
+        "VIOLATION": 32,
+        "outcomes": 100,
+        "emitted": 100,
+        "peak_in_flight": 1,
+        "queue_seconds": 3.00739957310725e-05,
+        "evaluation_seconds": 0.1756015649998517,
+        "write_seconds": 0.15034845100126404,
+        "latency_seconds": 0.3263793930018437,
+        "max_latency_seconds": 0.006026538000696746,
+        "elapsed_seconds": 2.088871083000413,
+        "records_per_second": 47.87274849741421
+      },
+      "reconciliation": {
+        "tables": {
+          "attempts": 100,
+          "audits": 100,
+          "findings": 247,
+          "runs": 1
+        },
+        "distinct_call_ids": 100,
+        "integrity_check": [
+          "ok"
+        ],
+        "foreign_key_errors": 0,
+        "output_sha256": "8c67b700f5bfff6f6059df73280297eec84dc1ae0d0495c248152be6bb8cf28d",
+        "structured_oracle_matches": 100,
+        "outcomes": {
+          "stored": 100
+        },
+        "decisions": {
+          "VIOLATION": 32,
+          "PASS": 18,
+          "REVIEW": 50
+        }
+      }
+    }
+  },
+  "windows": {
+    "clean_install": "uv sync --locked --no-editable against a new tracked-source export, cached packages, CPython 3.11.9; suite before sample",
+    "passed": 226,
+    "failed": 0,
+    "seconds": 19.94,
+    "exported": 100,
+    "unresolved_calls": 6,
+    "installed_assets": 5,
+    "deterministic_cli": "PASS/INFO/OK",
+    "ledger_sha256_unchanged": true
+  },
+  "linux": {
+    "clean_install": "Isolated verification stage extended release build stage. COPY clean archive, uv sync --locked --no-editable, then uv run --locked --no-editable python -m pytest -q",
+    "passed": 226,
+    "failed": 0,
+    "seconds": 19.45,
+    "image_uid": 10001,
+    "network_mode": "none",
+    "installed_assets": 5,
+    "installed_lab": [
+      "PASS/INFO",
+      "VIOLATION/HIGH",
+      "VIOLATION/HIGH"
+    ],
+    "evidence_source": "phase7c/verification.json",
+    "ledger_sha256_unchanged": true
+  },
+  "browser": {
+    "scenarios": [
+      [
+        "prior identity",
+        "PASS",
+        "INFO"
+      ],
+      [
+        "candidate waiver",
+        "REVIEW",
+        "CRITICAL"
+      ],
+      [
+        "short reply",
+        "REVIEW",
+        "CRITICAL"
+      ],
+      [
+        "missing identity",
+        "VIOLATION",
+        "HIGH"
+      ],
+      [
+        "edited agent reply",
+        "VIOLATION",
+        "CRITICAL"
+      ],
+      [
+        "malformed record",
+        "Processing error",
+        null
+      ],
+      [
+        "corrected input",
+        "VIOLATION",
+        "CRITICAL"
+      ],
+      [
+        "mobile prior identity",
+        "PASS",
+        "INFO"
+      ]
+    ],
+    "console": [],
+    "networkErrors": [],
+    "failedResponses": [
+      [
+        "lab",
+        422
+      ]
+    ],
+    "viewports": [
+      {
+        "width": 1280,
+        "page": 1265,
+        "height": 800
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "height": 844
+      }
+    ],
+    "browser": "Edg/156.0.4314.58",
+    "flows": [
+      "Welcome and Run your first audit",
+      "candidate waiver and short-text explanation",
+      "result clears on edit",
+      "missing authentication and confirmed OTP request",
+      "invalid JSON and corrected retry",
+      "Engineering evidence with latest suite and path",
+      "25-row next and previous; REVIEW filter; prefix search; audit detail and back",
+      "Safety policies, Safety overview and About",
+      "emulated mobile; no horizontal overflow"
+    ],
+    "expected_http_error": "422 for deliberately malformed JSON; no unexpected failed requests"
+  },
+  "preservation": {
+    "historical_tracked_diff": "empty against phase7b-verified-release for data, config, lock and results/phase3 through phase7b",
+    "existing_generated_and_release_files_checked": 17,
+    "changed": 0,
+    "release_model_sha256": "9969a35b6b65e263b07d3d22366091cb8969be7d103d6e95582c7f5fb0df5e91"
+  },
+  "hygiene": {
+    "scope": "All 220 distinct blobs reachable from the 11 implementation commits, filenames, sizes and recognizable secret patterns; no flagged paths. Final commit checked separately at freeze. Pattern screening cannot certify absence of secrets.",
+    "largest_bytes": 110678
+  },
+  "quality": {
+    "ruff_lint": "passed",
+    "ruff_format_files": 52,
+    "lock_packages": 19,
+    "javascript_syntax": "passed both scripts",
+    "git_whitespace": "passed",
+    "submission_words_including_header_and_headings": 704,
+    "mandatory_sections": [
+      "1. Problem Definition",
+      "2. Solution Approach with usecase",
+      "3. User Interface Design wherever applicable",
+      "4. System Architecture & Technical Approach",
+      "5. Invariants, Concurrency & Edge Conditions",
+      "6. Empirical Benchmarks & Performance Metrics",
+      "7. Trade-Off Analysis & Scalability Limits",
+      "8. AI Assistance Audit Log (Mandatory)"
+    ]
+  }
+}
