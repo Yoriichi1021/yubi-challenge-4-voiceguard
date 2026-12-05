@@ -6,7 +6,7 @@ Institution & Roll Identifier: Vellore Institute of Technology (VIT), Vellore | 
 
 GitHub Repository Link: https://github.com/Yoriichi1021/yubi-challenge-4-voiceguard
 
-Target Commit Hash: 68f3ea8d996aa983bd990334676824c24cbe184c (tested implementation). The coordinator message identifies the final checkout containing this report. The tracked-SHA convention awaits coordinator confirmation.
+Target Commit Hash: 68f3ea8d996aa983bd990334676824c24cbe184c (verified implementation revision). The exact frozen submission commit SHA is provided separately in the submission message, since embedding a commit's own SHA within a tracked document changes the resulting commit hash.
 
 ### 1. Problem Definition
 
