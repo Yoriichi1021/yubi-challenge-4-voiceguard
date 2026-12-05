@@ -327,7 +327,7 @@ def test_operational_attempt_resolution(reply, speaker, expected):
     result = audit_hybrid(call, POLICY, detector, batch_size=1)
     assert (
         result.decision == expected
-        and result.operational_policy == "unresolved-bypass-1"
+        and result.operational_policy == "unresolved-bypass-2"
     )
     unresolved = [
         f for f in result.findings if getattr(f, "band", None) == "unresolved"

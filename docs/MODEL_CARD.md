@@ -49,7 +49,7 @@ The last case is a critical-category semantic miss consistent with the configure
 
 ## Operational review after the frozen evaluation
 
-The compliance miss motivated operational policy `unresolved-bypass-1`. The same frozen detector now yields REVIEW for that known call when used in operational mode. This is a regression on an observed failure. New tests isolate speaker attribution, response adjacency, unrelated negatives, compliance, appropriate refusal and disabled P07. The policy only helps after an attempt is detected. Other refusal wording can increase reviewer workload. The figures above and the historical evaluation command use the original policy. [Policy contract](POLICY_DEFINITIONS.md)
+The compliance miss motivated operational policy `unresolved-bypass-1`. The same frozen detector now yields REVIEW for that known call when used in operational mode. This is a regression on an observed failure. New tests isolate speaker attribution, response adjacency, unrelated negatives, compliance, appropriate refusal and disabled P07. That first operational policy relied on pre-existing attempt detection. The final operational revision adds a whole-turn waiver grammar, separately from the frozen experiment. Compound, indirect, non-English and poorly transcribed speech can still evade screening. Other refusal wording can increase reviewer workload. The figures above and the historical evaluation command use the original policy. [Policy contract](POLICY_DEFINITIONS.md)
 
 ## Artifacts and performance
 

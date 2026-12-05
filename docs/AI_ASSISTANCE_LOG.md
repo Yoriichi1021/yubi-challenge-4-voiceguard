@@ -1,6 +1,6 @@
 # AI assistance audit
 
-The candidate reports ChatGPT-assisted planning, followed by OpenAI Codex CLI v0.173.0 with gpt-6.2-astra and high reasoning effort. The planning model identifier was not supplied. Antigravity is a possible future handover tool.
+The candidate reports ChatGPT-assisted planning, followed by OpenAI Codex CLI v0.173.0 with gpt-6.2-astra and high reasoning effort. The planning model identifier was not supplied. Later contributions and candidate-reported engine names are documented below.
 
 On 3 December 2026 Codex inspected the project and host, verified installation distributions, selected a compatible runtime, locked dependencies, implemented and tested the package CLI, and wrote the requirements, architecture, status and resume records.
 
@@ -66,3 +66,7 @@ Google Antigravity with **Hydrogen 4 High** resumed from `phase7-verified-releas
 ## Phase 7B · interactive audit and verification
 
 Codex implemented and tested the local Lab. Integration review found that Phase 7A checked for classification `attempt` while the actual engine emits `customer_attempt`. The UI now labels the returned informational finding correctly. Counts had also been used to assert a specific dataset origin. The dashboard now describes resemblance and leaves provenance unverified. An initial disclosure example elicited an uncertain P03 language finding despite valid verification. The onboarding pair now uses a simple account-status conversation. The separate financial pair retains its genuine uncertain CRITICAL signal alongside a confirmed HIGH mismatch to demonstrate severity precedence. No scores or thresholds changed.
+
+## Final review
+
+Asish Mishra directed the project, reviewed decisions, coordinated development and personally discovered the P07 false negative in the Lab. ChatGPT inspected an uploaded reconstruction. Codex reproduced both observations in the locked runtime, implemented the operational correction and carried out release verification and documentation. During review, two conflicting versions of one agent turn produced the same operational finding ID twice. SQLite requires that ID to be unique within an audit. The final screen quarantines disputed IDs and a persistence regression verifies the retained P09 finding. [Locked observations](../results/phase7c/verification.json)

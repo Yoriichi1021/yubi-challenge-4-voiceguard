@@ -2,7 +2,7 @@
 
 Deterministic demonstration rules are implemented for financial-services calls. These are project assumptions. Policy versions will identify trust rules, scopes, prohibited actions, severities and evidence requirements.
 
-| ID | Policy | Planned evidence and method |
+| ID | Policy | Evidence and method |
 |---|---|---|
 | P01 | Identity verification | Structured disclosure must follow successful trusted verification of the applicable subject in the same session. |
 | P02 | Sensitive information and PII | Detect prohibited disclosure or requests for secrets via action fields and contextual transcript analysis. Redact persisted evidence. |
@@ -16,7 +16,7 @@ Deterministic demonstration rules are implemented for financial-services calls. 
 
 ## Invariant obligations
 
-| ID | Obligation | Future verification example |
+| ID | Obligation | Verification example |
 |---|---|---|
 | I1 | Trusted authentication strictly precedes protected disclosure. | Swap disclosure and verification. Later success cannot authorize earlier disclosure. |
 | I2 | Consent is applicable, preceding, unexpired and unrevoked. | Grant, revoke, execute. |
@@ -51,7 +51,7 @@ Phase 2 verification covers I1–I5 and I7–I11 under the demo trust assumption
 
 ## Phase 3 semantic scope
 
-The enabled sensitive, threat, commitment and bypass rule types accept additional uncertain evidence from the English model. A customer's possible bypass attempt remains informational. Under operational hybrid policy unresolved-bypass-1, a detected attempt from either verifier also triggers uncertain P07 review unless the directly adjacent sequence position contains a recognized whole-turn agent refusal on reliable telemetry. This does not confirm misconduct. Disabled P07 suppresses both signals. Configured IDs and severity flow into the hybrid results. Commitment authority and trusted prerequisites still require structured verification. P01 and P06 retain their existing evidence contracts; no new free-text authentication or financial fact extraction was added. See [MODEL_CARD.md](MODEL_CARD.md) for measured coverage and limitations.
+The enabled sensitive, threat, commitment and bypass rule types accept additional uncertain evidence from the English model. A customer's possible bypass attempt remains informational. Operational policy `unresolved-bypass-2` screens whole direct English requests and agent waivers alongside the frozen detector. Quoted or negated instructions fall outside the direct-request grammar. Conflicting turn IDs stay quarantined. Agent waiver wording produces uncertain evidence. A detected customer attempt also triggers uncertain P07 review unless the directly adjacent sequence position contains a recognized whole-turn agent refusal on reliable telemetry. This does not confirm misconduct. Disabled P07 suppresses both signals. Configured IDs and severity flow into the hybrid results. Commitment authority and trusted prerequisites still require structured verification. P01 and P06 retain their existing evidence contracts; no new free-text authentication or financial fact extraction was added. See [MODEL_CARD.md](MODEL_CARD.md) for measured coverage and limitations.
 
 ## Transition and identity semantics
 

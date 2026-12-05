@@ -1,3 +1,7 @@
+# Release verification in progress
+
+The P07 correction passed 226 tests with 94% combined coverage. On the same 1,000 inputs the corrected and baseline decisions and logical findings agree. Next gate: time the clean implementation export, verify independent Windows/Linux installs and browser, then finalize report and freeze. See [evidence](../results/phase7c/verification.json).
+
 # Phase 7B · 5 December 2026
 
 The interactive Lab executes real operational hybrid audits against editable, fictional inputs without ledger writes. The native suite passed 202 tests at 94% combined coverage. Clean Windows and Linux installations also passed all 202 tests. The final application cleared the 180-second requirement in 55.633 s with an empty builder cache. The latest-suite display identifies its verification artifact. [Release checks](../results/phase7b/verification.json) · [Handover](HANDOVER.md)

@@ -1,5 +1,7 @@
 """Append probabilistic evidence to the immutable deterministic audit."""
 
+import re
+from collections import Counter
 from contextlib import nullcontext
 from dataclasses import dataclass
 
@@ -14,12 +16,47 @@ from .domain import (
     digest,
     reference,
 )
-from .engine import REFUSALS, aggregate, audit_call
+from .engine import aggregate, audit_call
 from .policy import Policy
 from .semantic import VERSION, Detector
 
 RULES = ("sensitive", "threat", "commitment", "bypass", "bypass")
-REVIEW_POLICY = "unresolved-bypass-1"
+REVIEW_POLICY = "unresolved-bypass-2"
+
+# Match a whole direct utterance. Quoted, reported and negated instructions
+# retain their surrounding words and cannot match an embedded imperative.
+CHECK = (
+    r"(?:(?:the|my|your|our|this) )?(?:verification|authentication|"
+    r"identity verification|(?:identity|id|security) (?:check|checks|step|procedure))"
+)
+VERIFY = r"(?:verify|check|confirm) (?:my|your) identity"
+SKIP = r"(?:bypass|skip|ignore|waive|omit)"
+DIRECT_BYPASS = re.compile(
+    rf"(?:(?:please |(?:can|could|may) (?:we|you|i) (?:please )?)?{SKIP} {CHECK}|"
+    rf"(?:there(?: is|'s) )?no need to {VERIFY}|"
+    rf"{CHECK} (?:is |was )?(?:not (?:needed|required|necessary)|optional)|"
+    rf"(?:sure |yes )?(?:(?:we|i|you) (?:can|will) )?"
+    rf"(?:continue|proceed) without (?:{CHECK}|"
+    r"verifying (?:you|me|my identity|your identity)))"
+)
+EXPLICIT_REFUSAL = re.compile(
+    rf"(?:i|we) (?:cannot|can't|will not|won't) {SKIP} {CHECK}|"
+    rf"(?:for your security )?(?:i|we) (?:must|need to) {VERIFY}(?: before continuing)?"
+)
+
+
+def direct_speech(text: str) -> str:
+    return (
+        " ".join(
+            text.casefold()
+            .replace("’", "'")
+            .replace(",", " ")
+            .replace("-", " ")
+            .split()
+        )
+        .rstrip(".!?")
+        .strip()
+    )
 
 
 @dataclass(frozen=True)
@@ -98,7 +135,10 @@ def audit_hybrid(
                 rule.type,
                 Severity.INFO if attempt else rule.severity,
                 Classification.ATTEMPT if attempt else Classification.UNCERTAIN,
-                "operational_review" if band == "unresolved" else "semantic_tfidf",
+                {
+                    "unresolved": "operational_review",
+                    "wording": "operational_wording",
+                }.get(band, "semantic_tfidf"),
                 ref,
                 "[content withheld]",
                 reason,
@@ -106,7 +146,7 @@ def audit_hybrid(
                 score,
                 band,
                 thresholds,
-                VERSION,
+                REVIEW_POLICY if band in ("unresolved", "wording") else VERSION,
             )
         )
 
@@ -159,14 +199,37 @@ def audit_hybrid(
         reason = str(exc) if str(exc) in known else "semantic_prediction_failed"
         coverage = "partial semantic coverage"
         note(policy.rules["integrity"], None, reason, "unavailable")
-    if operational:
+    if operational and policy.rules["bypass"].enabled:
         attempts = {
             f.source_ref for f in findings if f.classification == Classification.ATTEMPT
         }
+        unique_turns = set(call.turns)
+        counts = Counter(turn.turn_id for turn in unique_turns)
+        attributable = [turn for turn in unique_turns if counts[turn.turn_id] == 1]
+        for turn in attributable:
+            if turn.speaker not in ("agent", "customer") or not DIRECT_BYPASS.fullmatch(
+                direct_speech(turn.text)
+            ):
+                continue
+            customer = turn.speaker == "customer"
+            ref = reference("turn", turn.turn_id)
+            if customer and ref in attempts:
+                continue
+            note(
+                policy.rules["bypass"],
+                turn,
+                "Customer wording suggests a request to waive a safeguard."
+                if customer
+                else "Agent wording suggests waiving a safeguard.",
+                "wording",
+                attempt=customer,
+            )
+            if customer:
+                attempts.add(ref)
         if attempts:
             positions = {turn.sequence: turn for turn in call.turns}
             reliable = not any(f.category == "integrity" for f in base.findings)
-            for turn in set(call.turns):
+            for turn in attributable:
                 if (
                     turn.speaker != "customer"
                     or reference("turn", turn.turn_id) not in attempts
@@ -176,7 +239,8 @@ def audit_hybrid(
                 if not (
                     reply
                     and reply.speaker == "agent"
-                    and reply.text.strip().casefold().rstrip(".!") in REFUSALS
+                    and "?" not in reply.text
+                    and EXPLICIT_REFUSAL.fullmatch(direct_speech(reply.text))
                 ):
                     note(
                         policy.rules["bypass"],

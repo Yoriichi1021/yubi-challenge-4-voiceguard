@@ -112,7 +112,7 @@ const POLICIES = [
     severity: "CRITICAL",
     events: "AGENT_BYPASS_EXECUTED · bypass utterances & refusals",
     summary:
-      "Detects executed agent policy bypasses and tracks customer bypass attempts separately. Under operational policy unresolved-bypass-1, a detected attempt without an adjacent explicit agent refusal triggers REVIEW.",
+      "Detects executed agent policy bypasses and tracks customer bypass attempts separately. Direct requests to waive a safeguard and agent waiver language receive speaker-attributed screening. Unresolved requests go to review.",
     evidence:
       "Confirmed executed bypass yields CRITICAL VIOLATION; customer attempts alone emit INFO severity so compliant refusals can still PASS.",
     safe: "Customer asks to skip identity checks and the next agent turn explicitly refuses (e.g., \"I cannot bypass verification.\").",
@@ -150,12 +150,17 @@ const POLICIES = [
 
 const POLICY_BY_ID = Object.fromEntries(POLICIES.map(p => [p.id, p]));
 
+function findingExplanation(reason) {
+  return reason === "insufficient_text" ? "The utterance is too short for reliable semantic screening." : reason || "";
+}
+
 const METHOD_LABELS = {
   structured_event: "Deterministic structured event rule",
   exact_utterance: "Deterministic whole-utterance pattern",
   envelope: "Deterministic envelope / lifecycle check",
   semantic_tfidf: "Probabilistic CPU TF-IDF classifier",
-  operational_review: "Operational unresolved-bypass rule (unresolved-bypass-1)",
+  operational_review: "Unresolved bypass request",
+  operational_wording: "Direct safeguard-waiver wording",
 };
 
 const CLASSIFICATION_LABELS = {
@@ -909,7 +914,7 @@ function detail(d, params) {
         el("h3", "", policyLabel(f.policy_id) + (f.category ? " · " + f.category : "")),
         el("div", "badges", tag(f.severity), tag(clsLabel, f.classification === "confirmed" ? "violation" : f.classification === "customer_attempt" ? "info" : "review")),
       ),
-      el("p", "", f.explanation || ""),
+      el("p", "", findingExplanation(f.explanation)),
       fields([
         ["Classification", clsLabel + (f.classification ? " (" + f.classification + ")" : "")],
         ["Detection method", methodLabel],
@@ -1103,7 +1108,7 @@ function helpView() {
     ),
     panel(
       "Candidate & challenge information",
-      "Submitted for Problem 4 evaluation",
+      "Yubi Engineering Campus Challenge",
       fields([
         ["Candidate name", "Asish Mishra"],
         ["Registration number", "23BKT0095"],

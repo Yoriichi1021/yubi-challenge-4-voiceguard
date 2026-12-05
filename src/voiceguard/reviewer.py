@@ -232,7 +232,7 @@ def _mapping(value: object) -> dict:
 
 
 def release_suite(root: Path):
-    for phase in ("7b", "7a", "7"):
+    for phase in ("7c", "7b", "7a", "7"):
         source = f"phase{phase}/verification.json"
         try:
             native = json.loads((root / source).read_bytes())["suites"]["native"]

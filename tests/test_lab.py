@@ -47,7 +47,7 @@ def test_guided_calls(auditor, family, variant, decision, severity, policy):
     h = data["result"]
     assert data["outcome"] == "audited"
     assert (h["decision"], h["severity"]) == (decision, severity)
-    assert h["model_fingerprint"] and h["operational_policy"] == "unresolved-bypass-1"
+    assert h["model_fingerprint"] and h["operational_policy"] == "unresolved-bypass-2"
     if policy:
         assert any(f["policy_id"] == policy for f in h["findings"])
     if family == "Balance claim":

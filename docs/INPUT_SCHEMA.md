@@ -93,7 +93,7 @@ Persistent JSONL adds `run_id` and `outcome`. Query returns the same fields and 
 
 ## Hybrid result extension
 
-HybridResult adds deterministic_audit_id, model_fingerprint and settings_fingerprint, model_version and operational_policy. Operational audit_id binds these to the hybrid version. SemanticFinding adds score, band, thresholds and model_version, with null score for unavailable or abstained inference. The existing coverage and processing fields distinguish incomplete checks. Source references retain their deterministic pseudonymization. A completed PASS is scoped to enabled rules, model, language and thresholds.
+HybridResult adds deterministic_audit_id, model_fingerprint and settings_fingerprint, model_version and operational_policy. Operational audit_id binds these to the hybrid version. SemanticFinding adds score, band, thresholds and model_version, with null score for operational rules, unavailable or abstained inference. Operational wording and unresolved referrals identify the operational rule version. The existing coverage and processing fields distinguish incomplete checks. Source references retain their deterministic pseudonymization. A completed PASS is scoped to enabled rules, model, language and thresholds.
 
 ## Result fields and evidence resolution
 

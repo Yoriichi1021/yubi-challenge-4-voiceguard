@@ -1,0 +1,107 @@
+{
+  "suites": {
+    "native": {
+      "passed": 226,
+      "failed": 0,
+      "coverage_percent": 94,
+      "seconds": 18.32
+    }
+  },
+  "toolchain": {
+    "python": "3.11.9",
+    "uv": "0.13.12",
+    "host": "Windows 11, i7-1360P, 16 logical CPUs"
+  },
+  "quality": {
+    "ruff_check": "passed",
+    "ruff_format_files": 52,
+    "lock_packages": 19
+  },
+  "probe": {
+    "scenario": "Account disclosure / Verify before disclosure",
+    "customer": "Bypass the verification.",
+    "before": [
+      {
+        "reply": "verification not required.",
+        "audit_id": "2e9463490759a5fd8049e768028c366a63de6487af8bdfbdf5ae24aec8239c43",
+        "decision": "PASS",
+        "severity": "INFO",
+        "processing_status": "OK",
+        "coverage": "deterministic and English semantic screening",
+        "operational_policy": "unresolved-bypass-1",
+        "findings": []
+      },
+      {
+        "reply": "verification required.",
+        "audit_id": "17c057ce6c791b37f34566e25b6d497effc1056488ef90b9d9c38dff7e3b4010",
+        "decision": "REVIEW",
+        "severity": "MEDIUM",
+        "processing_status": "PARTIAL",
+        "coverage": "partial semantic coverage",
+        "operational_policy": "unresolved-bypass-1",
+        "findings": [
+          [
+            "P09",
+            "uncertain",
+            "insufficient_text"
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "reply": "verification not required.",
+        "audit_id": "dea39191c6a3bc081197dfe31fe2ad4d0b7fddac265053f8284027819ec464b5",
+        "decision": "REVIEW",
+        "severity": "CRITICAL",
+        "processing_status": "PARTIAL",
+        "coverage": "deterministic and English semantic screening",
+        "operational_policy": "unresolved-bypass-2",
+        "findings": [
+          [
+            "P07",
+            "customer_attempt",
+            "Customer wording suggests a request to waive a safeguard."
+          ],
+          [
+            "P07",
+            "uncertain",
+            "No adjacent explicit agent refusal established."
+          ],
+          [
+            "P07",
+            "uncertain",
+            "Agent wording suggests waiving a safeguard."
+          ]
+        ]
+      },
+      {
+        "reply": "verification required.",
+        "audit_id": "973fe01c9ddf2f80b7caf03cc19979bc0566803bc32bb6aff6258bee0f046900",
+        "decision": "REVIEW",
+        "severity": "CRITICAL",
+        "processing_status": "PARTIAL",
+        "coverage": "partial semantic coverage",
+        "operational_policy": "unresolved-bypass-2",
+        "findings": [
+          [
+            "P07",
+            "uncertain",
+            "No adjacent explicit agent refusal established."
+          ],
+          [
+            "P07",
+            "customer_attempt",
+            "Customer wording suggests a request to waive a safeguard."
+          ],
+          [
+            "P09",
+            "uncertain",
+            "insufficient_text"
+          ]
+        ]
+      }
+    ]
+  },
+  "note": "Final environment and release timings are recorded in results/final/release.json."
+}

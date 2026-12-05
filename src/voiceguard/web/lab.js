@@ -119,7 +119,7 @@ function auditLab(scenarios, signal) {
             ["Thresholds (lower / upper)", f.thresholds?.join(" / ")]]));
         children.push(el("article", "finding", el("h3", "", policyLabel(f.policy_id)),
           el("div", "badges", tag(f.severity), tag(CLASSIFICATION_LABELS[f.classification], "neutral")),
-          el("p", "", f.explanation), fields([["Evidence", location], ["Policy condition", policy?.summary],
+          el("p", "", findingExplanation(f.explanation)), fields([["Evidence", location], ["Policy condition", policy?.summary],
             ["Reviewer action", f.recommendation]]), technical));
       }
       children.push(el("details", "lab-technical", el("summary", "", "Audit identifiers and complete result"),

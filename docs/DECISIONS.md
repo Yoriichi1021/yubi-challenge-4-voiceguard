@@ -40,3 +40,7 @@ Select the existing inline worker with up to 64 windows from one call per predic
 ## Phase 7B · isolated local audit execution
 
 The historical ledger omits raw inputs by design. To let reviewers change a fictional call and see its real assessment, add one bounded, same-origin POST to the loopback reviewer. Reuse the CLI per-record assessor and operational hybrid evaluator, with the original data-only release model loaded once and checked against the frozen training record. Keep SQLite out of this path. Compare entire result envelopes, exercise input and concurrency limits, hash the preserved artifacts and verify the installed release.
+
+## Operational P07 review revision · 5 December 2026
+
+The verified-before-disclosure Lab fixture missed a direct request to bypass verification in the locked 7B runtime. Extend the versioned operational review in hybrid.py with a bounded English grammar for direct requests and agent waivers. Keep evidence attributed to the originating speaker, require a reliable adjacent response for resolution, and preserve confirmed-first aggregation. Regression cases cover unseen wording, quoted speech, negation, refusals, independent event violations, abstention and changed audit identity. The frozen model, historical evaluation mode and deterministic rules retain their existing versions.

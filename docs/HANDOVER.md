@@ -1,3 +1,7 @@
+# Release verification in progress
+
+The P07 correction passed 226 tests with 94% combined coverage. On the same 1,000 inputs the corrected and baseline decisions and logical findings agree. Next gate: time the clean implementation export, verify independent Windows/Linux installs and browser, then finalize report and freeze. See [evidence](../results/phase7c/verification.json).
+
 # Phase 7B release verification
 
 Phase 7B adds lab.py for bounded admission, synthetic inputs and per-request reference resolution, lab.js for the isolated editor, test_lab.py for independent HTTP and hybrid regressions, and results/phase7b/verification.json for the current suite and release evidence. Historical state and frozen inputs remain intact. The full native suite passed 202 tests at 94%. Fresh, non-editable Windows and Linux installations each passed all 202 tests. The final application took 55.633 seconds from an empty builder cache, 7.037 seconds cached, and 5.055 seconds using the existing image. All three reconciled 100 calls and exited 0. Desktop/mobile browser checks exercised actual submissions, error recovery, Engineering evidence and Explorer navigation. A generated sample ledger's long filename clipped the mobile header. The final CSS truncates the header label and keeps the full source on Welcome. Final export timing and packaging results are recorded in the linked release evidence.
